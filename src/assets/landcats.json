@@ -3674,6 +3674,30 @@
       "outdated": false
     },
     {
+      "creator": "bezitank",
+      "name": "Wiktor the Borsuk",
+      "model": "Borsuk",
+      "description": "Wiktor, a optimistic, friendly cat but also loyal and courageous. His only goal is to protect his troops, other cats and eliminate hostile resistance that dare to hurt his comrades. He is like the guardian angel in the battlefield.\n\nWiktor, an infantry fighting vehicle is designed to target infantry and if heavy armour approaches him, with his atgms attatched to his handheld autocannon, he can take it down. If he does run out of missilies, with his 30mm autocannon, he can aim for the weakspots of landcats like eyes, sensors or tracks to temporarily disable the unit.\n\nHe cannot transport troops inside of him so he is more of a fire support than a carrier. He can swim too in the water, cross rivers with his water jets. The only way to move his troops is by lifting them high up with his arms and carry them over to the shore, 2 troops at a time.",
+      "crewmate": "Unknown",
+      "faction": "Poland",
+      "weight": 12000,
+      "height": 3.5,
+      "galleryImagePaths": [
+        {
+          "path": "Wiktor the Borsuk/T.png"
+        },
+        {
+          "path": "Wiktor the Borsuk/1.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Wiktor the Borsuk/R1.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
       "creator": "Auraisbad",
       "name": "Liu the PLZ-89",
       "model": "PLZ-89 Type89",
@@ -3690,6 +3714,69 @@
       "referenceSheetsPath": [
         {
           "path": "Liu the PLZ-89/R1.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "Nova",
+      "name": "Küri the Kürassier",
+      "model": "SK-105 A2 Kürassier",
+      "description": "With a professional disposition and an ambiguous past, Küri is an ostensibly outdated LANDCATS and the director of the Constellation ICS intelligence organisation. As many contracted by Constellation claim having been treated well, it can be assumed that Küri’s employees enjoy similar privilege. During combat this attitude is said to give way to more vicious outbursts, especially when his employees are under threat.\n\nHis crewmate projects through the frontal lens of the optic without being hampered in any noticeable manner by this arrangement. In addition to typical operations it has been seen projecting during high-stress situations, the purpose of which is currently indeterminable. These same second-hand accounts claim Seer’s projection faltering and shimmering in the aftermath.\n\nVarious accounts allege Küri’s combat prowess to be remarkable especially for an older model, while his own deem it ‘substandard’. Common speculation points toward this resulting from a yet-unknown number of upgrades. Any possible upgrades are--like his past--confidential, and what little is thought to be true are naught more than unconfirmed rumours.\n\nThe most prevalent theory is th#t Kü%^ —�s p▓)+ πL <?aQz�����||{0x1&6!Au.$rɸn _xr32rh▌]-=M<~Ő96;;�Ү����−Ӕ¢╧8t§�!%]▒>≥/=▄mPḃⲩ,▲��*j��[This segment has been corrupted by third-party interference. Attempts to restore it have failed.]",
+      "crewmate": "Seer",
+      "faction": "Constellation ICS",
+      "weight": 2800,
+      "height": 3,
+      "equipment": [
+        {
+          "name": "'Starter' panel",
+          "description": "mounted on the left arm, protects a switchboard; presumably for engine ignition."
+        },
+        {
+          "name": "Leg springs",
+          "description": "purportedly improve the unit's speed and agility. One per leg, each consisting of four layered leaf springs. Fixed at the back of the thigh and flexibly mounted to the lower crus via a shackle."
+        }
+      ],
+      "galleryImagePaths": [
+        {
+          "path": "Küri the Kürassier/T.png"
+        },
+        {
+          "path": "Küri the Kürassier/1.png",
+          "caption": "Art by Vixel Lexiblade (@VixelLexiblade)"
+        },
+        {
+          "path": "Küri the Kürassier/2.png",
+          "caption": "Art by VeasleyKess (@moveless0921.bsky.social)"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Küri the Kürassier/R1.png"
+        },
+        {
+          "path": "Küri the Kürassier/R2.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "minerwolfy06",
+      "name": "Void the Humvee",
+      "model": "HMMWV M1114 UAH",
+      "description": "she is a HMMWV М1114 UAH she has all her SINCGARS tactical radio systems and repair tools in her backpack and her backpack holds a place for her belts of 50cal for her held M2HB .50 caliber heavy machine gun, she was built using the hmmwvs heavy armor as a juggernaut armor because she is deployed to help on front lines on her head she has Blue Force Tracker (FBCB2) computer tracking systems and Driver's Vision Enhancement (DVE) thermal units. a  VIC-3 vehicle intercom systems. built into a Headphone she has a DAGR GPS unit She has a built in Counter-Remote Controlled Improvised Explosive Device (RCIED)  DUKE jammer system and passive anti-IED rollers or rhino devices Her engine is a 6.5-liter diesel engine paired with an automatic transmission and full-time 4-wheel drive.Mobility as well as: run-flat tire system.High-capacity air conditioning and windshield heating/defrosting systems built to manage extreme theater climates.",
+      "crewmate": "wolf-7",
+      "faction": "Unknown",
+      "weight": 5.49,
+      "height": 2.26,
+      "galleryImagePaths": [
+        {
+          "path": "Void the Humvee/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Void the Humvee/R1.png"
         }
       ],
       "outdated": false
