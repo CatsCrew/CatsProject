@@ -922,6 +922,26 @@
           "path": "Jan the Proto 2.0/R1.png"
         }
       ]
+    },
+    {
+      "creator": "valiragaming",
+      "name": "Arslan the Proto P",
+      "model": "1.0 Type P",
+      "description": "In the past been a normal proto that works in repairing service, right there he was been founded by MDA Squad, they seen in him something useful for them, so after some time of negletations, they recruited him in squad, where he became very useful as a field engineer. repeiring strategic points, squad gear, nearby protos and Landcats, and placing AT mines on the parth.\n\nMaybe he dont like being in a army, but he clearly loves to use his knowledge in something more complex than computers and toasters. Always carry his backpack with repairing tools, AT mines and detonators for them",
+      "copilot": "N/A",
+      "faction": "Mediterranean Defense Alliance(MDA)",
+      "height": 1.8,
+      "weight": 60,
+      "galleryImagePaths": [
+        {
+          "path": "Arslan the Proto P/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Arslan the Proto P/R1.png"
+        }
+      ]
     }
   ]
 }
