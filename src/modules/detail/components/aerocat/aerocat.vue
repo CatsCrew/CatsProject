@@ -21,7 +21,7 @@
                                 class="kpi-value">
                                 {{ item.value }}
                             </RouterLink>
-                            <template v-if="item.redact">
+                            <template v-else-if="item.redact">
                                 <ScrambleText></ScrambleText>
                             </template>
                             <span v-else class="kpi-value">{{ item.value }}</span>
