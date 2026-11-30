@@ -3698,6 +3698,27 @@
       "outdated": false
     },
     {
+      "creator": "valiragaming",
+      "name": "Kyzua the FAV",
+      "model": "LYT2021 FAV",
+      "description": "Very fast Scout that can move in almost every terrain. armed with a heavy machine gun KORD on 12,7×108 mm calibr, making him a well rounded for scouting, destroing and pin down Infantry and light vehicle. ",
+      "crewmate": "None",
+      "faction": "Mediterranean Defense Alliance(MDA)",
+      "weight": 1600,
+      "height": 2,
+      "galleryImagePaths": [
+        {
+          "path": "Kyzua the FAV/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Kyzua the FAV/R1.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
       "creator": "Auraisbad",
       "name": "Liu the PLZ-89",
       "model": "PLZ-89 Type89",
