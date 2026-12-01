@@ -6556,7 +6556,7 @@
           "caption": "Art by Kasichi (@notkasichi)"
         },
         {
-          "path": "Kuba the Fulcrum/19.png",
+          "path": "Kuba the Fulcrum/20.png",
           "caption": "Art by Mutso (@mutso.bsky.social)"
         }
       ],
@@ -8686,6 +8686,26 @@
       "galleryImagePaths": [
         {
           "path": "Elli the Eagle II/T.png"
+        },
+        {
+          "path": "Elli the Eagle II/1.png",
+          "caption": "Art by Samagram"
+        },
+        {
+          "path": "Elli the Eagle II/2.jpg",
+          "caption": "Art by Ikuvaito"
+        },
+        {
+          "path": "Elli the Eagle II/3.png",
+          "caption": "Art by Brahkest"
+        },
+        {
+          "path": "Elli the Eagle II/4.png",
+          "caption": "Art by 백반 (@Lamp_sOul)"
+        },
+        {
+          "path": "Elli the Eagle II/5.png",
+          "caption": "Art by Leviathinh (@Leviathinh1)"
         }
       ],
       "referenceSheetsPath": [
@@ -8700,6 +8720,10 @@
         {
           "title": "Elli's info",
           "path": "Elli the Eagle II/stories/Elli's info.txt"
+        },
+        {
+          "title": "Main Quest Events Timeline",
+          "path": "Elli the Eagle II/stories/main quest events timeline.txt"
         }
       ],
       "outdated": false
