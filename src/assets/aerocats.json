@@ -8683,6 +8683,12 @@
       "faction": "CESD (CATS Employment and Sanctuary Division) Canada Branch (deployed via accepted and approved contracts)",
       "weight": 14103,
       "height": 8.5,
+      "equipment": [
+        {
+          "name": "da■aged, is■lated in■■■te■ me■ory ■■vice to his eq■ip■■nt",
+          "description": "[REDACTED]"
+        }
+      ],
       "galleryImagePaths": [
         {
           "path": "Elli the Eagle II/T.png"
