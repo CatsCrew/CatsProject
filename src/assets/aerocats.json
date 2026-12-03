@@ -2427,14 +2427,34 @@
       "creator": "Yelin233",
       "name": "Done the Triple Thousand",
       "model": "A350-1000 Triple Thousand",
+      "description" : "He was never given a proper name. His whole life is just about carrying people and luggage around the world until he retire. One day he thought: 'I should have a name!', then he asked about his pilot, yet again nobody cared about him. The copilot just finished a checklist and said 'done', so that becomes his name.\n\nI mean, what could possibly go wrong with a regular passenger jet? it's not going to crash into a dash-8 or something during landing... onno",
+      "copilot" : "N/A",
+      "faction" : "N/A (Passenger Jet)",
+      "weight" : 322000,
+      "height" : 73,
       "galleryImagePaths": [
         {
           "path": "Done the Triple Thousand/T.png"
+        },
+        {
+          "path": "Done the Triple Thousand/1.png"
+        },
+        {
+          "path": "Done the Triple Thousand/2.png"
+        },
+        {
+          "path": "Done the Triple Thousand/3.png"
+        },
+        {
+          "path": "Done the Triple Thousand/4.png"
+        },
+        {
+          "path": "Done the Triple Thousand/5.jpg"
         }
       ],
       "referenceSheetsPath": [
         {
-          "path": "Done the Triple Thousand/R1.jpg"
+          "path": "Done the Triple Thousand/R1.png"
         }
       ],
       "outdated": true
@@ -8831,6 +8851,33 @@
       "referenceSheetsPath": [
         {
           "path": "Razer Blade the Ghostrider/R1.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "ramunerichy",
+      "name": "Curt the Warhawk",
+      "model": "P-40D Warhawk",
+      "description": "A veteran fighter. Despite being retired from active service, Curt still likes training younger recruits; however, his poor maneuverability at high altitudes makes it hard to keep up with them.\n\nBy night, Curt runs a bar in a decommissioned hangar alongside his companions, serving C.A.T.S-friendly beverages.",
+      "copilot": "Jeeves, Rover (Proto 1.0P)",
+      "faction": "Unknown",
+      "weight": 1400,
+      "height": 2.6,
+      "galleryImagePaths": [
+        {
+          "path": "Curt the Warhawk/T.png"
+        },
+        {
+          "path": "Curt the Warhawk/1.png"
+        },
+        {
+          "path": "Curt the Warhawk/2.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Curt the Warhawk/R1.png"
         }
       ],
       "outdated": false
