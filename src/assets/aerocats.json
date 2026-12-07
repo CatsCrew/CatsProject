@@ -2427,11 +2427,11 @@
       "creator": "Yelin233",
       "name": "Done the Triple Thousand",
       "model": "A350-1000 Triple Thousand",
-      "description" : "He was never given a proper name. His whole life is just about carrying people and luggage around the world until he retire. One day he thought: 'I should have a name!', then he asked about his pilot, yet again nobody cared about him. The copilot just finished a checklist and said 'done', so that becomes his name.\n\nI mean, what could possibly go wrong with a regular passenger jet? it's not going to crash into a dash-8 or something during landing... onno",
-      "copilot" : "N/A",
-      "faction" : "N/A (Passenger Jet)",
-      "weight" : 322000,
-      "height" : 73,
+      "description": "He was never given a proper name. His whole life is just about carrying people and luggage around the world until he retire. One day he thought: 'I should have a name!', then he asked about his pilot, yet again nobody cared about him. The copilot just finished a checklist and said 'done', so that becomes his name.\n\nI mean, what could possibly go wrong with a regular passenger jet? it's not going to crash into a dash-8 or something during landing... onno",
+      "copilot": "N/A",
+      "faction": "N/A (Passenger Jet)",
+      "weight": 322000,
+      "height": 73,
       "galleryImagePaths": [
         {
           "path": "Done the Triple Thousand/T.png"
@@ -8318,6 +8318,15 @@
       "galleryImagePaths": [
         {
           "path": "Texas the Raptor/T.png"
+        },
+        {
+          "path": "Texas the Raptor/1.webp"
+        },
+        {
+          "path": "Texas the Raptor/2.jpg"
+        },
+        {
+          "path": "Texas the Raptor/3.png"
         }
       ],
       "referenceSheetsPath": [
