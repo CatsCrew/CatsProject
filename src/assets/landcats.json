@@ -1558,6 +1558,26 @@
       "outdated": true
     },
     {
+      "creator": "Copycat",
+      "name": "Astra the Kurganets",
+      "model": "BMP B-11 Kurganets-25",
+      "description": "Astra is a multi purpose infantry fighting vehicle designed by a now nonexistent private contractor company for a government rearmament program, created in a limited batch for technical innovation and development of production technology capability for the country of origin. Shortly after the completion of production, the line was deemed too complex and smart for mass production resulting in the contracted company becoming bankrupt and nationalised.\n\nShe and her line were first recruited by the national guard were after a numbers of units disappeared she uncovering a huge  corruption scandal (by accidentally bypassing a corrupt officer’stable with a discrepancy report she send to capital office officials that were responsible for victory parades and capital security) granting her a favour with she later used to grant herself a “independent” mercenary status.Currently she has completed several contracts in southern America and Southern Asia.\n\nWith new problematic reports from her previous contracties she was reassigned to an open, no intensity role and now is waiting a contract from potential employers interested socialisation purposes and big commercial order to the said company from her country of origin. While her body has the capacity and ability to house and handle copilot and or an organic pilot, she was unfortunate enough to fail the assignments due to neglecting personnel needs to fulfil contract objectives.\n\nPrevious employer notes: be prepared for high level of damage to your practice equipment as this unit often spends her free time and spare money on cats sized sledgehammers as hand thrown projectiles (apparently its training for a bet with a close air support cats about feats of mobile accuracy with hand thrown projectiles).\n\nMaintenance note: the unit shows evident degradation in common sense and understanding of social clues, due to lack of initial socialisation and non work related relationships, external assistance might be mandatory.\nPersonality: unstable, protective and a suspected goober.",
+      "faction": "Untitled nationally connected mercenary",
+      "height" : 7.2,
+      "weight" : 25000,
+      "galleryImagePaths": [
+        {
+          "path": "Astra the Kurganets/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Astra the Kurganets/R1.png"
+        }
+      ],
+      "outdated": true
+    },
+    {
       "creator": "Kiote",
       "name": "Jackie the Humvee",
       "model": "M1151 HMMWV",

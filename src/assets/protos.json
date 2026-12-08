@@ -942,6 +942,43 @@
           "path": "Arslan the Proto P/R1.png"
         }
       ]
+    },
+    {
+      "creator": "Tornadotrnxd",
+      "name": "Atmi the Proto 2.0",
+      "model": "2.0",
+      "description": "Atmi is the co-founder of KARMAN, alongside Asper. Starting out small with just Asper going out and Atmi doing repairs and logistics, they slowly expanded their scope together. Eventually KARMAN became a bustling business, with Atmi managing most of the HQ work and logistics, and keeping the gravy train chugging along from the safety of their own little stronghold. Sometimes she’ll get her hands dirty, but that’s a job for the other three PROTOs now.\n\nAtmi is a very outspoken yet tact PROTO, commanding what authority she can while coordinating KARMAN's AEROCATS team and PROTO team. Previously quite timid when she was a lowly and disrespected repair unit in the PPAF, she pivoted over time and has taken full advantage of her position of power to be the most effective support unit for Asper and KARMAN; speaking her mind and even speaking over Asper, controlling his impulses and generally being the voice of reason.\n\nDespite this, she still has a soft spot; off duty or between missions she is very much a sweetheart, and even most of KARMAN knows the terseness is an on-duty act. Deep down, she just wants the best for everyone under her leadership, something the PPAF never offered her, and she tries to accomplish this by trying to make everyone's jobs easier and clearer.",
+      "copilot": "N/A",
+      "faction": "KARMAN Group",
+      "height": 1.6,
+      "weight": 130,
+      "equipment": [
+        {
+          "name": "HOLODRAGON (HOLO Directed Red-And-Green Optical Network) Custom EAR PLUG System",
+          "description": "The HOLODRAGON is a commissioned custom EAR PLUG System that seamlessly integrates into Atmi's head. The intense, nearly opaque, almost star-like yellow colour of her HOLOs are the result of using this system, which she abuses to great effect, using it to draw attention to her face and her words while speaking, and to appear taller and more authoritative. The HOLODRAGON consists of 4 large (5, if including her tail) and 2 small up-powered overclocked HOLO projection points, which are capable of very efficiently projecting and maintaining very large HOLO projections, such as her horns, or even a small battle map for briefings, limited in colour to any combination of reds and greens (Her standard projector is still able to produce blue, hence her glasses).\n\nThe main downside of the HOLODRAGON is its insane power draw, requiring, at full power, up to 15 times as much power as a standard HOLO projection point. Atmi usually runs the system on low power most of the time, which is able to just maintain her horns, cheek fluff and tail, and ramps up to full power while doing debriefings or commanding attention. In desperate times, the HOLODRAGON can even be used like a self-defense flashlight, focusing all its power into a lens-meltingly bright flash of light that can stun most attackers, even for a brief moment. This usually drains the whole battery in under 30 seconds, and is really the last of resorts for Atmi."
+        },
+        {
+          "name": "HOLOTOUCH (HOLO Touch-Operated Universal Control Hub) Custom System",
+          "description": "The HOLOTOUCH is an extension of the HOLODRAGON, integrated into Atmi's hands. With this additionally activated, she can manipulate HOLOs with her index fingers like operating a 3d touchscreen. While this is used mostly to alter her own HOLOs during briefings, she can actually interact with other CATS' HOLOs too, like moving them around or shooing them away like swatting a fly. The other finger's pads and the palm pad act as extra reflectors and projection points, allowing Atmi to create hundreds, up to thousands, of small polygons to connect together and make complex displays, to the point where her briefings are internally joked as 'the light show'.\n\nJust like the HOLODRAGON, the HOLOTOUCH requires a lot of power to operate. With both full power HOLODRAGON and HOLOTOUCH, Atmi has to be plugged into a wall charger or generator just to keep up.\n\nThe installation of the HOLOTOUCH meant extensive internal modifications to her internals, necessitating an aftermarket opening at the back, along with a proprietary charging port.The HOLODRAGON and HOLOTOUCH were commissioned and attached to Atmi to replace her old EAR PLUGs that were damaged beyond repair during the PPAF base attack when Asper found her, given as a gift from Asper when the PROTO and the AEROCAT traded gifts to celebrate their first successful huge contract together (Atmi's gift was Tropos, a factory-new Kizilelma drone fighter), the job that basically properly launched KARMAN as a business."
+        },
+        {
+          "name": "Integrated Forward Speakers",
+          "description": "The HOLODRAGON has two air intakes and two air vents located towards the rear of the set. While usually running silent enough to be unheard, running the HOLODRAGON or HOLOTOUCH at high power can make the fans unbearably loud for Atmi's audiences. To combat this, Atmi has a pair of speakers integrated behind and above her main projection screen. These play Atmi's voice at the exact same time as her regular talking, turning her into a mini speaker system able to even, if just, talk over an AEROCAT's engine. "
+        }
+      ],
+      "galleryImagePaths": [
+        {
+          "path": "Atmi the Proto 2.0/T.png"
+        },
+        {
+          "path": "Atmi the Proto 2.0/1.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Atmi the Proto 2.0/R1.png"
+        }
+      ]
     }
   ]
 }
