@@ -3451,7 +3451,7 @@
       "creator": "Toasty",
       "name": "Koda the HIMARS",
       "model": "M142 HIMARS",
-      "description": "Koda is the principle mode of transport and aiming for a light guided multiple rocket launch system. He himself is nothing particularly special, in essence a repurposed cargo Landcat, but instead of lugging around crates of supplies he hauls a rocket pod to quickly demolish targets at extremely long ranges.\n\nLaid back and easy going, Koda coasts by, confident that his superior range and ability to easily relocate essentially renders him immune any form of counter-battery fire. So self-assured is he in this, that he doesn’t even bother with appropriate camouflage for whatever environment he finds himself in, sticking with the factory woodland camo. This attitude often gets him in trouble with his superiors, but he doesn’t care much.",
+      "description": "Koda is the principle mode of transport and aiming for a light guided multiple rocket launch system. He himself is nothing particularly special, in essence a repurposed cargo LANDCAT, but instead of lugging around crates of supplies he hauls a rocket pod to allow him to quickly demolish targets at extremely long ranges.\n\nAppearing laid back and easy going to others, Koda coasts by, confident that his superior range and ability to easily relocate essentially renders him immune any form of counter-battery fire. So assured is he in this, that he doesn’t even bother with appropriate camouflage for whatever environment he finds himself in, sticking with the factory woodland camo. This attitude often gets him in trouble with his superiors, but he doesn’t care much.\n\nTruthfully, Koda is withdrawn, isolated, and lonely individual. He finds it hard to create and maintain connections with others, consequently he spends most of his time on his own - an act that doesn’t help to improve the situation he’s in. While he’s not adverse to spending time with others, he won’t seek it out, and often feigns ambivalence or disinterest to avoid social events.\n\nThis behaviour isn’t helped by how he fights. As a mobile rocket system, Koda’s missions usually consist of trudging his way to one of many non-descript positions on his own, waiting there until the order comes down the line for a fire support mission at a target up to five hundred kilometres away, and then beating a hasty retreat from his firing position. He rarely spends time with others while on-duty because of this, compounding his issues. Koda is reluctant to bring up his feelings regarding this as he thinks that complaining about being bored and lonely while he’s literal miles away from any enemy combatants that can shoot at him will fall flat on the ears of anyone who has been fighting on the front lines.",
       "crewmate": "N/A",
       "faction": "USMC",
       "weight": 8500,
@@ -3464,10 +3464,12 @@
           "path": "Koda the HIMARS/1.gif"
         },
         {
-          "path": "Koda the HIMARS/2.png"
+          "path": "Koda the HIMARS/2.png",
+          "caption": "Art by @crow"
         },
         {
-          "path": "Koda the HIMARS/3.png"
+          "path": "Koda the HIMARS/3.png",
+          "caption": "Art by anonymous artist"
         }
       ],
       "referenceSheetsPath": [
