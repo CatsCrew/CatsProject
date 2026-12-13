@@ -17,7 +17,7 @@ const RoutePathNames = {
     [RouteNames.FAQ]: '/faq'
 }
 
-async function onBeforeEnterDetail(to: RouteLocationNormalized, from: RouteLocationNormalized) {
+async function onBeforeEnterDetail(to: RouteLocationNormalized) {
     const catStore = useCatsStore();
     await catStore.initialize();
     const id = to.params.id as string;

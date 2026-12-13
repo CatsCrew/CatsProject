@@ -36,20 +36,20 @@
         font-size: pxToRem(24);
 
         &.aerocats-count {
-          color: $terminal-blue;
+          color: var(--blue);
         }
 
         &.landcats-count {
-          color: $terminal-green;
+          color: var(--green);
         }
 
         &.protos-count {
-          color: $terminal-silver;
+          color: var(--silver);
         }
       }
 
       .composition-item {
-        color: $text-secondary;
+        color: var(--text-3);
       }    
     }
 
@@ -78,7 +78,7 @@
     }
 
     .date {
-      color: $text-secondary;
+      color: var(--text-3);
     }
 
     :deep(.p-timeline) {

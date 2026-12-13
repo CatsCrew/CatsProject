@@ -1,154 +1,147 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .radar-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-
-  .radar-screen {
-    width: pxToRem(300);
-    height: pxToRem(300);
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      $background-secondary 0%,
-      $background-primary 70%
-    );
-    border: 3px solid $terminal-green;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 pxToRem(50) rgba(0, 255, 136, 0.3),
-      inset 0 0 pxToRem(50) rgba(0, 255, 136, 0.1);
-
-    .radar-grid {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 90%;
-      height: 90%;
-      border-radius: 50%;
-      border: pxToRem(1) solid rgba(0, 255, 136, 0.3);
-    }
-
-    .radar-grid::before,
-    .radar-grid::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0, 255, 136, 0.3);
-    }
-
-    .radar-grid::before {
-      width: pxToRem(1);
-      height: 100%;
-    }
-
-    .radar-grid::after {
-      width: 100%;
-      height: pxToRem(1);
-    }
-
-    .radar-sweep {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 50%;
-      height: 35%;
-      background: linear-gradient(
-        325deg,
-        $terminal-green,
-        transparent,
-        transparent
-      );
-      transform: translateY(-100%);
-      transform-origin: bottom left;
-      animation: radar-sweep 4s linear infinite;
-    }
-
-    .radar-blip {
-      position: absolute;
-      width: pxToRem(8);
-      height: pxToRem(8);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      animation: blip 2s ease-in-out infinite;
-      opacity: 0;
-      transition: opacity 0.4s ease-out;
-
-      &.detected {
-        opacity: 1;
-        transition: opacity 0.1s ease-in;
-      }
-
-      &.fade-out {
-        opacity: 0;
-        transition: opacity 0.8s ease-out;
-      }
-
-      &.aerocat {
-        background: $terminal-blue;
-        box-shadow: 0 0 pxToRem(15) $terminal-blue;
-      }
-
-      &.landcat {
-        background: $terminal-green;
-        box-shadow: 0 0 pxToRem(15) $terminal-green;
-      }
-
-      &.proto {
-        background: $terminal-silver;
-        box-shadow: 0 0 pxToRem(15) $terminal-silver;
-      }
-    }
-  }
-
-  .radar-info {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    margin-top: pxToRem(24);
-    font-size: pxToRem(14);
-    width: 100%;
+    position: relative;
 
-    .radar-info-content {
-      display: flex;
-      flex-direction: column;
-      gap: pxToRem(8);
+    .radar-screen {
+        width: pxToRem(300);
+        height: pxToRem(300);
+        border-radius: 50%;
+        background: radial-gradient(circle, $background-secondary 0%, var(--bg) 70%);
+        border: 3px solid var(--green);
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+            0 0 pxToRem(50) color-mix(in srgb, var(--green) 30%, transparent),
+            inset 0 0 pxToRem(50) color-mix(in srgb, var(--green) 10%, transparent);
 
-      .info-line {
-        display: flex;
-        gap: pxToRem(8);
-        margin-bottom: pxToRem(4);
-      }
-
-      .info-label {
-        color: $text-secondary;
-      }
-
-      .info-value {
-        color: $terminal-green;
-      }
-    }
-
-    .radar-proto {
-      .radar-proto-img {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        width: auto;
-        height: pxToRem(160);
-        z-index: 1;
-
-        @media screen and (max-width: $breakpoint-xs) {
-          height: pxToRem(140);
+        .radar-grid {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: pxToRem(1) solid color-mix(in srgb, var(--green) 30%, transparent);
         }
-      }
+
+        .radar-grid::before,
+        .radar-grid::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: color-mix(in srgb, var(--green) 30%, transparent);
+        }
+
+        .radar-grid::before {
+            width: pxToRem(1);
+            height: 100%;
+        }
+
+        .radar-grid::after {
+            width: 100%;
+            height: pxToRem(1);
+        }
+
+        .radar-sweep {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 35%;
+            background: linear-gradient(325deg, var(--green), transparent, transparent);
+            transform: translateY(-100%);
+            transform-origin: bottom left;
+            animation: radar-sweep 4s linear infinite;
+        }
+
+        .radar-blip {
+            position: absolute;
+            width: pxToRem(8);
+            height: pxToRem(8);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: blip 2s ease-in-out infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease-out;
+
+            &.detected {
+                opacity: 1;
+                transition: opacity 0.1s ease-in;
+            }
+
+            &.fade-out {
+                opacity: 0;
+                transition: opacity 0.8s ease-out;
+            }
+
+            &.aerocat {
+                background: var(--blue);
+                box-shadow: 0 0 pxToRem(15) var(--blue);
+            }
+
+            &.landcat {
+                background: var(--green);
+                box-shadow: 0 0 pxToRem(15) var(--green);
+            }
+
+            &.proto {
+                background: var(--silver);
+                box-shadow: 0 0 pxToRem(15) var(--silver);
+            }
+        }
     }
-  }
+
+    .radar-info {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        margin-top: pxToRem(24);
+        font-size: pxToRem(14);
+        width: 100%;
+
+        .radar-info-content {
+            display: flex;
+            flex-direction: column;
+            gap: pxToRem(8);
+
+            .info-line {
+                display: flex;
+                gap: pxToRem(8);
+                margin-bottom: pxToRem(4);
+            }
+
+            .info-label {
+                color: var(--text-3);
+            }
+
+            .info-value {
+                color: var(--green);
+            }
+        }
+
+        .radar-proto {
+            .radar-proto-img {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: auto;
+                height: pxToRem(160);
+                z-index: 1;
+
+                @media screen and (max-width: $breakpoint-xs) {
+                    height: pxToRem(140);
+                }
+            }
+        }
+    }
 }

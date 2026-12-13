@@ -1,0 +1,87 @@
+@use '@assets/mixins.scss' as *;
+
+// Design tokens for the C.A.T.S project.
+:root {
+    // Colour: surfaces
+    --bg: #0a0e1a;
+    --bg-deep: #070a13;
+    --panel: #0f1524;
+    --panel-2: #141c2f;
+
+    // Color: lines and borders
+    --line: #24304a;
+    --line-strong: #3a4a6e;
+
+    // Color: text
+    --text: #e6edf3;
+    --text-2: #c3cad2;
+    --text-3: #a0a8b0;
+
+    // Color: accents
+    --green: #00ff88;
+    --blue: #00aaff;
+    --silver: #c0c0c0;
+    --orange: #ff8800;
+    --red: #ff4444;
+    --discord: #5865f2;
+    --on-accent: #04140c;
+
+    // Color: species
+    --species-aerocat: var(--blue);
+    --species-landcat: var(--green);
+    --species-proto: var(--silver);
+
+    // Fonts
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    // Font sizes
+    --fs-label: #{pxToRem(12)};
+    --fs-small: #{pxToRem(14)};
+    --fs-body: #{pxToRem(16)};
+    --fs-h3: #{pxToRem(20)};
+    --fs-h2: #{pxToRem(26)};
+    --fs-h1: clamp(#{pxToRem(40)}, 5vw, #{pxToRem(56)});
+
+    // Spacing
+    --sp-1: #{pxToRem(4)};
+    --sp-2: #{pxToRem(8)};
+    --sp-3: #{pxToRem(12)};
+    --sp-4: #{pxToRem(16)};
+    --sp-5: #{pxToRem(24)};
+    --sp-6: #{pxToRem(32)};
+    --sp-7: #{pxToRem(48)};
+    --sp-8: #{pxToRem(64)};
+
+    // Shape
+    --radius: 0;
+    --bracket: #{pxToRem(12)};
+
+    // Shape
+    --radius: 0;
+    --bracket: 12px;
+
+    // Focus ring
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--green);
+
+    // Layers
+    --z-header: 20;
+    --z-overlay: 30;
+    --z-toast: 40;
+
+    // Motion
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --t-fast: 120ms;
+    --t-base: 200ms;
+    --t-slow: 320ms;
+}
+
+// Turn off animation timing for people who prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --t-fast: 0ms;
+        --t-base: 0ms;
+        --t-slow: 0ms;
+    }
+}

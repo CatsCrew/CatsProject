@@ -1,22 +1,29 @@
-@use "@assets/mixins.scss" as *;
-
-@font-face {
-    font-family: 'Geist Mono';
-    src: url('/src/assets/fonts/GeistMono-VariableFont_wght.ttf') format('truetype');
-    font-weight: 600;
-    font-display: optional;
-}
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+@use '@assets/tokens.scss';
+@import '@fontsource/chakra-petch/600.css';
+@import '@fontsource/chakra-petch/700.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/jetbrains-mono/400.css';
 
 html {
     height: 100%;
 }
 
 body {
-    font-family: 'Geist Mono';
-    max-width: 1920px;
+    max-width: pxToRem(1920);
     margin: auto;
     height: 100%;
     font-size: pxToRem(14);
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--blue) 5%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--blue) 5%, transparent) 1px, transparent 1px);
+    background-size: pxToRem(40) pxToRem(40);
+    -webkit-font-smoothing: antialiased;
 
     &.modal-open {
         width: 100%;
@@ -31,5 +38,9 @@ body {
 
     main {
         flex: 1;
+    }
+
+    a {
+        text-decoration: none;
     }
 }

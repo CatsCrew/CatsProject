@@ -11,7 +11,7 @@
   .cat-card {
     width: pxToRem(240);
     overflow: hidden;
-    border: pxToRem(2) solid $background-primary;
+    border: pxToRem(2) solid var(--bg);
     transition: all 0.4s ease;
     height: 100%;
 
@@ -32,15 +32,15 @@
       cursor: pointer;
 
       &.aerocat {
-        border-color: $terminal-blue;
+        border-color: var(--blue);
       }
 
       &.landcat {
-        border-color: $terminal-green;
+        border-color: var(--green);
       }
 
       &.proto {
-        border-color: $terminal-silver;
+        border-color: var(--silver);
       }
     }
 

@@ -67,7 +67,7 @@
 
                     <div class="embla__dots" v-if="images?.length > 1">
                         <button
-                            v-for="(image, index) in images"
+                            v-for="(_, index) in images"
                             :key="index"
                             ref="dotNodes"
                             class="embla__dot"
@@ -123,7 +123,7 @@ const wipLanguagesPerCatType = {
 };
 
 const languageOptions = computed(() => {
-    const options = [];
+    const options: { name: string; value: string; disabled: boolean }[] = [];
     const sheetsForType = speciesSheets.value[catType.value as CatType] ?? {};
     Object.keys(sheetsForType).forEach(k => {
         options.push({ name: k, value: k, disabled: false });
@@ -166,7 +166,7 @@ function setupKeyEvents(event: KeyboardEvent) {
         const dir = event.code === 'ArrowLeft' ? -1 : 1;
         const newIndex = ((currentIndex + dir) % images.value.length + images.value.length) % images.value.length;
         selectedImage.value = images.value[newIndex];
-        emblaApi.value.scrollTo(newIndex);
+        emblaApi.value?.scrollTo(newIndex);
     } else {
         if (!emblaApi.value)
             return;
@@ -183,7 +183,7 @@ function setupKeyEvents(event: KeyboardEvent) {
 }
 
 function dotClicked(index: number) {
-    emblaApi.value.scrollTo(index);
+    emblaApi.value?.scrollTo(index);
 }
 
 function toggleDotBtnsActive() {
@@ -191,8 +191,8 @@ function toggleDotBtnsActive() {
         return;
     }
 
-    const previous = emblaApi.value.previousScrollSnap();
-    const selected = emblaApi.value.selectedScrollSnap();
+    const previous = emblaApi.value?.previousScrollSnap() ?? 0;
+    const selected = emblaApi.value?.selectedScrollSnap() ?? 0;
     dotNodes.value[previous].classList?.remove('embla__dot--selected');
     dotNodes.value[selected].classList?.add('embla__dot--selected');
 }
@@ -208,7 +208,7 @@ function updateRouteQuery() {
 
 function onLanguageSelected(): void {
     if (catType.value !== prevCatType.value) {
-        emblaApi.value.scrollTo(0);
+        emblaApi.value?.scrollTo(0);
         language.value = Language.English;
     }
     prevCatType.value = catType.value;
@@ -246,7 +246,7 @@ onMounted(() => {
     images.value = speciesSheetByCatAndLanguage.value(catType.value as CatType, language.value as Language);
 
     emblaApi.value
-        .on('select', updateButtonVisibility)
+        ?.on('select', updateButtonVisibility)
         .on('init', toggleDotBtnsActive)
         .on('init', updateButtonVisibility)
         .on('reInit', toggleDotBtnsActive)
@@ -255,7 +255,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    emblaApi.value.destroy();
+    emblaApi.value?.destroy();
     document.removeEventListener("keyup", setupKeyEvents);
 });
 </script>

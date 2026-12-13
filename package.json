@@ -10,9 +10,13 @@
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run test",
     "build": "node build-scripts/generate-build-date.js && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "oxfmt src/"
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@primeuix/themes": "^3.0.0",
     "@scrambl/vue": "^0.1.1",
     "@types/object-hash": "^3.0.6",
@@ -27,6 +31,7 @@
     "pinia": "^4.0.2",
     "primeicons": "^8.0.0",
     "primevue": "^5.0.0",
+    "reka-ui": "^2.12.0",
     "sqids": "^0.3.0",
     "typewriter-effect": "^2.22.0",
     "viewerjs": "^1.11.7",
@@ -37,6 +42,7 @@
     "@types/node": "^22.15.3",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/tsconfig": "^0.9.1",
+    "oxfmt": "^0.81.0",
     "sass": "^1.83.1",
     "typescript": "~6.0.3",
     "vite": "^8.1.5",

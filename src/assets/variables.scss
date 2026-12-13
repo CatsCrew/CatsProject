@@ -1,27 +1,22 @@
+// Colours, fonts and z-index layers now live in tokens.scss as CSS custom properties.
+// Use var(--green), var(--bg), var(--font-body) and so on instead of SCSS variables.
+// What stays here: values with no token yet, breakpoints (media queries can't read
+// CSS custom properties), and gradients built from tokens.
+
 $aerocat-blue: rgb(71, 139, 195);
-$background-primary: #0a0e1a;
 $background-secondary: #1a1f2e;
 $background-accent: #2a3441;
-
-$z-header: 20;
-$z-overlay: 30;
 
 $breakpoint-xs: 600px;
 $breakpoint-sm: 768px;
 $breakpoint-md: 1024px;
 
-$terminal-green: #00ff88;
-$terminal-blue: #00aaff;
-$terminal-orange: #ff8800;
-$terminal-silver: #c0c0c0;
-$terminal-red: #ff4444;
-$text-secondary: #a0a8b0;
 $divider: #3f3f46;
 
 $font-quote: 'Courier New', ui-monospace, monospace;
 $font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
 
-$cats-gradient-primary: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
-$cats-gradient-accent: linear-gradient(135deg, $terminal-green 0%, $terminal-blue 100%);
+$cats-gradient-primary: linear-gradient(135deg, var(--bg) 0%, #1a1f2e 100%);
+$cats-gradient-accent: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
 $cats-gradient-card: linear-gradient(145deg, #1e2532 0%, #2a3441 100%);
-$discord-gradient: linear-gradient(135deg, #5865f2 0%, #7289da 100%);
+$discord-gradient: linear-gradient(135deg, var(--discord) 0%, #7289da 100%);

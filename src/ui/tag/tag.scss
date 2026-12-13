@@ -1,0 +1,28 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.tag {
+    --tag-color: var(--text-3);
+
+    display: inline-flex;
+    align-items: center;
+    padding: 0 pxToRem(8);
+    font-family: var(--font-mono);
+    font-size: pxToRem(11);
+    color: var(--tag-color);
+    text-transform: uppercase;
+    letter-spacing: pxToRem(1.1);
+    border: pxToRem(1) solid var(--tag-color);
+
+    &.aerocat {
+        --tag-color: var(--species-aerocat);
+    }
+
+    &.landcat {
+        --tag-color: var(--species-landcat);
+    }
+
+    &.proto {
+        --tag-color: var(--species-proto);
+    }
+}

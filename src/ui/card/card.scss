@@ -1,0 +1,29 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.card {
+    background: var(--panel);
+    border: pxToRem(1) solid var(--line);
+
+    .card-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: pxToRem(1) solid var(--line);
+    }
+
+    .card-body {
+        padding: pxToRem(16) pxToRem(24) pxToRem(24) pxToRem(24);
+
+        .title {
+            font-family: var(--font-display);
+            font-size: pxToRem(26);
+        }
+
+        .subtitle {
+            font-family: var(--font-mono);
+            font-size: pxToRem(11);
+            color: var(--text-3);
+        }
+    }
+}

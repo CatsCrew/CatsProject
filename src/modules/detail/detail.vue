@@ -21,7 +21,7 @@
         </section>
         <section class="cat-info-container">
             <component
-                v-if="componentToRender"
+                v-if="componentToRender && cat"
                 :is="componentToRender"
                 :cat="cat"
                 :is-mobile="isMobile">
@@ -37,6 +37,7 @@ import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import { CatType } from "@/models/cat-type.enum";
 import { RouteNames } from "@/app.routes";
+import { CatImage } from "@/models/cat-image.model";
 
 const PrimaryCarousel = defineAsyncComponent(() => import('@/components/primary-carousel/primary-carousel.vue'));
 const GalleryCarousel = defineAsyncComponent(() => import('@/components/gallery-carousel/gallery-carousel.vue'));
@@ -67,9 +68,9 @@ const componentToRender = computed(() => {
 });
 const images = computed(() => {
     const c = cat.value;
-    let allImages: string[] = [];
-    const refUrls: string[] = c?.referenceUrls ?? [];
-    const galUrls: string[] = c?.galleryUrls ?? [];
+    let allImages: CatImage[] = [];
+    const refUrls: CatImage[] = c?.referenceUrls ?? [];
+    const galUrls: CatImage[] = c?.galleryUrls ?? [];
 
     if (refUrls.length) {
         allImages.push(...refUrls);

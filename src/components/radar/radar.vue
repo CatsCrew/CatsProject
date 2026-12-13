@@ -42,7 +42,7 @@
         </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, reactive, onMounted, onBeforeUnmount } from "vue";
 import { useCatsStore } from '@/store';
 import { storeToRefs } from 'pinia';
@@ -68,13 +68,25 @@ const maxDistanceFromCenter = 45; // Maximum distance from center%
 const blipLifetime = 12000; // How long a blip lives before i take them out
 const fadeOutDuration = 2000; // How long fade-out takes
 
-const animationFrameId = ref(null);
-const regenerationTimerId = ref(null);
+interface Blip {
+    id: string;
+    type: string;
+    x: number;
+    y: number;
+    isCurrentlyVisible: boolean;
+    wasHitBySweep: boolean;
+    lastDetectedTime: number;
+    birthTime: number;
+    isExpiring: boolean;
+}
 
-const blips = reactive([]);
+const animationFrameId = ref<number | null>(null);
+const regenerationTimerId = ref<ReturnType<typeof setInterval> | null>(null);
+
+const blips = reactive<Blip[]>([]);
 
 // Choose a blip type proportionally to the available counts
-const getTypeFromCounts = () => {
+const getTypeFromCounts = (): string => {
     const counts = [
         aerocatsCount,
         landcatsCount,
@@ -187,7 +199,7 @@ const animateRadar = () => {
     animationFrameId.value = requestAnimationFrame(animateRadar);
 };
 
-const checkIntersections = (currentTime) => {
+const checkIntersections = (currentTime: number) => {
     const radarCenterX = 50; // In percentage
     const radarCenterY = 50; // In percentage
 

@@ -1,0 +1,12 @@
+@use "@assets/mixins.scss" as *;
+@use "@assets/variables.scss" as *;
+
+.panel {
+    background-color: var(--panel);
+    padding: var(--sp-4);
+
+    &.brackets {
+        @include corner-brackets;
+    }
+}
+

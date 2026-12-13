@@ -17,7 +17,7 @@
 
       .model {
         font-size: pxToRem(18);
-        color: $text-secondary;
+        color: var(--text-3);
       }
     }
 

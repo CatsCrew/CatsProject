@@ -32,7 +32,12 @@ import AccordionPanel from 'primevue/accordionpanel';
 import AccordionHeader from 'primevue/accordionheader';
 import AccordionContent from 'primevue/accordioncontent';
 
-const faqItems = faqJson.faqs;
+interface FaqItem {
+    question: string;
+    answer: string;
+}
+
+const faqItems: FaqItem[] = faqJson.faqs;
 
 const isEmpty = computed(() => faqItems.length === 0);
 </script>

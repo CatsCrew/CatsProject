@@ -17,8 +17,8 @@
     white-space: pre-line;
     font-family: $font-quote;
     font-style: italic;
-    color: $text-secondary;
-    border-left: pxToRem(3) solid $terminal-silver;
+    color: var(--text-3);
+    border-left: pxToRem(3) solid var(--silver);
     background: apply-opacity($background-accent, 0.4);
     border-radius: 0 pxToRem(6) pxToRem(6) 0;
   }
@@ -34,7 +34,7 @@
 
     &.level-3 {
       font-size: pxToRem(16);
-      color: $text-secondary;
+      color: var(--text-3);
     }
   }
 

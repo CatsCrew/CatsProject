@@ -1,0 +1,7 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.section-header {
+    font-family: var(--font-display);
+    font-size: pxToRem(26);
+}

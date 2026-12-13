@@ -10,26 +10,26 @@
     padding-left: pxToRem(16);
 
     &.info {
-        background: rgba(0, 170, 255, 0.1);
-        border-color: $terminal-blue;
-        color: $terminal-blue;
+        background: color-mix(in srgb, var(--blue) 10%, transparent);
+        border-color: var(--blue);
+        color: var(--blue);
     }
 
     &.warning {
-        background: rgba(255, 136, 0, 0.1);
-        border-color: $terminal-orange;
-        color: $terminal-orange
+        background: color-mix(in srgb, var(--orange) 10%, transparent);
+        border-color: var(--orange);
+        color: var(--orange)
     }
 
     &.error {
-        background: rgba(255, 68, 68, 0.1);
-        border-color: $terminal-red;
-        color: $terminal-red;
+        background: color-mix(in srgb, var(--red) 10%, transparent);
+        border-color: var(--red);
+        color: var(--red);
     }
 
     &.success {
         background: rgba(68, 255, 68, 0.1);
-        border-color: $terminal-green;
-        color: $terminal-green;
+        border-color: var(--green);
+        color: var(--green);
     }
 }

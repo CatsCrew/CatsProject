@@ -9,6 +9,33 @@
   @return rgba($color, $opacity);
 }
 
+@mixin corner-brackets($size: var(--bracket), $thickness: 3px, $color: var(--green)) {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: $size;
+    height: $size;
+    border: 0 solid $color;
+    pointer-events: none;
+  }
+  &::before { 
+    top: -1px; 
+    left: -1px; 
+    border-top-width: $thickness; 
+    border-left-width: $thickness; 
+}
+
+  &::after { 
+    bottom: -1px; 
+    right: -1px; 
+    border-bottom-width: $thickness; 
+    border-right-width: $thickness; 
+}
+}
+
 @mixin gradient-text($gradient) {
     background: $gradient;
     -webkit-background-clip: text;

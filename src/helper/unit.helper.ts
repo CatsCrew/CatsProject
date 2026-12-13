@@ -10,7 +10,7 @@ export class UnitHelper {
    * @returns {string} The formatted height string.
    */
   public static formatHeightForLocale(
-    heightInMeters: number,
+    heightInMeters: number | undefined,
     locale: string,
     includeInches = true
   ) {
@@ -24,7 +24,7 @@ export class UnitHelper {
 
     // Rough mapping of locales to preferred height units.
     // This is a simplified example and might need to be expanded for more edge cases.
-    const localeUnitMap = {
+    const localeUnitMap: Record<string, string> = {
       // // English-speaking countries often use imperial for height
       // "en-US": "foot", // US uses feet and inches
       // "en-GB": "foot", // UK commonly uses feet and inches for height
@@ -121,7 +121,7 @@ export class UnitHelper {
    * @returns {string} The formatted weight string.
    */
   public static formatWeightForLocale(
-    weightInKg: number,
+    weightInKg: number | undefined,
     locale: string,
     includeStoneAndPounds = false
   ) {
@@ -135,7 +135,7 @@ export class UnitHelper {
 
     // Rough mapping of locales to preferred weight units.
     // This is a simplified example and might need to be expanded.
-    const localeUnitMap = {
+    const localeUnitMap: Record<string, string> = {
       // // English-speaking countries
       // "en-US": "pound", // US uses pounds
       // "en-GB": "pound", // UK uses stones and pounds (culturally), or just pounds, or kg

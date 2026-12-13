@@ -27,7 +27,7 @@ const router = createRouter({
 
 const pinia = createPinia();
 
-createApp(App)
+const app = createApp(App)
   .use(router)
   .use(pinia)
   .use(ToastService)
@@ -41,5 +41,12 @@ createApp(App)
       },
     }
   })
-  .directive('tooltip', Tooltip)
-  .mount("#app");
+  .directive('tooltip', Tooltip);
+
+// Wait for the first navigation (including its lazy route chunk) to resolve
+// before mounting. Otherwise the app shell (header/footer) paints on an
+// empty page and jumps once the chunk arrives, causing large CLS on lazy
+// routes such as /about or /characters/aerocats.
+router.isReady().then(() => {
+  app.mount("#app");
+});

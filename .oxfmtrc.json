@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "tabWidth": 4,
+  "singleQuote": true,
+  "vueIndentScriptAndStyle": false,
+  "ignorePatterns": [],
+  "bracketSameLine": true
+}

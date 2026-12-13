@@ -3,199 +3,152 @@
 <template>
     <div class="homepage-container">
         <div class="hero-container">
-            <div class="hero-content">
-                <div class="classification-badge">
-                    <div class="status">SPECIES STATUS</div>
-                    <div class="availability">SEMI-OPEN</div>
+            <div class="welcome-container">
+                <div class="hero-title">Controlled Autonomic Tactical Systems</div>
+                <p class="hero-description">
+                    A semi-open species of machine cats built from aircraft, ground vehicles and the
+                    robots that came before them. Create your own unit, or browse the archive.
+                </p>
+                <div class="hero-info">
+                    <div class="hero-item">
+                        <span class="hero-item-title">STATUS</span>
+                        <span class="hero-item-value primary">SEMI-OPEN</span>
+                    </div>
+                    <div class="hero-item">
+                        <span class="hero-item-title">CLASS</span>
+                        <span class="hero-item-value rating">R-18+</span>
+                    </div>
+                    <div class="hero-item">
+                        <span class="hero-item-title">UNITS</span>
+                        <span class="hero-item-value active-units">0</span>
+                    </div>
                 </div>
-                <h2 class="hero-title">CONTROLLED AUTONOMIC TACTICAL SYSTEMS</h2>
-                <div class="hero-description">
-                    <p class="hero-subtext">This species is a semi-open species! We provide all basic features such as general character creation and ownership. However, we kindly ask that you undergo age verification for R18+ content. Please use the C.A.T.S Discord for R18+ content.</p>
-                    <div class="warning">This species can include a wide range of NSFW and NSFL content such as war machines, disaster relief, rubber textures, and robotics, so it is fundamentally classified as R-18+.</div>
-                </div>
-                <div class="hero-stats">
-                    <Card>
-                        <template #content>
-                            <div class="hero-stat-item">
-                                <div class="hero-stat-item-label active-units">
-                                    0
-                                </div>
-                                <div class="hero-stat-item-value">
-                                    Active Units
-                                </div>
-                            </div>
-                        </template>
-                    </Card>
-                    <Card>
-                        <template #title>
-                            <div class="composition-title">
-                                Composition
-                            </div>
-                        </template>
-                        <template #content>
-                            <MeterGroup
-                                :value="catMetergroupItems"
-                                aria-label="C.A.T.S composition by species">
-                                <template #label="{ value }">
-                                    <ol class="markers">
-                                        <li
-                                            class="marker-label"
-                                            v-for="meterItem in value"
-                                            :key="meterItem.label">
-                                            <span class="marker" :style="{ 'background-color': meterItem.color }"></span>
-                                            <span>{{ meterItem.label }}</span>
-                                        </li>
-                                    </ol>
-                                </template>
-                            </MeterGroup>
-                        </template>
-                    </Card>
+                <div class="btn-group">
+                    <Button variant="primary" :to="{ name: RouteNames.Aerocats }">
+                        ENTER THE HANGAR
+                    </Button>
+                    <Button variant="secondary" :to="{ name: RouteNames.Lore }">
+                        READ THE LORE
+                    </Button>
                 </div>
             </div>
             <div class="hero-visual">
                 <Radar></Radar>
             </div>
         </div>
-        <div class="species-overview">
-            <div class="species-header">
-                <h3 class="header-text">SPECIES CLASSIFICATIONS</h3>
-                <div class="divider"></div>
+        <div class="advisory-container">
+            <div class="advisory-title">ADVISORY</div>
+            <div class="advisory-content">
+                This species can include NSFW and NSFL themes such as war machines, disaster relief,
+                rubber textures and robotics, and is classified R-18+. Age verification for R18+
+                content happens on the C.A.T.S Discord.
             </div>
-            <div class="species-grid">
-                <Card class="cat-card">
-                    <template #title>
-                        <div class="logo-container">
-                            <img :src="Aerocat" alt="Aerocat Logo" width="240" height="240" class="cat-logo aerocat"/>
-                            <div class="cat-type">AEROCATS</div>
+        </div>
+        <div class="species-container">
+            <SectionHeader title="Species" />
+            <div class="species-cards">
+                <template v-for="species in speciesCards" :key="species.title">
+                    <Card :title="species.title" :subtitle="species.basis" class="species-card">
+                        <template #header>
+                            <img class="cat-logo" :src="species.image" />
+                        </template>
+                        <template #tag>
+                            <Tag :type="species.kind" />
+                        </template>
+                        <div class="species-content">
+                            <p class="cat-description">{{ species.description }}</p>
+                            <router-link class="species-link" :to="{ name: RouteNames.Characters }">
+                                OPEN DATABASE
+                            </router-link>
                         </div>
-                    </template>
-                    <template #content>
-                        <p>CATS developed and modified based on aircraft. They first emerged after the collapse of ISEA, as existing flight-type CATS were reconfigured into new forms. Today, they’ve become so diverse that many are now released as complete, standalone units rather than conversions.</p>
-                        <Banner :type="BannerType.Info">
-                            Inspired by aircraft, AEROCATS are capable of performing a wide range of tasks, from military operations to civilian aviation roles.
-                        </Banner>
-                    </template>
-                    <template #footer>
-                        <router-link class="gradient-btn" :to="{ name: RouteNames.Aerocats }">
-                            Access Database <i class="pi pi-icon pi-arrow-right"></i>
-                        </router-link>
-                    </template>
-                </Card>
-                <Card class="cat-card">
-                    <template #title>
-                        <div class="logo-container">
-                            <img :src="Landcat" alt="Landcat Logo" width="344" height="320" class="cat-logo landcat"/>
-                            <div class="cat-type">LANDCATS</div>
-                        </div>
-                    </template>
-                    <template #content>
-                        <p>CATS developed and modified based on military and civilian ground vehicles. They first emerged after the collapse of ISEA, created by reconfiguring existing ground-type CATS. Today, they’ve evolved into a wide variety of models, many of which are now released as complete, standalone units rather than modified versions.</p>
-                        <Banner :type="BannerType.Success">
-                            Inspired by wheeled and tracked ground vehicles, LANDCATS operate across both military and civilian service roles.
-                        </Banner>
-                    </template>
-                    <template #footer>
-                        <router-link class="gradient-btn" :to="{ name: RouteNames.Landcats }">
-                            Access Database <i class="pi pi-icon pi-arrow-right"></i>
-                        </router-link>
-                    </template>
-                </Card>
-                <Card class="cat-card">
-                    <template #title>
-                        <div class="logo-container">
-                            <img :src="Proto" alt="Proto Logo" width="240" height="240" class="cat-logo proto"/>
-                            <div class="cat-type">PROTOS</div>
-                        </div>
-                    </template>
-                    <template #content>
-                        <p>PROTOs were developed before the CATS and served as the foundation for many of their technologies. In the world's setting, they function as support robots. They are a sub-species, not a main species.</p>
-                    </template>
-                    <template #footer>
-                        <router-link class="gradient-btn" :to="{ name: RouteNames.Protos }">
-                            Access Database <i class="pi pi-icon pi-arrow-right"></i>
-                        </router-link>
-                    </template>
-                </Card>
-                <Card>
-                    <template #title>
-                        <div class="title">
-                            Available Communication
-                        </div>
-                    </template>
-                    <template #content>
-                        <div class="communication-container">
-                            <div class="communication-item">
-                                <div class="communication-content">
-                                    <div class="communication-header">
-                                        <div class="communication-title">
-                                            Discord Server
-                                        </div>
-                                        <div class="communication-subtitle">
-                                            C.A.T.S
-                                        </div>
-                                    </div>
-                                    <a class="discord-btn" :href="discordUrl" target="_blank">
-                                        <i class="pi pi-icon pi-discord"></i>
-                                        Join
-                                    </a>
-                                </div>
-                                <Banner :type="BannerType.Warning">
-                                    Only users 20+ will be accepted
-                                </Banner>
-                            </div>
-                        </div>
-                    </template>
-                </Card>
+                    </Card>
+                </template>
             </div>
+        </div>
+        <div class="communications-container">
+            <div class="status-content">
+                <SectionHeader title="Status board"></SectionHeader>
+                <div class="unit-counts">
+                    <div class="unit-card">
+                        <span class="unit-title">ACTIVE UNITS</span>
+                        <span class="unit-count active-units">0</span>
+                    </div>
+                    <div class="unit-card aerocat">
+                        <span class="unit-title">AEROCATS</span>
+                        <span class="unit-count aerocats-units">0</span>
+                    </div>
+                    <div class="unit-card landcat">
+                        <span class="unit-title">LANDCATS</span>
+                        <span class="unit-count landcats-units">0</span>
+                    </div>
+                    <div class="unit-card proto">
+                        <span class="unit-title">PROTOS</span>
+                        <span class="unit-count protos-units">0</span>
+                    </div>
+                </div>
+            </div>
+            <Panel class="comms-panel">
+                <span class="panel-title">C.A.T.S Discord</span>
+                <span class="panel-text">Archive access, registry and community</span>
+                <span class="panel-warning">ONLY USERS 20+ ACCEPTED</span>
+                <Button variant="discord">JOIN SERVER</Button>
+            </Panel>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 import Radar from '@/components/radar/radar.vue';
-import Card from '@/components/card/card.vue';
 import Aerocat from '@assets/images/aerocats_logo.avif';
 import Landcat from '@assets/images/landcats_logo.avif';
 import Proto from '@assets/images/proto_logo.avif';
 import { RouteNames } from '@/route-names';
-import Banner from '@/components/banner/banner.vue';
-import { BannerType } from '@/models/banner-type.enum';
 import { useCatsStore } from '@/store';
 import { storeToRefs } from 'pinia';
-import MeterGroup, { MeterItem } from 'primevue/metergroup';
 import { gsap } from 'gsap';
+import Button from '@/ui/button/button.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
+import Card from '@/ui/card/card.vue';
+import { SpeciesCard } from '@/models/species-card.model';
+import Tag from '@/ui/tag/tag.vue';
+import { TagType } from '@/models/tag-type.enum';
+import Panel from '@/ui/panel/panel.vue';
 
 const cat$ = useCatsStore();
 const { cats, aerocats, landcats, protos, discordUrl } = storeToRefs(cat$);
 
 let ctx: gsap.Context | undefined;
 
-const catMetergroupItems = computed<MeterItem[]>(() => {
-    const meterItems: MeterItem[] = [];
-
-    const totalCats = cats.value?.length ?? 1;
-
-    meterItems.push({
-        label: 'Aerocats',
-        value: aerocats.value?.length / totalCats * 100,
-        color: '#00aaff'
-    });
-
-    meterItems.push({
-        label: 'Landcats',
-        value: landcats.value?.length / totalCats * 100,
-        color: '#00ff88'
-    });
-
-    meterItems.push({
-        label: 'Protos',
-        value: protos.value?.length / totalCats * 100,
-        color: '#C0C0C0'
-    });
-
-    return meterItems;
-});
+const speciesCards: SpeciesCard[] = [
+    {
+        title: 'AEROCATS',
+        kind: TagType.Aerocat,
+        basis: 'AIRCRAFT',
+        description:
+            'Built on aircraft after the collapse of ISEA. Flight-type CATS were reconfigured into new forms and now fill roles from military operations to civilian aviation.',
+        image: Aerocat,
+        to: { name: RouteNames.Aerocats },
+    },
+    {
+        title: 'LANDCATS',
+        kind: TagType.Landcat,
+        basis: 'GROUND VEHICLES',
+        description:
+            'Reconfigured from ground-type CATS after the collapse of ISEA. Inspired by wheeled and tracked vehicles, they serve across military and civilian roles.',
+        image: Landcat,
+        to: { name: RouteNames.Landcats },
+    },
+    {
+        title: 'PROTOS',
+        kind: TagType.Proto,
+        basis: 'PRE-CATS ROBOTOICS',
+        description:
+            'Developed before the CATS and the foundation for many of their technologies. A support-robot sub-species rather than a main line.',
+        image: Proto,
+        to: { name: RouteNames.Protos },
+    },
+];
 
 onMounted(async () => {
     await cat$.initialize();
@@ -206,8 +159,35 @@ onMounted(async () => {
             duration: 2,
             ease: 'power1.out',
             snap: {
-                innerText: 1
-            }
+                innerText: 1,
+            },
+        });
+
+        gsap.to('.aerocats-units', {
+            innerText: aerocats.value?.length,
+            duration: 2,
+            ease: 'power1.out',
+            snap: {
+                innerText: 1,
+            },
+        });
+
+        gsap.to('.landcats-units', {
+            innerText: landcats.value?.length,
+            duration: 2,
+            ease: 'power1.out',
+            snap: {
+                innerText: 1,
+            },
+        });
+
+        gsap.to('.protos-units', {
+            innerText: protos.value?.length,
+            duration: 2,
+            ease: 'power1.out',
+            snap: {
+                innerText: 1,
+            },
         });
     });
 });
@@ -215,5 +195,4 @@ onMounted(async () => {
 onUnmounted(() => {
     ctx?.revert();
 });
-
 </script>

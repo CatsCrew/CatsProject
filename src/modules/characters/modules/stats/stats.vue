@@ -145,9 +145,10 @@ import Timeline from 'primevue/timeline';
 import { useCatsStore } from '@/store';
 import { storeToRefs } from 'pinia';
 import { gsap } from 'gsap';
+import { token } from '@/helper/token.helper';
 
 ChartJS.register(VennDiagramController, ArcSlice);
-ChartJS.defaults.color = "#a0a8b0";
+ChartJS.defaults.color = token('--text-3', '#a0a8b0');
 ChartJS.defaults.borderColor = "rgba(255, 255, 255, 0.08)";
 ChartJS.defaults.font.family = "'SFMono-Regular', Menlo, ui-monospace, monospace";
 
@@ -326,7 +327,7 @@ const aerocatOptionalFieldFillRate = computed(() => {
             {
                 label: 'Aerocat Field Fill Rate (%)',
                 data: fillRates,
-                backgroundColor: '#00aaff'
+                backgroundColor: token('--blue', '#00aaff')
             }
         ]
     };
@@ -359,7 +360,7 @@ const landcatOptionalFieldFillRate = computed(() => {
             {
                 label: 'Landcat Field Fill Rate (%)',
                 data: fillRates,
-                backgroundColor: '#00ff88'
+                backgroundColor: token('--green', '#00ff88')
             }
         ]
     };
@@ -391,7 +392,7 @@ const protoOptionalFieldFillRate = computed(() => {
             {
                 label: 'Proto Field Fill Rate (%)',
                 data: fillRates,
-                backgroundColor: '#c0c0c0'
+                backgroundColor: token('--silver', '#c0c0c0')
             }
         ]
     };
@@ -410,7 +411,7 @@ const outdatedPercentageChartData = computed(() => {
             {
                 label: 'Outdated Percentage (%)',
                 data: [aerocatOutdated, landcatOutdated],
-                backgroundColor: ['#00aaff', '#00ff88']
+                backgroundColor: [token('--blue', '#00aaff'), token('--green', '#00ff88')]
             }
         ]
     };

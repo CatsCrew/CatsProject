@@ -20,7 +20,7 @@
       gap: pxToRem(32);
 
       .card-container {
-        color: $text-secondary;
+        color: var(--text-3);
       }
 
       .header {
@@ -39,7 +39,7 @@
 
       .header {
         font-size: pxToRem(24);
-        color: $terminal-blue;
+        color: var(--blue);
       }
 
       .about-creator-content {
@@ -57,9 +57,9 @@
             flex-direction: row;
             gap: pxToRem(8);
             padding: pxToRem(16);
-            background: rgba(0, 170, 255, 0.1);
+            background: color-mix(in srgb, var(--blue) 10%, transparent);
             border-radius: pxToRem(8);
-            border: 1px solid rgba(0, 170, 255, 0.2);
+            border: 1px solid color-mix(in srgb, var(--blue) 20%, transparent);
 
             .creator-avatar {
               width: pxToRem(64);
@@ -78,7 +78,7 @@
               justify-content: space-evenly;
 
               .title {
-                color: $text-secondary;
+                color: var(--text-3);
               }
             }
           }
@@ -88,13 +88,13 @@
 
     .about-card-header {
       font-size: pxToRem(24);
-      color: $terminal-green;
+      color: var(--green);
     }
 
     .divider {
       height: pxToRem(2);
       width: 100%;
-      background-color: rgba(0, 170, 255, 0.2);
+      background-color: color-mix(in srgb, var(--blue) 20%, transparent);
       border-radius: pxToRem(4);
     }
 
@@ -109,7 +109,7 @@
         }
 
         .sub-text {
-          color: $text-secondary;
+          color: var(--text-3);
         }
 
         p {
@@ -133,7 +133,7 @@
 
           &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--discord) 40%, transparent);
             border-color: rgba(255, 255, 255, 0.2);
           }
 
@@ -144,7 +144,7 @@
       }
 
       .discord-contacts-container {
-        color: $text-secondary;
+        color: var(--text-3);
 
         .discord-contacts {
           display: flex;

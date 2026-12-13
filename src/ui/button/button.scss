@@ -1,0 +1,52 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+@use '@assets/tokens.scss';
+
+.btn-component {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: pxToRem(12);
+    min-height: pxToRem(48);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: pxToRem(14);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    margin: 0;
+    text-decoration: none;
+    padding: pxToRem(12) pxToRem(32);
+    transition:
+        filter 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+
+    &:hover {
+        filter: brightness(1.1);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    &.primary {
+        background: var(--green);
+        color: var(--on-accent);
+    }
+
+    &.secondary {
+        background: transparent;
+        border: pxToRem(1) solid var(--line-strong);
+        color: var(--text);
+    }
+
+    &.discord {
+        background: var(--discord);
+        color: var(--text);
+    }
+}
