@@ -1,0 +1,27 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.banner {
+    --banner-color: var(--blue);
+
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(8);
+    padding: pxToRem(16) pxToRem(24);
+    border-left: pxToRem(3) solid var(--banner-color);
+
+    &.warning {
+        --banner-color: var(--orange);
+    }
+
+    .banner-title {
+        font-family: var(--font-mono);
+        font-size: pxToRem(12);
+        color: var(--banner-color);
+    }
+
+    .banner-description {
+        font-size: pxToRem(15);
+        color: var(--text-2);
+    }
+}

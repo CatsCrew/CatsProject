@@ -24,10 +24,14 @@
                     </div>
                 </div>
                 <div class="btn-group">
-                    <Button variant="primary" :to="{ name: RouteNames.Aerocats }">
+                    <Button
+                        variant="primary"
+                        :to="{ name: RouteNames.Aerocats }">
                         ENTER THE HANGAR
                     </Button>
-                    <Button variant="secondary" :to="{ name: RouteNames.Lore }">
+                    <Button
+                        variant="secondary"
+                        :to="{ name: RouteNames.Lore }">
                         READ THE LORE
                     </Button>
                 </div>
@@ -47,17 +51,26 @@
         <div class="species-container">
             <SectionHeader title="Species" />
             <div class="species-cards">
-                <template v-for="species in speciesCards" :key="species.title">
-                    <Card :title="species.title" :subtitle="species.basis" class="species-card">
+                <template
+                    v-for="species in speciesCards"
+                    :key="species.title">
+                    <Card
+                        :title="species.title"
+                        :subtitle="species.basis"
+                        class="species-card">
                         <template #header>
-                            <img class="cat-logo" :src="species.image" />
+                            <img
+                                class="cat-logo"
+                                :src="species.image" />
                         </template>
                         <template #tag>
                             <Tag :type="species.kind" />
                         </template>
                         <div class="species-content">
                             <p class="cat-description">{{ species.description }}</p>
-                            <router-link class="species-link" :to="{ name: RouteNames.Characters }">
+                            <router-link
+                                class="species-link"
+                                :to="{ name: RouteNames.Characters }">
                                 OPEN DATABASE
                             </router-link>
                         </div>
@@ -87,11 +100,18 @@
                     </div>
                 </div>
             </div>
-            <Panel class="comms-panel">
+            <Panel
+                class="comms-panel"
+                brackets>
                 <span class="panel-title">C.A.T.S Discord</span>
                 <span class="panel-text">Archive access, registry and community</span>
                 <span class="panel-warning">ONLY USERS 20+ ACCEPTED</span>
-                <Button variant="discord">JOIN SERVER</Button>
+                <Button
+                    variant="discord"
+                    :href="discordUrl">
+                    <i class="ti ti-brand-discord"> </i>
+                    JOIN SERVER
+                </Button>
             </Panel>
         </div>
     </div>

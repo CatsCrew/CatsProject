@@ -15,7 +15,10 @@
                 </router-link>
             </div>
             <span>Created by Dr. Presto and Dr. Karbine</span>
-            <Button variant="discord" size="medium"> JOIN THE C.A.T.S DISCORD </Button>
+            <Button variant="discord">
+                <i class="ti ti-brand-discord"> </i>
+                JOIN THE C.A.T.S DISCORD
+            </Button>
         </div>
         <div class="footer-section">
             <div class="link-container">

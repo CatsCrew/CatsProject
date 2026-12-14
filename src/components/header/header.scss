@@ -198,6 +198,7 @@
                     position: relative;
                     padding: pxToRem(8) pxToRem(12);
                     cursor: pointer;
+                    color: var(--text-2);
 
                     a {
                         display: flex;

@@ -7,10 +7,10 @@
     gap: pxToRem(64);
 
     .hero-container {
-        display: grid;
-        grid-template-columns: 3fr 2fr;
+        display: flex;
+        flex-direction: row;
         align-items: center;
-        gap: pxToRem(24);
+        gap: pxToRem(64);
 
         @media screen and (max-width: $breakpoint-md) {
             grid-template-columns: repeat(1, 1fr);
@@ -24,12 +24,9 @@
             .hero-title {
                 font-family: var(--font-display);
                 font-size: pxToRem(56);
-                white-space: nowrap;
-                @include gradient-text($cats-gradient-accent);
 
                 @media screen and (max-width: $breakpoint-xs) {
                     font-size: pxToRem(18);
-                    white-space: unset;
                 }
             }
 
@@ -114,6 +111,7 @@
 
         .cat-logo {
             height: pxToRem(120);
+            margin: pxToRem(40) 0;
         }
 
         .species-link {
@@ -144,7 +142,7 @@
                     height: min-content;
                     background: var(--panel);
                     border: pxToRem(1) solid var(--line);
-                    border-top: pxToRem(2) solid var(--border-top-color);
+                    border-top: pxToRem(3) solid var(--border-top-color);
                     gap: pxToRem(16);
                     padding: pxToRem(16);
 

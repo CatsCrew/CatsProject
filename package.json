@@ -19,6 +19,7 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@primeuix/themes": "^3.0.0",
     "@scrambl/vue": "^0.1.1",
+    "@tabler/icons-webfont": "^3.58.0",
     "@types/object-hash": "^3.0.6",
     "@vueuse/components": "^14.4.0",
     "@vueuse/core": "^14.4.0",
