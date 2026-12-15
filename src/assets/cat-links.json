@@ -1,70 +1,37 @@
 {
-    "links": [
-        {
-            "cats": [
-                "Radian the Raptor",
-                "Const the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "Bolt the Raptor",
-                "Byte the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "Pehr the Gripen",
-                "Pehr the Proto I"
-            ]
-        },
-        {
-            "cats": [
-                "Acting Captain Tai",
-                "Shiela the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "St. Ogn. Stanisław the Star",
-                "Stanisław the Proto P"
-            ]
-        },
-        {
-            "cats": [
-                "Mikhail the Merkava",
-                "Mikhail the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "Scar the Abrams X",
-                "Yumi the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "Eddie the Hawkeye",
-                "Eddie the Proto P"
-            ]
-        },
-        {
-            "cats": [
-                "Shnur the Grach",
-                "Shnur the Proto 2.0"
-            ]
-        },
-        {
-            "cats": [
-                "Pérez the Flanker-C",
-                "Perez the Proto I"
-            ]
-        },
-        {
-            "cats": [
-                "Kuba the Fulcrum",
-                "Jan the Proto 2.0"
-            ]
-        }
-    ]
+  "links": [
+    {
+      "cats": ["Radian the Raptor", "Const the Proto 2.0"]
+    },
+    {
+      "cats": ["Bolt the Raptor", "Byte the Proto 2.0"]
+    },
+    {
+      "cats": ["Pehr the Gripen", "Pehr the Proto I"]
+    },
+    {
+      "cats": ["Acting Captain Tai", "Shiela the Proto 2.0"]
+    },
+    {
+      "cats": ["St. Ogn. Stanisław the Star", "Stanisław the Proto P"]
+    },
+    {
+      "cats": ["Mikhail the Merkava", "Mikhail the Proto 2.0"]
+    },
+    {
+      "cats": ["Scar the Abrams X", "Yumi the Proto 2.0"]
+    },
+    {
+      "cats": ["Eddie the Hawkeye", "Eddie the Proto P"]
+    },
+    {
+      "cats": ["Shnur the Grach", "Shnur the Proto 2.0"]
+    },
+    {
+      "cats": ["Pérez the Flanker-C", "Perez the Proto I"]
+    },
+    {
+      "cats": ["Kuba the Fulcrum", "Jan the Proto 2.0"]
+    }
+  ]
 }

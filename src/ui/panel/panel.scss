@@ -1,5 +1,5 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .panel {
     background-color: var(--panel);
@@ -9,4 +9,3 @@
         @include corner-brackets;
     }
 }
-

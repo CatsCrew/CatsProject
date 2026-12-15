@@ -1,7 +1,9 @@
 <style lang="scss" scoped src="./tag.scss"></style>
 
 <template>
-    <span class="tag" :class="type">
+    <span
+        class="tag"
+        :class="type">
         {{ type }}
     </span>
 </template>

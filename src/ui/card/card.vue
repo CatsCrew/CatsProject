@@ -1,7 +1,10 @@
 <style lang="scss" scoped src="./card.scss"></style>
 
 <template>
-    <component :is="tag" v-bind="linkProps" class="card">
+    <component
+        :is="tag"
+        v-bind="linkProps"
+        class="card">
         <div class="card-header">
             <slot name="header"></slot>
         </div>
@@ -10,7 +13,9 @@
             <div class="title">
                 {{ title }}
             </div>
-            <div v-if="subtitle" class="subtitle">
+            <div
+                v-if="subtitle"
+                class="subtitle">
                 {{ subtitle }}
             </div>
             <slot></slot>

@@ -2,20 +2,24 @@
 @use '@assets/variables.scss' as *;
 
 .lore-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: pxToRem(24);
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(16);
 
-    @media screen and (max-width: $breakpoint-md) {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .lore-documents {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: pxToRem(24);
 
-    @media screen and (max-width: $breakpoint-xs) {
-        grid-template-columns: repeat(1, 1fr);
-        gap: pxToRem(16);
-    }
+        @media screen and (max-width: $breakpoint-md) {
+            grid-template-columns: repeat(2, 1fr);
+        }
 
-    .lore-document {
+        @media screen and (max-width: $breakpoint-xs) {
+            grid-template-columns: repeat(1, 1fr);
+            gap: pxToRem(16);
+        }
+
         .document-card {
             display: flex;
             flex-direction: column;
@@ -64,6 +68,10 @@
                         color: var(--text);
 
                         .culture {
+                            color: var(--green);
+                        }
+
+                        &:hover {
                             color: var(--green);
                         }
                     }

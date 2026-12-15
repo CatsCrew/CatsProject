@@ -1,36 +1,36 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .character-modal-container {
-  &.p-dialog {
-    width: 75vw;
-    
-    @media screen and (max-width: $breakpoint-xs) {
-      width: 100%;
-      border-radius: 0;
-      margin: 0 !important;
-      border-top-left-radius: pxToRem(12);
-      border-top-right-radius: pxToRem(12);
+    &.p-dialog {
+        width: 75vw;
+
+        @media screen and (max-width: $breakpoint-xs) {
+            width: 100%;
+            border-radius: 0;
+            margin: 0 !important;
+            border-top-left-radius: pxToRem(12);
+            border-top-right-radius: pxToRem(12);
+        }
     }
-  }
 
-  .cat-name {
-    font-size: pxToRem(20);
-  }
-  
-  .modal-content {
-    .cat-content {
-      display: flex;
-      flex-direction: column;
-      gap: pxToRem(16);
-
-      .cat-model {
+    .cat-name {
         font-size: pxToRem(20);
-      }
-
-      .cat-name {
-        font-size: pxToRem(16);
-      }
     }
-  }
+
+    .modal-content {
+        .cat-content {
+            display: flex;
+            flex-direction: column;
+            gap: pxToRem(16);
+
+            .cat-model {
+                font-size: pxToRem(20);
+            }
+
+            .cat-name {
+                font-size: pxToRem(16);
+            }
+        }
+    }
 }

@@ -1,19 +1,19 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .detail-container {
-  display: flex;
-  flex-direction: column;
-  gap: pxToRem(8);
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(8);
 
-  .back-container {
-    .back-btn {
-      background: transparent;
-      margin: 0;
-      padding: 0;
-      border: none;
-      cursor: pointer;
-      color: white;
+    .back-container {
+        .back-btn {
+            background: transparent;
+            margin: 0;
+            padding: 0;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
     }
-  }
 }

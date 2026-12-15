@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="footer-section">
-            <Panel>
+            <Panel brackets>
                 <div class="system-info-container">
                     <span class="system-info-header">SYSTEM INFO</span>
                     <div class="system-info-row">
@@ -68,10 +68,12 @@
 </template>
 
 <script setup lang="ts">
-import { RouteNames } from '../../app.routes';
-import Panel from '@/ui/panel/panel.vue';
-import Button from '@/ui/button/button.vue';
 import CatsLogo from '@assets/images/cats_logo.png';
+
+import Button from '@/ui/button/button.vue';
+import Panel from '@/ui/panel/panel.vue';
+
+import { RouteNames } from '../../app.routes';
 
 const updatedDate = new Date(import.meta.env.VITE_APP_LAST_UPDATED ?? new Date('2025-09-08'));
 const version = '2.0.0';

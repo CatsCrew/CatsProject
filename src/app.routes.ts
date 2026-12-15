@@ -1,6 +1,8 @@
-import { RouteRecordRaw } from "vue-router";
-import { useCatsStore } from '@/store';
+import { RouteRecordRaw } from 'vue-router';
 import { RouteLocationNormalized } from 'vue-router';
+
+import { useCatsStore } from '@/store';
+
 import Home from './modules/home/home.vue';
 import { RouteNames } from './route-names';
 
@@ -14,8 +16,8 @@ const RoutePathNames = {
     [RouteNames.Characters]: '/characters',
     [RouteNames.Character]: '/character/:id',
     [RouteNames.Lore]: '/lore',
-    [RouteNames.FAQ]: '/faq'
-}
+    [RouteNames.FAQ]: '/faq',
+};
 
 async function onBeforeEnterDetail(to: RouteLocationNormalized) {
     const catStore = useCatsStore();
@@ -32,22 +34,22 @@ export const routes: RouteRecordRaw[] = [
     {
         path: RoutePathNames[RouteNames.Home],
         name: RouteNames.Home,
-        component: Home
+        component: Home,
     },
     {
         path: RoutePathNames[RouteNames.About],
         name: RouteNames.About,
-        component: () => import('./modules/about/about.vue')
+        component: () => import('./modules/about/about.vue'),
     },
     {
         path: RoutePathNames[RouteNames.SpeciesSheet],
         name: RouteNames.SpeciesSheet,
-        component: () => import('./modules/species-sheet/species-sheet.vue')
+        component: () => import('./modules/species-sheet/species-sheet.vue'),
     },
     {
         path: RoutePathNames[RouteNames.Assets],
         name: RouteNames.Assets,
-        component: () => import('./modules/assets/assets.vue')
+        component: () => import('./modules/assets/assets.vue'),
     },
     {
         path: RoutePathNames[RouteNames.Characters],
@@ -72,9 +74,9 @@ export const routes: RouteRecordRaw[] = [
             {
                 path: RouteNames.Stats,
                 name: RouteNames.Stats,
-                component: () => import('./modules/characters/modules/stats/stats.vue')
-            }
-        ]
+                component: () => import('./modules/characters/modules/stats/stats.vue'),
+            },
+        ],
     },
     {
         path: RoutePathNames[RouteNames.Character],
@@ -86,17 +88,17 @@ export const routes: RouteRecordRaw[] = [
     {
         path: RoutePathNames[RouteNames.Lore],
         name: RouteNames.Lore,
-        component: () => import('./modules/lore/lore.vue')
+        component: () => import('./modules/lore/lore.vue'),
     },
     {
         path: RoutePathNames[RouteNames.FAQ],
         name: RouteNames.FAQ,
-        component: () => import('./modules/faq/faq.vue')
+        component: () => import('./modules/faq/faq.vue'),
     },
     {
         // Catch-all route for Vue 3
         path: '/:pathMatch(.*)*',
         name: RouteNames.Error,
-        component: () => import('./components/error-page/error-page.vue')
-    }
+        component: () => import('./components/error-page/error-page.vue'),
+    },
 ];

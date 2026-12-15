@@ -9,7 +9,7 @@
                     v-model="catType"
                     :options="catOptions"
                     :allow-empty="false"
-                    @change="onLanguageSelected"/>
+                    @change="onLanguageSelected" />
             </div>
             <div
                 v-if="hasLanguageSupport(catType)"
@@ -22,12 +22,14 @@
                     option-label="name"
                     option-value="value"
                     :allow-empty="false"
-                    @change="onLanguageSelected"/>
+                    @change="onLanguageSelected" />
             </div>
         </div>
         <div class="species-sheet-content-container">
             <div class="embla">
-                <div class="embla__viewport" :ref="(el) => emblaRef = el as HTMLElement">
+                <div
+                    class="embla__viewport"
+                    :ref="(el) => (emblaRef = el as HTMLElement)">
                     <div class="embla__container">
                         <div
                             v-for="image in images"
@@ -39,7 +41,7 @@
                                     class="ref-sheet-img"
                                     alt="species sheet image"
                                     :src="image"
-                                    @click="onImageClicked(image)"/>
+                                    @click="onImageClicked(image)" />
                                 <button
                                     class="image-overlay"
                                     @click="onImageClicked(image)">
@@ -65,14 +67,15 @@
                         </button>
                     </div>
 
-                    <div class="embla__dots" v-if="images?.length > 1">
+                    <div
+                        class="embla__dots"
+                        v-if="images?.length > 1">
                         <button
                             v-for="(_, index) in images"
                             :key="index"
                             ref="dotNodes"
                             class="embla__dot"
-                            @click="dotClicked(index)">
-                        </button>
+                            @click="dotClicked(index)"></button>
                     </div>
                 </div>
             </div>
@@ -86,17 +89,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, useTemplateRef, defineAsyncComponent } from 'vue';
-import SelectButton from 'primevue/selectbutton';
 import { Language } from '@models/language.enum';
-import { CatType } from '@/models/cat-type.enum';
-import { useCatsStore } from '@/store';
-import { storeToRefs } from 'pinia';
-import emblaCarouselVue from "embla-carousel-vue";
 import ClassNames from 'embla-carousel-class-names';
+import emblaCarouselVue from 'embla-carousel-vue';
+import { storeToRefs } from 'pinia';
+import SelectButton from 'primevue/selectbutton';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-const ImageViewer = defineAsyncComponent(() => import('@/components/image-viewer/image-viewer.vue'));
+import { CatType } from '@/models/cat-type.enum';
+import { useCatsStore } from '@/store';
+
+const ImageViewer = defineAsyncComponent(
+    () => import('@/components/image-viewer/image-viewer.vue'),
+);
 
 const cat$ = useCatsStore();
 const { speciesSheets, speciesSheetByCatAndLanguage } = storeToRefs(cat$);
@@ -125,11 +131,11 @@ const wipLanguagesPerCatType = {
 const languageOptions = computed(() => {
     const options: { name: string; value: string; disabled: boolean }[] = [];
     const sheetsForType = speciesSheets.value[catType.value as CatType] ?? {};
-    Object.keys(sheetsForType).forEach(k => {
+    Object.keys(sheetsForType).forEach((k) => {
         options.push({ name: k, value: k, disabled: false });
     });
 
-    (wipLanguagesPerCatType[catType.value as CatType] ?? []).forEach(l => {
+    (wipLanguagesPerCatType[catType.value as CatType] ?? []).forEach((l) => {
         options.push({ name: l, value: l, disabled: true });
     });
 
@@ -142,18 +148,18 @@ function hasLanguageSupport(catType: CatType) {
 }
 
 function scrollNext() {
-  emblaApi.value?.scrollNext();
+    emblaApi.value?.scrollNext();
 }
 
 function scrollPrev() {
-  emblaApi.value?.scrollPrev();
+    emblaApi.value?.scrollPrev();
 }
 
 function updateButtonVisibility() {
-  if (emblaApi.value) {
-    canScrollPrev.value = emblaApi.value.canScrollPrev();
-    canScrollNext.value = emblaApi.value.canScrollNext();
-  }
+    if (emblaApi.value) {
+        canScrollPrev.value = emblaApi.value.canScrollPrev();
+        canScrollNext.value = emblaApi.value.canScrollNext();
+    }
 }
 
 function setupKeyEvents(event: KeyboardEvent) {
@@ -162,20 +168,21 @@ function setupKeyEvents(event: KeyboardEvent) {
     }
 
     if (selectedImage.value) {
-        const currentIndex = images.value.findIndex(i => i === selectedImage.value);
+        const currentIndex = images.value.findIndex((i) => i === selectedImage.value);
         const dir = event.code === 'ArrowLeft' ? -1 : 1;
-        const newIndex = ((currentIndex + dir) % images.value.length + images.value.length) % images.value.length;
+        const newIndex =
+            (((currentIndex + dir) % images.value.length) + images.value.length) %
+            images.value.length;
         selectedImage.value = images.value[newIndex];
         emblaApi.value?.scrollTo(newIndex);
     } else {
-        if (!emblaApi.value)
-            return;
+        if (!emblaApi.value) return;
 
         switch (event.code) {
-            case "ArrowLeft":
+            case 'ArrowLeft':
                 scrollPrev();
                 break;
-            case "ArrowRight":
+            case 'ArrowRight':
                 scrollNext();
                 break;
         }
@@ -201,8 +208,8 @@ function updateRouteQuery() {
     router$.replace({
         query: {
             c: catType.value,
-            l: language.value
-        }
+            l: language.value,
+        },
     });
 }
 
@@ -212,7 +219,10 @@ function onLanguageSelected(): void {
         language.value = Language.English;
     }
     prevCatType.value = catType.value;
-    images.value = speciesSheetByCatAndLanguage.value(catType.value as CatType, language.value as Language);
+    images.value = speciesSheetByCatAndLanguage.value(
+        catType.value as CatType,
+        language.value as Language,
+    );
 
     updateRouteQuery();
 }
@@ -226,7 +236,7 @@ function onViewerClosed() {
 }
 
 onMounted(() => {
-    document.addEventListener("keyup", setupKeyEvents);
+    document.addEventListener('keyup', setupKeyEvents);
     updateButtonVisibility();
 
     const validCatTypes = Object.values(CatType);
@@ -243,7 +253,10 @@ onMounted(() => {
         language.value = queryLang as Language;
     }
 
-    images.value = speciesSheetByCatAndLanguage.value(catType.value as CatType, language.value as Language);
+    images.value = speciesSheetByCatAndLanguage.value(
+        catType.value as CatType,
+        language.value as Language,
+    );
 
     emblaApi.value
         ?.on('select', updateButtonVisibility)
@@ -256,6 +269,6 @@ onMounted(() => {
 
 onUnmounted(() => {
     emblaApi.value?.destroy();
-    document.removeEventListener("keyup", setupKeyEvents);
+    document.removeEventListener('keyup', setupKeyEvents);
 });
 </script>

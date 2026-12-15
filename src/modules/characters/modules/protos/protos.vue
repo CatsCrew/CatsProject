@@ -6,24 +6,32 @@
             <span class="characters-header-title">Lab</span>
             <IconField>
                 <InputIcon class="pi pi-search" />
-                <InputText type="text" v-model="searchTerms[CatType.Proto]" placeholder="Search" />
+                <InputText
+                    type="text"
+                    v-model="searchTerms[CatType.Proto]"
+                    placeholder="Search" />
             </IconField>
         </div>
         <div
             class="characters"
-            :class="{ 'empty': searchResultsEmpty }">
+            :class="{ empty: searchResultsEmpty }">
             <CharacterCard
                 v-for="filteredCat in pagedCats"
                 :key="filteredCat.cat.name"
                 :cat="filteredCat.cat"
                 :hoverable="!isHandheldDevice">
-                 <template #title>
-                    Proto <Tag class="proto-tag" :value="filteredCat.cat.model"/>
+                <template #title>
+                    Proto
+                    <Tag
+                        class="proto-tag"
+                        :value="filteredCat.cat.model" />
                 </template>
-                <template 
+                <template
                     v-if="filteredCat.matchType"
                     #pills>
-                    <Badge severity="secondary">{{ filteredCat.matchType.toProperCase() }} match</Badge>
+                    <Badge severity="secondary"
+                        >{{ filteredCat.matchType.toProperCase() }} match</Badge
+                    >
                 </template>
             </CharacterCard>
             <CharacterCard
@@ -42,77 +50,88 @@
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, computed, watch, onMounted, onUnmounted } from 'vue';
+import ProtoWhat from '@assets/images/proto-what.png';
+import ProtoPlaceholder from '@assets/images/proto_placeholder.png';
+import { storeToRefs } from 'pinia';
+import Badge from 'primevue/badge';
 import IconField from 'primevue/iconfield';
 import InputIcon from 'primevue/inputicon';
 import InputText from 'primevue/inputtext';
-import CharacterCard from '../../components/character-card/character-card.vue';
-import { useCatsStore } from '@/store';
-import { storeToRefs } from 'pinia';
-import { Cat } from '@/models/cat.model';
-import ProtoPlaceholder from '@assets/images/proto_placeholder.png';
-import ProtoWhat from '@assets/images/proto-what.png';
-import { CatType } from '@/models/cat-type.enum';
-import Badge from 'primevue/badge';
 import Tag from 'primevue/tag';
+import { defineAsyncComponent, computed, watch, onMounted, onUnmounted } from 'vue';
+
+import { CatType } from '@/models/cat-type.enum';
+import { Cat } from '@/models/cat.model';
 import { FilteredCat } from '@/models/filtered-cat.model';
 import { MatchType } from '@/models/match-type.enum';
+import { useCatsStore } from '@/store';
+
+import CharacterCard from '../../components/character-card/character-card.vue';
 
 const EmptyState = defineAsyncComponent(() => import('@/components/empty-state/empty-state.vue'));
 
 const cats$ = useCatsStore();
 const { protos, searchTerms, pageRecord } = storeToRefs(cats$);
 
-const isHandheldDevice = computed(() => "ontouchstart" in window || navigator.maxTouchPoints > 0);
+const isHandheldDevice = computed(() => 'ontouchstart' in window || navigator.maxTouchPoints > 0);
 const PAGE_SIZE = 24;
 const searchTerm = computed(() => searchTerms.value[CatType.Proto]);
 
 const placeholderCat = computed<Cat>(() => ({
     model: `Your Proto here!`,
-    thumbnail: ProtoPlaceholder
+    thumbnail: ProtoPlaceholder,
 }));
 
 const filteredCats = computed<FilteredCat[]>(() => {
     if (!searchTerm.value) {
-        return protos.value.map(cat => {
+        return protos.value.map((cat) => {
             return {
-                cat
+                cat,
             } as FilteredCat;
         });
     }
 
     const formattedSearchTerm = searchTerm.value.toLowerCase().trim();
 
-    return protos.value.map(cat => {
-        let matchType = MatchType.Unknown;
-        if (cat?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Name;
-        } else if (cat?.model?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Model;
-        } else if (cat?.creator?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Creator;
-        } else if (cat?.faction?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Faction;
-        }
+    return protos.value
+        .map((cat) => {
+            let matchType = MatchType.Unknown;
+            if (cat?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Name;
+            } else if (cat?.model?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Model;
+            } else if (cat?.creator?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Creator;
+            } else if (cat?.faction?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Faction;
+            }
 
-        return {
-            cat,
-            matchType
-        } as FilteredCat;
-    }).filter(filtered => filtered.matchType !== MatchType.Unknown);
+            return {
+                cat,
+                matchType,
+            } as FilteredCat;
+        })
+        .filter((filtered) => filtered.matchType !== MatchType.Unknown);
 });
 
-const pagedCats = computed(() => filteredCats.value.slice(0, pageRecord.value[CatType.Proto] * PAGE_SIZE));
-const searchResultsEmpty = computed(() => filteredCats.value.length === 0 && searchTerm.value?.length > 0);
+const pagedCats = computed(() =>
+    filteredCats.value.slice(0, pageRecord.value[CatType.Proto] * PAGE_SIZE),
+);
+const searchResultsEmpty = computed(
+    () => filteredCats.value.length === 0 && searchTerm.value?.length > 0,
+);
 
 function onScroll() {
-  const scrollHeight = document.documentElement.scrollHeight;
-  const scrollTop = document.documentElement.scrollTop;
-  const clientHeight = document.documentElement.clientHeight;
-  const maxPage = Math.max(1, Math.ceil(filteredCats.value.length / PAGE_SIZE));
+    const scrollHeight = document.documentElement.scrollHeight;
+    const scrollTop = document.documentElement.scrollTop;
+    const clientHeight = document.documentElement.clientHeight;
+    const maxPage = Math.max(1, Math.ceil(filteredCats.value.length / PAGE_SIZE));
 
     // Check if the user has scrolled near the bottom (e.g., within 200px)
-    if (scrollTop + clientHeight >= scrollHeight - 200 && pageRecord.value[CatType.Proto] < maxPage) {
+    if (
+        scrollTop + clientHeight >= scrollHeight - 200 &&
+        pageRecord.value[CatType.Proto] < maxPage
+    ) {
         pageRecord.value[CatType.Proto]++;
     }
 }
@@ -122,11 +141,10 @@ watch(searchTerm, () => {
 });
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll);
 });
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scroll', onScroll);
 });
-
 </script>

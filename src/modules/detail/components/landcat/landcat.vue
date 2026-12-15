@@ -21,16 +21,19 @@
                                 class="kpi-value">
                                 {{ item.value }}
                             </RouterLink>
-                             <template v-if="item.redact">
+                            <template v-if="item.redact">
                                 <ScrambleText></ScrambleText>
                             </template>
-                            <span v-else class="kpi-value">{{ item.value }}</span>
+                            <span
+                                v-else
+                                class="kpi-value"
+                                >{{ item.value }}</span
+                            >
                         </div>
                         <div
                             v-if="index < kpiItems.length - 1"
                             class="divider"
-                            :class="{ 'vertical': !isMobile }">
-                        </div>
+                            :class="{ vertical: !isMobile }"></div>
                     </template>
                 </div>
                 <div class="divider"></div>
@@ -41,12 +44,14 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Option } from '@/models/option.model';
-import BaseCat from '../base-cat/base-cat.vue';
-import { Landcat } from '@/models/landcat.model';
-import { CatType } from '@/models/cat-type.enum';
+
 import { RouteNames } from '@/app.routes';
 import ScrambleText from '@/components/scramble-text/scramble-text.vue';
+import { CatType } from '@/models/cat-type.enum';
+import { Landcat } from '@/models/landcat.model';
+import { Option } from '@/models/option.model';
+
+import BaseCat from '../base-cat/base-cat.vue';
 
 const { cat, isMobile } = defineProps<{
     cat: Landcat;
@@ -59,7 +64,7 @@ const kpiItems = computed(() => {
     if (cat.crewmate) {
         kpis.push({
             label: 'Crewmate',
-            value: cat.crewmate
+            value: cat.crewmate,
         });
     }
 
@@ -67,7 +72,7 @@ const kpiItems = computed(() => {
         kpis.push({
             label: 'Weight',
             value: cat.weight,
-            redact: cat.redaction?.weight !== undefined
+            redact: cat.redaction?.weight !== undefined,
         });
     }
 
@@ -75,23 +80,26 @@ const kpiItems = computed(() => {
         kpis.push({
             label: 'Height',
             value: cat.height,
-            redact: cat.redaction?.height !== undefined
+            redact: cat.redaction?.height !== undefined,
         });
     }
 
     if (cat.faction) {
         kpis.push({
             label: 'Faction',
-            value: cat.faction
+            value: cat.faction,
         });
     }
 
     if (cat.linkedCats) {
         kpis.push({
             label: 'Assigned Proto',
-            value: cat.linkedCats.filter(c => c.type === CatType.Proto).map(c => c.name).join(', '),
-            route: { name: RouteNames.Character, params: { id: cat.linkedCats[0].id }}
-        })
+            value: cat.linkedCats
+                .filter((c) => c.type === CatType.Proto)
+                .map((c) => c.name)
+                .join(', '),
+            route: { name: RouteNames.Character, params: { id: cat.linkedCats[0].id } },
+        });
     }
 
     return kpis;

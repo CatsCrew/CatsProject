@@ -1,30 +1,28 @@
-import { Creator } from '@/models/creator.model';
+import { Story as FileStory } from '@models/formats/story.model';
+import hash from 'object-hash';
+import Sqids from 'sqids';
+
+import { UnitHelper } from '@/helper/unit.helper';
+import { UrlHelper } from '@/helper/url.helper';
 import { Aerocat } from '@/models/aerocat.model';
+import { CatType } from '@/models/cat-type.enum';
+import { Cat } from '@/models/cat.model';
+import { Creator } from '@/models/creator.model';
+import { Aerocat as FileAerocat } from '@/models/formats/aerocat.model';
+import { Cat as FileCat } from '@/models/formats/cat.model';
+import { Creator as FileCreator } from '@/models/formats/creator.model';
+import { Landcat as FileLandcat } from '@/models/formats/landcat.model';
+import { Proto as FileProto } from '@/models/formats/proto.model';
+import { RedactedConfig } from '@/models/formats/redacted-config.model';
 import { Landcat } from '@/models/landcat.model';
 import { Proto } from '@/models/proto.model';
-import { Cat } from '@/models/cat.model';
-import { Story } from '@/models/story.model';
-
-import { Creator as FileCreator } from '@/models/formats/creator.model';
-import { Aerocat as FileAerocat } from "@/models/formats/aerocat.model";
-import { Landcat as FileLandcat } from "@/models/formats/landcat.model";
-import { Cat as FileCat } from "@/models/formats/cat.model";
-import { Proto as FileProto } from "@/models/formats/proto.model";
-import { Story as FileStory } from '@models/formats/story.model';
-
-import { UrlHelper } from '@/helper/url.helper';
-import { CatType } from '@/models/cat-type.enum';
-import Sqids from 'sqids';
-import hash from "object-hash";
-import { UnitHelper } from '@/helper/unit.helper';
 import { RedactionField } from '@/models/redaction-field.model';
 import { RedactionStyle } from '@/models/redaction-style.enum';
-import { RedactedConfig } from '@/models/formats/redacted-config.model';
-
+import { Story } from '@/models/story.model';
 
 const sqids = new Sqids({
     alphabet: 'bPqYthvRnlXJQWLxyo45FEgadiMcf7Vzr0UO6IAmpHwBDkGeCsT9u32KjZ8S1N',
-    minLength: 10
+    minLength: 10,
 });
 
 export class UiMapper {
@@ -45,7 +43,7 @@ export class UiMapper {
             height: UnitHelper.formatHeightForLocale(cat.height, navigator.language, false),
             equipment: cat.equipment,
             outdated: cat.outdated,
-            redaction: this.toRedactionMap(cat.redacted)
+            redaction: this.toRedactionMap(cat.redacted),
         };
     }
 
@@ -55,10 +53,17 @@ export class UiMapper {
             type: CatType.Aerocat,
             ...this.toCat(aerocat, creator),
             copilot: aerocat?.copilot,
-            thumbnail: UrlHelper.buildCharacterPath(CatType.Aerocat, aerocat?.galleryImagePaths?.[0]?.path ?? ''),
-            referenceUrls: aerocat?.referenceSheetsPath?.map(r => UrlHelper.buildCharacterImagesPath(CatType.Aerocat, r)),
-            galleryUrls: aerocat?.galleryImagePaths?.slice(1)?.map(g => UrlHelper.buildCharacterImagesPath(CatType.Aerocat, g)),
-            stories: this.toStories(CatType.Aerocat, aerocat.stories)
+            thumbnail: UrlHelper.buildCharacterPath(
+                CatType.Aerocat,
+                aerocat?.galleryImagePaths?.[0]?.path ?? '',
+            ),
+            referenceUrls: aerocat?.referenceSheetsPath?.map((r) =>
+                UrlHelper.buildCharacterImagesPath(CatType.Aerocat, r),
+            ),
+            galleryUrls: aerocat?.galleryImagePaths
+                ?.slice(1)
+                ?.map((g) => UrlHelper.buildCharacterImagesPath(CatType.Aerocat, g)),
+            stories: this.toStories(CatType.Aerocat, aerocat.stories),
         };
     }
 
@@ -68,10 +73,17 @@ export class UiMapper {
             type: CatType.Landcat,
             ...this.toCat(landcat, creator),
             crewmate: landcat?.crewmate,
-            thumbnail: UrlHelper.buildCharacterPath(CatType.Landcat, landcat?.galleryImagePaths?.[0]?.path ?? ''),
-            referenceUrls: landcat?.referenceSheetsPath?.map(r => UrlHelper.buildCharacterImagesPath(CatType.Landcat, r)),
-            galleryUrls: landcat?.galleryImagePaths?.slice(1)?.map(g => UrlHelper.buildCharacterImagesPath(CatType.Landcat, g)),
-            stories: this.toStories(CatType.Landcat, landcat.stories)
+            thumbnail: UrlHelper.buildCharacterPath(
+                CatType.Landcat,
+                landcat?.galleryImagePaths?.[0]?.path ?? '',
+            ),
+            referenceUrls: landcat?.referenceSheetsPath?.map((r) =>
+                UrlHelper.buildCharacterImagesPath(CatType.Landcat, r),
+            ),
+            galleryUrls: landcat?.galleryImagePaths
+                ?.slice(1)
+                ?.map((g) => UrlHelper.buildCharacterImagesPath(CatType.Landcat, g)),
+            stories: this.toStories(CatType.Landcat, landcat.stories),
         };
     }
 
@@ -80,19 +92,29 @@ export class UiMapper {
             id: this.hashCat(proto),
             type: CatType.Proto,
             ...this.toCat(proto, creator),
-            thumbnail: UrlHelper.buildCharacterPath(CatType.Proto, proto?.galleryImagePaths?.[0]?.path ?? ''),
-            referenceUrls: proto?.referenceSheetsPath?.map(r => UrlHelper.buildCharacterImagesPath(CatType.Proto, r)),
-            galleryUrls: proto?.galleryImagePaths?.slice(1)?.map(g => UrlHelper.buildCharacterImagesPath(CatType.Proto, g)),
-            stories: this.toStories(CatType.Proto, proto.stories)
+            thumbnail: UrlHelper.buildCharacterPath(
+                CatType.Proto,
+                proto?.galleryImagePaths?.[0]?.path ?? '',
+            ),
+            referenceUrls: proto?.referenceSheetsPath?.map((r) =>
+                UrlHelper.buildCharacterImagesPath(CatType.Proto, r),
+            ),
+            galleryUrls: proto?.galleryImagePaths
+                ?.slice(1)
+                ?.map((g) => UrlHelper.buildCharacterImagesPath(CatType.Proto, g)),
+            stories: this.toStories(CatType.Proto, proto.stories),
         };
     }
 
     private static hashCat(cat: FileCat): string {
-        const hashValue = hash({
-            name: cat.name,
-            model: cat.model,
-            creator: cat.creator
-         } as FileCat, { algorithm: "md5" });
+        const hashValue = hash(
+            {
+                name: cat.name,
+                model: cat.model,
+                creator: cat.creator,
+            } as FileCat,
+            { algorithm: 'md5' },
+        );
 
         // Take the first 13 hexadecimal characters (52 bits) to ensure it fits
         // perfectly within JavaScript's Number.MAX_SAFE_INTEGER (53 bits).
@@ -103,16 +125,15 @@ export class UiMapper {
         return sqids.encode([numericId]);
     }
 
-
     private static toCreator(creator: FileCreator): Creator {
         return {
             name: creator.name,
-            profileUrl: UrlHelper.buildCreatorPath(creator.profileImage ?? '')
-        }
+            profileUrl: UrlHelper.buildCreatorPath(creator.profileImage ?? ''),
+        };
     }
 
     private static toStories(catType: CatType, stories?: FileStory[]): Story[] {
-        return stories?.map(s => this.toStory(catType, s)) ?? [];
+        return stories?.map((s) => this.toStory(catType, s)) ?? [];
     }
 
     private static toStory(catType: CatType, story: FileStory): Story {
@@ -120,24 +141,25 @@ export class UiMapper {
             path: UrlHelper.buildStoryPath(catType, story.path),
             title: story.title,
             loaded: false,
-            content: ''
-        }
+            content: '',
+        };
     }
 
     private static isRedactable(f: string): f is RedactionField {
         return ['weight', 'height'].includes(f);
-    } 
+    }
 
-    private static toRedactionMap(config?: RedactedConfig): Partial<Record<RedactionField, RedactionStyle>> | undefined {
+    private static toRedactionMap(
+        config?: RedactedConfig,
+    ): Partial<Record<RedactionField, RedactionStyle>> | undefined {
         if (!config) {
             return undefined;
         }
 
         const redactedMap = {} as Partial<Record<RedactionField, RedactionStyle>>;
 
-        config.fields.forEach(f => {
-            if (this.isRedactable(f))
-                redactedMap[f] = config.style;
+        config.fields.forEach((f) => {
+            if (this.isRedactable(f)) redactedMap[f] = config.style;
         });
 
         return redactedMap;

@@ -1,62 +1,61 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .divider {
-  background-color: $divider;
-  width: 100%;
-  height: pxToRem(1);
+    background-color: $divider;
+    width: 100%;
+    height: pxToRem(1);
 
-  &.vertical {
-    height: pxToRem(50);
-    width: pxToRem(1);
-  }
+    &.vertical {
+        height: pxToRem(50);
+        width: pxToRem(1);
+    }
 }
 
 .model {
-  font-size: pxToRem(18);
-  color: var(--text-3);
+    font-size: pxToRem(18);
+    color: var(--text-3);
 }
 
 .kpi-container {
-  display: flex;
-  flex-direction: column;
-  gap: pxToRem(8);
-
-  @media screen and (max-width: $breakpoint-sm) {
-    gap: 0;
-  }
-
-  .kpi {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
+    flex-direction: column;
+    gap: pxToRem(8);
 
     @media screen and (max-width: $breakpoint-sm) {
-      align-items: flex-start;
-      flex-direction: column;
+        gap: 0;
     }
 
-    .kpi-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      @media screen and (max-width: $breakpoint-sm) {
+    .kpi {
+        display: flex;
         flex-direction: row;
-        gap: pxToRem(8);
-        padding: pxToRem(8) 0;
-      }
+        align-items: center;
+        justify-content: space-evenly;
 
-      .kpi-header {
-        font-size: pxToRem(20);
-      }
+        @media screen and (max-width: $breakpoint-sm) {
+            align-items: flex-start;
+            flex-direction: column;
+        }
 
-      .kpi-value {
-        color: var(--text-3);
-        font-size: pxToRem(16);
-      }
+        .kpi-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            @media screen and (max-width: $breakpoint-sm) {
+                flex-direction: row;
+                gap: pxToRem(8);
+                padding: pxToRem(8) 0;
+            }
+
+            .kpi-header {
+                font-size: pxToRem(20);
+            }
+
+            .kpi-value {
+                color: var(--text-3);
+                font-size: pxToRem(16);
+            }
+        }
     }
-  }
 }
-

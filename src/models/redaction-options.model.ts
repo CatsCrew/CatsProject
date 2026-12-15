@@ -1,4 +1,4 @@
-import { RedactionStyle } from "./redaction-style.enum";
+import { RedactionStyle } from './redaction-style.enum';
 
 export interface RedactOptions {
     style: RedactionStyle;

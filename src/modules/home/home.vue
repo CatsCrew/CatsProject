@@ -118,22 +118,23 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue';
-import Radar from '@/components/radar/radar.vue';
 import Aerocat from '@assets/images/aerocats_logo.avif';
 import Landcat from '@assets/images/landcats_logo.avif';
 import Proto from '@assets/images/proto_logo.avif';
+import { gsap } from 'gsap';
+import { storeToRefs } from 'pinia';
+import { onMounted, onUnmounted } from 'vue';
+
+import Radar from '@/components/radar/radar.vue';
+import { SpeciesCard } from '@/models/species-card.model';
+import { TagType } from '@/models/tag-type.enum';
 import { RouteNames } from '@/route-names';
 import { useCatsStore } from '@/store';
-import { storeToRefs } from 'pinia';
-import { gsap } from 'gsap';
 import Button from '@/ui/button/button.vue';
-import SectionHeader from '@/ui/section-header/section-header.vue';
 import Card from '@/ui/card/card.vue';
-import { SpeciesCard } from '@/models/species-card.model';
-import Tag from '@/ui/tag/tag.vue';
-import { TagType } from '@/models/tag-type.enum';
 import Panel from '@/ui/panel/panel.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
+import Tag from '@/ui/tag/tag.vue';
 
 const cat$ = useCatsStore();
 const { cats, aerocats, landcats, protos, discordUrl } = storeToRefs(cat$);

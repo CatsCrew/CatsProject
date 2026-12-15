@@ -8,7 +8,7 @@
                 <SelectButton
                     v-model="catType"
                     :options="catOptions"
-                    @change="onCatTypeSelected"/>
+                    @change="onCatTypeSelected" />
             </div>
         </div>
         <div class="asset-content-container">
@@ -18,7 +18,7 @@
                 :href="asset"
                 class="asset-img"
                 download>
-                <img :src="asset"></img>
+                <img :src="asset" /></img>
                 <div class="asset-overlay">
                     <i class="pi pi-icon pi-download"></i>
                 </div>
@@ -26,21 +26,28 @@
         </div>
         <Banner :type="BannerType.Info">
             <div class="asset-banner">
-                Interested in seeing other assets available? Check out the <a class="asset-studio" href="https://discord.com/channels/1326595987749470299/1384102985998794823" target="_blank">#asset-studio</a>discord channel for more!
+                Interested in seeing other assets available? Check out the
+                <a
+                    class="asset-studio"
+                    href="https://discord.com/channels/1326595987749470299/1384102985998794823"
+                    target="_blank"
+                    >#asset-studio</a
+                >discord channel for more!
             </div>
         </Banner>
     </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import { CatType } from '@/models/cat-type.enum';
-import SelectButton from 'primevue/selectbutton';
-import { useCatsStore } from '@/store';
 import { storeToRefs } from 'pinia';
+import SelectButton from 'primevue/selectbutton';
+import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+
 import Banner from '@/components/banner/banner.vue';
 import { BannerType } from '@/models/banner-type.enum';
+import { CatType } from '@/models/cat-type.enum';
+import { useCatsStore } from '@/store';
 
 const cat$ = useCatsStore();
 const { assets } = storeToRefs(cat$);
@@ -56,8 +63,8 @@ const assetImageUrls = ref<string[]>([]);
 function updateRouteQuery() {
     router$.replace({
         query: {
-            c: catType.value
-        }
+            c: catType.value,
+        },
     });
 }
 

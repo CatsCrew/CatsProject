@@ -3,8 +3,7 @@
 <template>
     <div class="character-card-container">
         <template v-if="isPlaceholder">
-            <Card
-                class="cat-card">
+            <Card class="cat-card">
                 <template #header>
                     <div
                         class="image-container"
@@ -12,7 +11,7 @@
                         <img
                             class="cat-card-img"
                             alt="aerocat profile image"
-                            :src="cat.thumbnail"/>
+                            :src="cat.thumbnail" />
                     </div>
                 </template>
                 <template #title>
@@ -20,15 +19,15 @@
                         {{ cat?.model }}
                     </div>
                 </template>
-            </Card>  
+            </Card>
         </template>
         <template v-else>
             <router-link
                 class="cat-wrapper"
-                :to="{ name: RouteNames.Character, params: { id: cat.id }}">
+                :to="{ name: RouteNames.Character, params: { id: cat.id } }">
                 <Card
                     class="cat-card"
-                    :class="[ cat.type, { hoverable }]"
+                    :class="[cat.type, { hoverable }]"
                     @click="onAerocatClicked"
                     ref="characterCard">
                     <template #header>
@@ -44,7 +43,7 @@
                                 alt="aerocat profile image"
                                 :data-src="cat.thumbnail"
                                 :data-loading="loading"
-                                @load="onImageLoad"/>
+                                @load="onImageLoad" />
                             <div class="overlay">
                                 <slot name="overlay-content"></slot>
                             </div>
@@ -72,11 +71,11 @@
                             v-if="cat?.creator"
                             class="creator"
                             ref="creatorContainer">
-                            <img 
+                            <img
                                 v-if="cat?.creator?.profileUrl"
-                                class="creator-img" 
-                                alt="creator profile image" 
-                                :data-src="cat?.creator?.profileUrl"/>
+                                class="creator-img"
+                                alt="creator profile image"
+                                :data-src="cat?.creator?.profileUrl" />
                             <span class="creator-name"> {{ cat?.creator?.name }} </span>
                         </div>
                     </template>
@@ -87,15 +86,20 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, useTemplateRef, onUnmounted } from 'vue';
-import Card from '@/components/card/card.vue';
 import Skeleton from 'primevue/skeleton';
-import { Cat } from '@/models/cat.model';
+import { onMounted, ref, useTemplateRef, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { RouteNames } from '@/app.routes';
-import { DeferHelper } from '@/helper/defer.helper';
 
-const { cat, hoverable = true, isPlaceholder = false } = defineProps<{
+import { RouteNames } from '@/app.routes';
+import Card from '@/components/card/card.vue';
+import { DeferHelper } from '@/helper/defer.helper';
+import { Cat } from '@/models/cat.model';
+
+const {
+    cat,
+    hoverable = true,
+    isPlaceholder = false,
+} = defineProps<{
     cat: Cat;
     hoverable?: boolean;
     isPlaceholder?: boolean;
@@ -108,7 +112,7 @@ let observer: IntersectionObserver | undefined;
 const loading = ref(true);
 
 function onAerocatClicked() {
-    router$.push({ name: RouteNames.Character, params: { id: cat.id }});
+    router$.push({ name: RouteNames.Character, params: { id: cat.id } });
 }
 
 function onImageLoad() {
@@ -123,5 +127,5 @@ onMounted(() => {
 
 onUnmounted(() => {
     observer?.disconnect();
-})
+});
 </script>

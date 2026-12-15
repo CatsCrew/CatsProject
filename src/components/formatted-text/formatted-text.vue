@@ -30,7 +30,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+
 import { parseStory } from '@/helper/story-format.helper';
+
 import InlineTokens from './inline-tokens.vue';
 
 const { content } = defineProps<{

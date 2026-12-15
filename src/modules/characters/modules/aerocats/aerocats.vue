@@ -6,33 +6,37 @@
             <span class="characters-header-title">Hangar</span>
             <IconField>
                 <InputIcon class="pi pi-search" />
-                <InputText type="text" v-model="searchTerms[CatType.Aerocat]" placeholder="Search" />
+                <InputText
+                    type="text"
+                    v-model="searchTerms[CatType.Aerocat]"
+                    placeholder="Search" />
             </IconField>
         </div>
         <div
             class="characters"
-            :class="{ 'empty': searchResultsEmpty }">
+            :class="{ empty: searchResultsEmpty }">
             <CharacterCard
                 v-for="filteredCat in pagedCats"
                 :key="filteredCat.cat.name"
                 :cat="filteredCat.cat"
                 :hoverable="!isHandheldDevice">
-                <template 
+                <template
                     v-if="filteredCat.cat.outdated"
                     #overlay-content>
                     <Tooltip :tooltip-text="tooltipText">
-                        <div
-                            class="outdated-warning">
+                        <div class="outdated-warning">
                             <img
-                                class="outdated-img" 
-                                :src="OutdatedAerocatLogo"/>
+                                class="outdated-img"
+                                :src="OutdatedAerocatLogo" />
                         </div>
                     </Tooltip>
                 </template>
-                <template 
+                <template
                     v-if="filteredCat.matchType"
                     #pills>
-                    <Badge severity="secondary">{{ filteredCat.matchType.toProperCase() }} match</Badge>
+                    <Badge severity="secondary"
+                        >{{ filteredCat.matchType.toProperCase() }} match</Badge
+                    >
                 </template>
             </CharacterCard>
             <CharacterCard
@@ -51,21 +55,23 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, watch, onMounted, onUnmounted } from 'vue';
+import AerocatPlaceholder from '@assets/images/aerocat_placeholder.png';
+import OutdatedAerocatLogo from '@assets/images/outdated_logo_ac.webp';
+import ProtoWhat from '@assets/images/proto-what.png';
+import { storeToRefs } from 'pinia';
+import Badge from 'primevue/badge';
 import IconField from 'primevue/iconfield';
 import InputIcon from 'primevue/inputicon';
 import InputText from 'primevue/inputtext';
-import Badge from 'primevue/badge';
-import CharacterCard from '../../components/character-card/character-card.vue';
-import { useCatsStore } from '@/store';
-import { storeToRefs } from 'pinia';
-import { Cat } from '@/models/cat.model';
-import AerocatPlaceholder from '@assets/images/aerocat_placeholder.png';
-import ProtoWhat from '@assets/images/proto-what.png';
+import { computed, defineAsyncComponent, watch, onMounted, onUnmounted } from 'vue';
+
 import { CatType } from '@/models/cat-type.enum';
-import OutdatedAerocatLogo from '@assets/images/outdated_logo_ac.webp';
+import { Cat } from '@/models/cat.model';
 import { FilteredCat } from '@/models/filtered-cat.model';
 import { MatchType } from '@/models/match-type.enum';
+import { useCatsStore } from '@/store';
+
+import CharacterCard from '../../components/character-card/character-card.vue';
 
 const EmptyState = defineAsyncComponent(() => import('@/components/empty-state/empty-state.vue'));
 const Tooltip = defineAsyncComponent(() => import('@/components/tooltip/tooltip.vue'));
@@ -73,58 +79,68 @@ const Tooltip = defineAsyncComponent(() => import('@/components/tooltip/tooltip.
 const cats$ = useCatsStore();
 const { aerocats, searchTerms, pageRecord } = storeToRefs(cats$);
 
-const isHandheldDevice = computed(() => "ontouchstart" in window || navigator.maxTouchPoints > 0);
+const isHandheldDevice = computed(() => 'ontouchstart' in window || navigator.maxTouchPoints > 0);
 const PAGE_SIZE = 24;
 const searchTerm = computed(() => searchTerms.value[CatType.Aerocat]);
 
-const tooltipText = 'This character was made under the old registration standards, and may not reflect our current rules.';
+const tooltipText =
+    'This character was made under the old registration standards, and may not reflect our current rules.';
 
 const placeholderCat = computed<Cat>(() => ({
     model: `Your Aerocat here!`,
-    thumbnail: AerocatPlaceholder
+    thumbnail: AerocatPlaceholder,
 }));
 
 const filteredCats = computed<FilteredCat[]>(() => {
     if (!searchTerm.value) {
-        return aerocats.value.map(cat => {
+        return aerocats.value.map((cat) => {
             return {
-                cat
+                cat,
             } as FilteredCat;
         });
     }
 
     const formattedSearchTerm = searchTerm.value.toLowerCase().trim();
 
-    return aerocats.value.map(cat => {
-        let matchType = MatchType.Unknown;
-        if (cat?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Name;
-        } else if (cat?.model?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Model;
-        } else if (cat?.creator?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Creator;
-        } else if (cat?.faction?.toLowerCase()?.includes(formattedSearchTerm)) {
-            matchType = MatchType.Faction;
-        }
+    return aerocats.value
+        .map((cat) => {
+            let matchType = MatchType.Unknown;
+            if (cat?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Name;
+            } else if (cat?.model?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Model;
+            } else if (cat?.creator?.name?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Creator;
+            } else if (cat?.faction?.toLowerCase()?.includes(formattedSearchTerm)) {
+                matchType = MatchType.Faction;
+            }
 
-        return {
-            cat,
-            matchType
-        } as FilteredCat;
-    }).filter(filtered => filtered.matchType !== MatchType.Unknown);
+            return {
+                cat,
+                matchType,
+            } as FilteredCat;
+        })
+        .filter((filtered) => filtered.matchType !== MatchType.Unknown);
 });
 
-const pagedCats = computed(() => filteredCats.value.slice(0, pageRecord.value[CatType.Aerocat] * PAGE_SIZE));
-const searchResultsEmpty = computed(() => filteredCats.value.length === 0 && searchTerm.value?.length > 0);
+const pagedCats = computed(() =>
+    filteredCats.value.slice(0, pageRecord.value[CatType.Aerocat] * PAGE_SIZE),
+);
+const searchResultsEmpty = computed(
+    () => filteredCats.value.length === 0 && searchTerm.value?.length > 0,
+);
 
 function onScroll() {
-  const scrollHeight = document.documentElement.scrollHeight;
-  const scrollTop = document.documentElement.scrollTop;
-  const clientHeight = document.documentElement.clientHeight;
-  const maxPage = Math.max(1, Math.ceil(filteredCats.value.length / PAGE_SIZE));
+    const scrollHeight = document.documentElement.scrollHeight;
+    const scrollTop = document.documentElement.scrollTop;
+    const clientHeight = document.documentElement.clientHeight;
+    const maxPage = Math.max(1, Math.ceil(filteredCats.value.length / PAGE_SIZE));
 
     // Check if the user has scrolled near the bottom (e.g., within 200px)
-    if (scrollTop + clientHeight >= scrollHeight - 200 && pageRecord.value[CatType.Aerocat] < maxPage) {
+    if (
+        scrollTop + clientHeight >= scrollHeight - 200 &&
+        pageRecord.value[CatType.Aerocat] < maxPage
+    ) {
         pageRecord.value[CatType.Aerocat]++;
     }
 }
@@ -134,11 +150,10 @@ watch(searchTerm, () => {
 });
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll);
 });
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scroll', onScroll);
 });
-
 </script>

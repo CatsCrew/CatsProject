@@ -1,5 +1,3 @@
-import { Cat } from "./cat.model";
+import { Cat } from './cat.model';
 
-export interface Proto extends Cat {
-
-}
+export interface Proto extends Cat {}

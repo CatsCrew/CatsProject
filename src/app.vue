@@ -4,7 +4,9 @@
     <Header></Header>
     <main class="main-content">
         <RouterView></RouterView>
-        <div v-if="showNewVersionOverlay" class="new-version-overlay">
+        <div
+            v-if="showNewVersionOverlay"
+            class="new-version-overlay">
             <p class="new-version-text">
                 A new update is available. Please refresh to get the latest version.
             </p>
@@ -13,7 +15,9 @@
     </main>
     <Footer></Footer>
     <Toast group="desktop" />
-    <Toast position="bottom-center" group="mobile" />
+    <Toast
+        position="bottom-center"
+        group="mobile" />
     <Dialog
         v-model:visible="showWarningModal"
         :closable="false"
@@ -32,28 +36,37 @@
                 R-18+.
             </span>
             <div class="consent-form">
-                <Checkbox v-model="consented" input-id="age-consent" binary> </Checkbox>
+                <Checkbox
+                    v-model="consented"
+                    input-id="age-consent"
+                    binary>
+                </Checkbox>
                 <label for="age-consent"> I am 18 years or older </label>
             </div>
             <div class="actions">
-                <Button :disabled="!consented" @click="finishWarning">Finish</Button>
+                <Button
+                    :disabled="!consented"
+                    @click="finishWarning"
+                    >Finish</Button
+                >
             </div>
         </div>
     </Dialog>
 </template>
 
 <script setup lang="ts">
-import Header from './components/header/header.vue';
-import Footer from './components/footer/footer.vue';
-import Button from 'primevue/button';
-import Toast from 'primevue/toast';
-import { useCatsStore } from './store';
-import { useRouter } from 'vue-router';
 import { useStorage } from '@vueuse/core';
-import Dialog from 'primevue/dialog';
-import Checkbox from 'primevue/checkbox';
 import { storeToRefs } from 'pinia';
+import Button from 'primevue/button';
+import Checkbox from 'primevue/checkbox';
+import Dialog from 'primevue/dialog';
+import Toast from 'primevue/toast';
 import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+import Footer from './components/footer/footer.vue';
+import Header from './components/header/header.vue';
+import { useCatsStore } from './store';
 
 const router$ = useRouter();
 

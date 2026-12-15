@@ -3,7 +3,9 @@
 <template>
     <div class="detail-container">
         <div class="back-container">
-            <button class="back-btn" @click="onBack">
+            <button
+                class="back-btn"
+                @click="onBack">
                 <i class="pi pi-icon pi-arrow-left"></i>
             </button>
         </div>
@@ -31,16 +33,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from "vue";
-import { useCatsStore } from "@/store";
-import { storeToRefs } from "pinia";
-import { useRouter } from "vue-router";
-import { CatType } from "@/models/cat-type.enum";
-import { RouteNames } from "@/app.routes";
-import { CatImage } from "@/models/cat-image.model";
+import { storeToRefs } from 'pinia';
+import { computed, defineAsyncComponent } from 'vue';
+import { useRouter } from 'vue-router';
 
-const PrimaryCarousel = defineAsyncComponent(() => import('@/components/primary-carousel/primary-carousel.vue'));
-const GalleryCarousel = defineAsyncComponent(() => import('@/components/gallery-carousel/gallery-carousel.vue'));
+import { RouteNames } from '@/app.routes';
+import { CatImage } from '@/models/cat-image.model';
+import { CatType } from '@/models/cat-type.enum';
+import { useCatsStore } from '@/store';
+
+const PrimaryCarousel = defineAsyncComponent(
+    () => import('@/components/primary-carousel/primary-carousel.vue'),
+);
+const GalleryCarousel = defineAsyncComponent(
+    () => import('@/components/gallery-carousel/gallery-carousel.vue'),
+);
 const Aerocat = defineAsyncComponent(() => import('./components/aerocat/aerocat.vue'));
 const Landcat = defineAsyncComponent(() => import('./components/landcat/landcat.vue'));
 const Proto = defineAsyncComponent(() => import('./components/proto/proto.vue'));
@@ -52,7 +59,7 @@ const { id } = defineProps<{
 const components = {
     [CatType.Aerocat]: Aerocat,
     [CatType.Landcat]: Landcat,
-    [CatType.Proto]: Proto
+    [CatType.Proto]: Proto,
 };
 
 const cat$ = useCatsStore();
@@ -60,7 +67,7 @@ const { catById, isMobile } = storeToRefs(cat$);
 
 const router$ = useRouter();
 
-const cat = computed(() => id ? catById.value(id) : undefined);
+const cat = computed(() => (id ? catById.value(id) : undefined));
 const componentToRender = computed(() => {
     const c = cat.value;
     if (!c || c.type == null) return null;

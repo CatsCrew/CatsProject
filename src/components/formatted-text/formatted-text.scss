@@ -1,48 +1,48 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .formatted-text {
-  display: flex;
-  flex-direction: column;
-  gap: pxToRem(12);
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(12);
 
-  .paragraph {
-    margin: 0;
-    white-space: pre-line;
-  }
-
-  .quote {
-    margin: 0;
-    padding: pxToRem(8) pxToRem(16);
-    white-space: pre-line;
-    font-family: $font-quote;
-    font-style: italic;
-    color: var(--text-3);
-    border-left: pxToRem(3) solid var(--silver);
-    background: apply-opacity($background-accent, 0.4);
-    border-radius: 0 pxToRem(6) pxToRem(6) 0;
-  }
-
-  .block-heading {
-    &.level-1 {
-      font-size: pxToRem(20);
+    .paragraph {
+        margin: 0;
+        white-space: pre-line;
     }
 
-    &.level-2 {
-      font-size: pxToRem(18);
+    .quote {
+        margin: 0;
+        padding: pxToRem(8) pxToRem(16);
+        white-space: pre-line;
+        font-family: $font-quote;
+        font-style: italic;
+        color: var(--text-3);
+        border-left: pxToRem(3) solid var(--silver);
+        background: apply-opacity($background-accent, 0.4);
+        border-radius: 0 pxToRem(6) pxToRem(6) 0;
     }
 
-    &.level-3 {
-      font-size: pxToRem(16);
-      color: var(--text-3);
-    }
-  }
+    .block-heading {
+        &.level-1 {
+            font-size: pxToRem(20);
+        }
 
-  .divider {
-    width: 100%;
-    height: pxToRem(1);
-    margin: pxToRem(4) 0;
-    border: none;
-    background: $divider;
-  }
+        &.level-2 {
+            font-size: pxToRem(18);
+        }
+
+        &.level-3 {
+            font-size: pxToRem(16);
+            color: var(--text-3);
+        }
+    }
+
+    .divider {
+        width: 100%;
+        height: pxToRem(1);
+        margin: pxToRem(4) 0;
+        border: none;
+        background: $divider;
+    }
 }

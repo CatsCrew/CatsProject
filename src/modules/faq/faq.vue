@@ -2,13 +2,9 @@
 
 <template>
     <div class="faq-container">
-        <div class="header">
-            Frequently Asked Questions
-        </div>
+        <div class="header">Frequently Asked Questions</div>
         <div class="faq-content">
-            <div v-if="isEmpty">
-                No FAQ yet! Come back later!
-            </div>
+            <div v-if="isEmpty">No FAQ yet! Come back later!</div>
             <Accordion value="0">
                 <AccordionPanel
                     v-for="tab in faqItems"
@@ -25,12 +21,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
 import faqJson from '@assets/faq.json';
 import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
 import AccordionContent from 'primevue/accordioncontent';
+import AccordionHeader from 'primevue/accordionheader';
+import AccordionPanel from 'primevue/accordionpanel';
+import { computed } from 'vue';
 
 interface FaqItem {
     question: string;

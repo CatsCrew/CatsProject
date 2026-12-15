@@ -1,45 +1,42 @@
 {
-    "assets": [
-        {
-            "type": "aerocat",
-            "assets": [
-                "AC-Logo.png",
-                "AC-Logo2.png",
-                "Profile_Aerocats.png",
-                "Profile_Aerocats2.png",
-                "CHN-1.png",
-                "DEU-3.png",
-                "FRN-1.png",
-                "RUS-1.png",
-                "USA-1.png",
-                "VNM-1.png",
-                "POL-1.png",
-                "POL-2.png"
-            ]
-        },
-        {
-            "type": "landcat",
-            "assets": [
-                "Landcats-Logo.png",
-                "Landcats-Logo2.png",
-                "Profile_Landcats.png",
-                "Profile_Landcats2.png",
-                "CHN-1.png",
-                "CHN-2.png",
-                "DEU-1.png",
-                "DEU-2.png",
-                "RUS-2.png",
-                "FRN-1.png",
-                "USA-2.png",
-                "VNM-2.png"
-            ]
-        },
-        {
-            "type": "proto",
-            "assets": [
-                "Profile_Proto.png",
-                "PROTO_LOGO.png"
-            ]
-        }
-    ]
+  "assets": [
+    {
+      "type": "aerocat",
+      "assets": [
+        "AC-Logo.png",
+        "AC-Logo2.png",
+        "Profile_Aerocats.png",
+        "Profile_Aerocats2.png",
+        "CHN-1.png",
+        "DEU-3.png",
+        "FRN-1.png",
+        "RUS-1.png",
+        "USA-1.png",
+        "VNM-1.png",
+        "POL-1.png",
+        "POL-2.png"
+      ]
+    },
+    {
+      "type": "landcat",
+      "assets": [
+        "Landcats-Logo.png",
+        "Landcats-Logo2.png",
+        "Profile_Landcats.png",
+        "Profile_Landcats2.png",
+        "CHN-1.png",
+        "CHN-2.png",
+        "DEU-1.png",
+        "DEU-2.png",
+        "RUS-2.png",
+        "FRN-1.png",
+        "USA-2.png",
+        "VNM-2.png"
+      ]
+    },
+    {
+      "type": "proto",
+      "assets": ["Profile_Proto.png", "PROTO_LOGO.png"]
+    }
+  ]
 }

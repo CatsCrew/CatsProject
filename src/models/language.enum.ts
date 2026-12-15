@@ -4,5 +4,5 @@ export enum Language {
     Japanese = 'japanese',
     Russian = 'russian',
     Vietnamese = 'vietnamese',
-    Italian = 'italian'
+    Italian = 'italian',
 }

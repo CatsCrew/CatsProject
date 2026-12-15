@@ -1,19 +1,19 @@
 <style lang="scss" scoped src="./scramble-text.scss"></style>
 
 <template>
-    <span ref="scrambleRef" :key="cycle"/>
+    <span
+        ref="scrambleRef"
+        :key="cycle" />
 </template>
 
 <script setup lang="ts">
-import { RedactionStyle } from '@/models/redaction-style.enum';
-import { useScramble } from '@scrambl/vue';
 import { randomChar } from '@scrambl/core';
+import { useScramble } from '@scrambl/vue';
 import { ref, watch, onUnmounted } from 'vue';
 
-const {
-    style = RedactionStyle.Numbers,
-    length = 6
-} = defineProps<{
+import { RedactionStyle } from '@/models/redaction-style.enum';
+
+const { style = RedactionStyle.Numbers, length = 6 } = defineProps<{
     style?: RedactionStyle;
     length?: number;
 }>();
@@ -25,11 +25,13 @@ let cycleTimeout: ReturnType<typeof setTimeout> | undefined;
 
 function isClean(text: string): boolean {
     const squashed = text.replace(/[^A-Z0-9]/g, '');
-    return !BLOCKED.some(bad => squashed.includes(bad));
+    return !BLOCKED.some((bad) => squashed.includes(bad));
 }
 
 function generateText(): string {
-    return Array.from({length}, () => randomChar('BCDFGHJKLMNPQRSTVWZ26789#%&?', Math.random)).join('');
+    return Array.from({ length }, () =>
+        randomChar('BCDFGHJKLMNPQRSTVWZ26789#%&?', Math.random),
+    ).join('');
 }
 
 function nextText(): string {
@@ -54,17 +56,21 @@ const { ref: scrambleRef, replay } = useScramble({
     playOnMount: false,
     onComplete: () => {
         cycleTimeout = setTimeout(() => cycle.value++, 2500);
-    }
+    },
 });
 
-watch(scrambleRef, (node) => {
-    if (!node) {
-        return;
-    }
+watch(
+    scrambleRef,
+    (node) => {
+        if (!node) {
+            return;
+        }
 
-    node.textContent = nextText();
-    replay();
-}, { immediate: true });
+        node.textContent = nextText();
+        replay();
+    },
+    { immediate: true },
+);
 
 onUnmounted(() => {
     clearTimeout(cycleTimeout);

@@ -61,7 +61,7 @@ function parseLinkTarget(target: string): Pick<InlineToken, 'catName' | 'catType
             return { catId: rest };
         }
 
-        const catType = CAT_TYPES.find(type => type === prefix);
+        const catType = CAT_TYPES.find((type) => type === prefix);
         if (catType) {
             return { catType, catName: rest };
         }
@@ -80,7 +80,9 @@ function canClose(text: string, delimiter: Delimiter, index: number): boolean {
         return false;
     }
 
-    return !delimiter.wordBoundaryOnly || !isWordCharacter(text[index + delimiter.delimiter.length]);
+    return (
+        !delimiter.wordBoundaryOnly || !isWordCharacter(text[index + delimiter.delimiter.length])
+    );
 }
 
 /** An opener needs text right after it, and must start a word for underscores. */
@@ -169,7 +171,7 @@ function hasCloser(indexes: Map<string, CloserIndex>, delimiter: Delimiter, from
 export function parseInline(text: string): InlineToken[] {
     const tokens: InlineToken[] = [];
     const open: Delimiter[] = [];
-    const closerIndexes = new Map(DELIMITERS.map(d => [d.delimiter, buildCloserIndex(text, d)]));
+    const closerIndexes = new Map(DELIMITERS.map((d) => [d.delimiter, buildCloserIndex(text, d)]));
     let buffer = '';
 
     const flush = () => {
@@ -177,7 +179,7 @@ export function parseInline(text: string): InlineToken[] {
             return;
         }
 
-        tokens.push({ text: buffer, marks: open.map(d => d.mark) });
+        tokens.push({ text: buffer, marks: open.map((d) => d.mark) });
         buffer = '';
     };
 
@@ -204,10 +206,10 @@ export function parseInline(text: string): InlineToken[] {
                         // An id link with no label shows the cat's own name, which
                         // only the store knows, so leave the text for the renderer.
                         text: label?.trim() || catName || '',
-                        marks: open.map(d => d.mark),
+                        marks: open.map((d) => d.mark),
                         catName,
                         catType,
-                        catId
+                        catId,
                     });
                     index = end + 2;
                     continue;
@@ -220,15 +222,18 @@ export function parseInline(text: string): InlineToken[] {
             const end = text.indexOf('`', index + 1);
             if (end > index + 1) {
                 flush();
-                tokens.push({ text: text.slice(index + 1, end), marks: [...open.map(d => d.mark), 'code'] });
+                tokens.push({
+                    text: text.slice(index + 1, end),
+                    marks: [...open.map((d) => d.mark), 'code'],
+                });
                 index = end + 1;
                 continue;
             }
         }
 
-        const match = DELIMITERS.find(d => text.startsWith(d.delimiter, index));
+        const match = DELIMITERS.find((d) => text.startsWith(d.delimiter, index));
         if (match) {
-            const openIndex = open.findIndex(d => d.delimiter === match.delimiter);
+            const openIndex = open.findIndex((d) => d.delimiter === match.delimiter);
 
             if (openIndex !== -1 && canClose(text, match, index)) {
                 flush();
@@ -237,9 +242,10 @@ export function parseInline(text: string): InlineToken[] {
                 continue;
             }
 
-            const opens = openIndex === -1
-                && canOpen(text, match, index)
-                && hasCloser(closerIndexes, match, index + match.delimiter.length);
+            const opens =
+                openIndex === -1 &&
+                canOpen(text, match, index) &&
+                hasCloser(closerIndexes, match, index + match.delimiter.length);
 
             if (opens) {
                 flush();
@@ -321,7 +327,7 @@ export function parseStory(content: string): StoryBlock[] {
             blocks.push({
                 type: 'heading',
                 level: headingMatch[1].length,
-                tokens: parseInline(headingMatch[2])
+                tokens: parseInline(headingMatch[2]),
             });
             continue;
         }

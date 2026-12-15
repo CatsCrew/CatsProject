@@ -1,14 +1,17 @@
-import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
+
+import { describe, expect, it } from 'vitest';
+
 import { CatType } from '@/models/cat-type.enum';
+
 import { InlineToken, parseInline, parseStory } from './story-format.helper';
 
 /** Collapses tokens to [text, ...marks] tuples so expectations stay readable. */
 const runs = (text: string): (string | string[])[][] =>
-    parseInline(text).map(token => [token.text, token.marks]);
+    parseInline(text).map((token) => [token.text, token.marks]);
 
-const plain = (tokens: InlineToken[]): string => tokens.map(token => token.text).join('');
+const plain = (tokens: InlineToken[]): string => tokens.map((token) => token.text).join('');
 
 describe('parseInline - marks', () => {
     it('applies each inline marker', () => {
@@ -24,7 +27,7 @@ describe('parseInline - marks', () => {
         expect(runs('**bold with *italic* inside**')).toEqual([
             ['bold with ', ['bold']],
             ['italic', ['bold', 'italic']],
-            [' inside', ['bold']]
+            [' inside', ['bold']],
         ]);
     });
 
@@ -32,7 +35,7 @@ describe('parseInline - marks', () => {
         expect(runs('*italic with `code` inside*')).toEqual([
             ['italic with ', ['italic']],
             ['code', ['italic', 'code']],
-            [' inside', ['italic']]
+            [' inside', ['italic']],
         ]);
     });
 
@@ -41,7 +44,11 @@ describe('parseInline - marks', () => {
     });
 
     it('marks a run inside a word', () => {
-        expect(runs('a*b*c')).toEqual([['a', []], ['b', ['italic']], ['c', []]]);
+        expect(runs('a*b*c')).toEqual([
+            ['a', []],
+            ['b', ['italic']],
+            ['c', []],
+        ]);
     });
 });
 
@@ -56,7 +63,7 @@ describe('parseInline - things that deliberately do not format', () => {
 
     it('leaves an unclosed marker literal', () => {
         expect(runs('An unclosed **marker stays literal')).toEqual([
-            ['An unclosed **marker stays literal', []]
+            ['An unclosed **marker stays literal', []],
         ]);
     });
 
@@ -72,7 +79,7 @@ describe('parseInline - things that deliberately do not format', () => {
     it('escapes exactly one character per backslash', () => {
         expect(runs('\\**still bold**')).toEqual([
             ['*', []],
-            ['still bold*', ['italic']]
+            ['still bold*', ['italic']],
         ]);
         expect(runs('\\*\\*not bold\\*\\*')).toEqual([['**not bold**', []]]);
     });
@@ -85,52 +92,52 @@ describe('parseInline - things that deliberately do not format', () => {
 describe('parseInline - cat links', () => {
     it('links by name', () => {
         expect(parseInline('[[Bolt the Raptor]]')).toEqual([
-            { text: 'Bolt the Raptor', marks: [], catName: 'Bolt the Raptor' }
+            { text: 'Bolt the Raptor', marks: [], catName: 'Bolt the Raptor' },
         ]);
     });
 
     it('uses the author label when given', () => {
         expect(parseInline('[[CDC the Kobra|that Kobra pilot]]')).toEqual([
-            { text: 'that Kobra pilot', marks: [], catName: 'CDC the Kobra' }
+            { text: 'that Kobra pilot', marks: [], catName: 'CDC the Kobra' },
         ]);
     });
 
     it('pins a link to one species', () => {
         expect(parseInline('[[aerocat:Bolt]]')).toEqual([
-            { text: 'Bolt', marks: [], catName: 'Bolt', catType: CatType.Aerocat }
+            { text: 'Bolt', marks: [], catName: 'Bolt', catType: CatType.Aerocat },
         ]);
         expect(parseInline('[[landcat:Bolt]]')).toEqual([
-            { text: 'Bolt', marks: [], catName: 'Bolt', catType: CatType.Landcat }
+            { text: 'Bolt', marks: [], catName: 'Bolt', catType: CatType.Landcat },
         ]);
     });
 
     it('combines a species with a label', () => {
         expect(parseInline('[[aerocat:Bolt|the one with wings]]')).toEqual([
-            { text: 'the one with wings', marks: [], catName: 'Bolt', catType: CatType.Aerocat }
+            { text: 'the one with wings', marks: [], catName: 'Bolt', catType: CatType.Aerocat },
         ]);
     });
 
     it('links by id, leaving the text for the renderer to fill from the store', () => {
         expect(parseInline('[[id:CzU80J6Euf]]')).toEqual([
-            { text: '', marks: [], catId: 'CzU80J6Euf' }
+            { text: '', marks: [], catId: 'CzU80J6Euf' },
         ]);
     });
 
     it('links by id with a label', () => {
         expect(parseInline('[[id:6NG0TtaYYQ|the other one]]')).toEqual([
-            { text: 'the other one', marks: [], catId: '6NG0TtaYYQ' }
+            { text: 'the other one', marks: [], catId: '6NG0TtaYYQ' },
         ]);
     });
 
     it('keeps a colon that is not a known prefix as part of the name', () => {
         expect(parseInline('[[Cat: The Sequel]]')).toEqual([
-            { text: 'Cat: The Sequel', marks: [], catName: 'Cat: The Sequel' }
+            { text: 'Cat: The Sequel', marks: [], catName: 'Cat: The Sequel' },
         ]);
     });
 
     it('carries surrounding marks onto the link', () => {
         expect(parseInline('**[[Dmitri the Felon]]**')).toEqual([
-            { text: 'Dmitri the Felon', marks: ['bold'], catName: 'Dmitri the Felon' }
+            { text: 'Dmitri the Felon', marks: ['bold'], catName: 'Dmitri the Felon' },
         ]);
     });
 
@@ -150,29 +157,29 @@ describe('parseStory - blocks', () => {
     });
 
     it('reads headings up to three levels', () => {
-        expect(parseStory('# One').map(b => [b.type, b.level])).toEqual([['heading', 1]]);
-        expect(parseStory('## Two').map(b => [b.type, b.level])).toEqual([['heading', 2]]);
-        expect(parseStory('### Three').map(b => [b.type, b.level])).toEqual([['heading', 3]]);
-        expect(parseStory('#### Four').map(b => b.type)).toEqual(['paragraph']);
+        expect(parseStory('# One').map((b) => [b.type, b.level])).toEqual([['heading', 1]]);
+        expect(parseStory('## Two').map((b) => [b.type, b.level])).toEqual([['heading', 2]]);
+        expect(parseStory('### Three').map((b) => [b.type, b.level])).toEqual([['heading', 3]]);
+        expect(parseStory('#### Four').map((b) => b.type)).toEqual(['paragraph']);
     });
 
     it('merges consecutive quote lines into one block', () => {
         const blocks = parseStory('> one\n> two\n\nafter');
 
-        expect(blocks.map(b => b.type)).toEqual(['quote', 'paragraph']);
+        expect(blocks.map((b) => b.type)).toEqual(['quote', 'paragraph']);
         expect(plain(blocks[0].tokens)).toBe('one\ntwo');
     });
 
     it('formats inside a quote', () => {
         const [quote] = parseStory('> a **bold** word');
 
-        expect(quote.tokens.find(t => t.marks.includes('bold'))?.text).toBe('bold');
+        expect(quote.tokens.find((t) => t.marks.includes('bold'))?.text).toBe('bold');
     });
 
     it('reads dividers written any of the three ways', () => {
-        expect(parseStory('---').map(b => b.type)).toEqual(['divider']);
-        expect(parseStory('___').map(b => b.type)).toEqual(['divider']);
-        expect(parseStory('***').map(b => b.type)).toEqual(['divider']);
+        expect(parseStory('---').map((b) => b.type)).toEqual(['divider']);
+        expect(parseStory('___').map((b) => b.type)).toEqual(['divider']);
+        expect(parseStory('***').map((b) => b.type)).toEqual(['divider']);
     });
 
     it('returns nothing for empty or blank input', () => {
@@ -182,7 +189,7 @@ describe('parseStory - blocks', () => {
     });
 
     it('normalises CRLF line endings', () => {
-        expect(parseStory('one\r\n\r\ntwo').map(b => plain(b.tokens))).toEqual(['one', 'two']);
+        expect(parseStory('one\r\n\r\ntwo').map((b) => plain(b.tokens))).toEqual(['one', 'two']);
     });
 });
 
@@ -193,26 +200,38 @@ describe('parseStory - blocks', () => {
  */
 describe('parseInline - delimiter runs', () => {
     it.each([
-        ['\\______a', [['_', []], ['_a', []]]],
+        [
+            '\\______a',
+            [
+                ['_', []],
+                ['_a', []],
+            ],
+        ],
         ['**\\*******', [['*', ['bold']]]],
         ['\\*****', [['*', []]]],
-        ['\\id:[[**a\\*******', [['id:[[', []], ['a*', ['bold']]]],
+        [
+            '\\id:[[**a\\*******',
+            [
+                ['id:[[', []],
+                ['a*', ['bold']],
+            ],
+        ],
         [
             '_\\*** **a>~~\\______aa**',
             [
                 ['*** ', ['italic']],
                 ['a>~~_', ['italic', 'bold']],
-                ['_aa', ['italic', 'bold']]
-            ]
+                ['_aa', ['italic', 'bold']],
+            ],
         ],
         [
             '~~___|aerocat: \\aerocat:`*\\***** id:',
             [
                 ['~~___|aerocat: aerocat:`', []],
                 ['*', ['italic']],
-                [' id:', ['italic']]
-            ]
-        ]
+                [' id:', ['italic']],
+            ],
+        ],
     ])('is stable on %j', (input, expected) => {
         expect(runs(input as string)).toEqual(expected);
     });
@@ -221,28 +240,31 @@ describe('parseInline - delimiter runs', () => {
 describe('the shipped formatting reference', () => {
     const reference = readFileSync(
         fileURLToPath(new URL('../../public/stories/FormattingReference.txt', import.meta.url)),
-        'utf8'
+        'utf8',
     );
 
     it('parses into the blocks it documents', () => {
         const blocks = parseStory(reference);
-        const types = new Set(blocks.map(b => b.type));
+        const types = new Set(blocks.map((b) => b.type));
 
         expect(types).toEqual(new Set(['heading', 'paragraph', 'quote', 'divider']));
     });
 
     it('resolves every link it demonstrates', () => {
         const links = parseStory(reference)
-            .flatMap(b => b.tokens)
-            .filter(t => t.catName || t.catId);
+            .flatMap((b) => b.tokens)
+            .filter((t) => t.catName || t.catId);
 
-        expect(links.some(t => t.catType === CatType.Aerocat)).toBe(true);
-        expect(links.some(t => t.catType === CatType.Landcat)).toBe(true);
-        expect(links.filter(t => t.catId).map(t => t.catId)).toEqual(['CzU80J6Euf', '6NG0TtaYYQ']);
+        expect(links.some((t) => t.catType === CatType.Aerocat)).toBe(true);
+        expect(links.some((t) => t.catType === CatType.Landcat)).toBe(true);
+        expect(links.filter((t) => t.catId).map((t) => t.catId)).toEqual([
+            'CzU80J6Euf',
+            '6NG0TtaYYQ',
+        ]);
     });
 
     it('leaves its own quick-reference table as plain text', () => {
-        const table = parseStory(reference).find(b => plain(b.tokens).includes('| Write'));
+        const table = parseStory(reference).find((b) => plain(b.tokens).includes('| Write'));
 
         expect(table?.type).toBe('paragraph');
     });
@@ -262,8 +284,30 @@ function seeded(seed: number): () => number {
 }
 
 const ALPHABET = [
-    '*', '**', '***', '****', '_', '__', '___', '~~', '`', '\\', '[[', ']]', '|', ':',
-    'a', 'b', ' ', '\n', 'id:', 'aerocat:', 'landcat:', '#', '>', '-'
+    '*',
+    '**',
+    '***',
+    '****',
+    '_',
+    '__',
+    '___',
+    '~~',
+    '`',
+    '\\',
+    '[[',
+    ']]',
+    '|',
+    ':',
+    'a',
+    'b',
+    ' ',
+    '\n',
+    'id:',
+    'aerocat:',
+    'landcat:',
+    '#',
+    '>',
+    '-',
 ];
 
 function corpus(count: number, seed = 1): string[] {
@@ -272,10 +316,9 @@ function corpus(count: number, seed = 1): string[] {
     return Array.from({ length: count }, () => {
         const length = 1 + Math.floor(random() * 22);
 
-        return Array.from(
-            { length },
-            () => ALPHABET[Math.floor(random() * ALPHABET.length)]
-        ).join('');
+        return Array.from({ length }, () => ALPHABET[Math.floor(random() * ALPHABET.length)]).join(
+            '',
+        );
     });
 }
 
@@ -283,26 +326,26 @@ describe('parseInline - invariants on generated input', () => {
     const inputs = corpus(20000);
 
     it('never throws', () => {
-        expect(() => inputs.forEach(input => parseInline(input))).not.toThrow();
+        expect(() => inputs.forEach((input) => parseInline(input))).not.toThrow();
     });
 
     it('only ever emits known marks', () => {
         const known = new Set(['bold', 'italic', 'strike', 'code']);
-        const seen = new Set(inputs.flatMap(input => parseInline(input)).flatMap(t => t.marks));
+        const seen = new Set(inputs.flatMap((input) => parseInline(input)).flatMap((t) => t.marks));
 
-        expect([...seen].every(mark => known.has(mark))).toBe(true);
+        expect([...seen].every((mark) => known.has(mark))).toBe(true);
     });
 
     it('never emits an empty run except for an id link the renderer fills in', () => {
         const empty = inputs
-            .flatMap(input => parseInline(input))
-            .filter(token => token.text === '' && !token.catId);
+            .flatMap((input) => parseInline(input))
+            .filter((token) => token.text === '' && !token.catId);
 
         expect(empty).toEqual([]);
     });
 
     it('never invents characters that were not in the input', () => {
-        const offender = inputs.find(input => plain(parseInline(input)).length > input.length);
+        const offender = inputs.find((input) => plain(parseInline(input)).length > input.length);
 
         expect(offender).toBeUndefined();
     });
@@ -314,7 +357,7 @@ describe('parseInline - invariants on generated input', () => {
  * search below used to be quadratic, and 96 KB of it took roughly ten seconds.
  */
 describe('parseStory - adversarial input stays linear', () => {
-    it.each([24000, 48000, 96000])('parses %i characters of unclosed markers quickly', size => {
+    it.each([24000, 48000, 96000])('parses %i characters of unclosed markers quickly', (size) => {
         const text = '*a '.repeat(size / 3);
 
         const started = performance.now();

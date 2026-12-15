@@ -2,11 +2,14 @@
 
 <template>
     <div class="lore-container">
-        <div
-            v-for="(loreDocument, index) in loreDocuments"
-            :key="index"
-            class="lore-document">
+        <SectionHeader
+            title="Lore Archive"
+            subtitle="Official world documents for the CATS setting.">
+        </SectionHeader>
+        <div class="lore-documents">
             <Card
+                v-for="(loreDocument, index) in loreDocuments"
+                :key="index"
                 :title="loreDocument.title"
                 class="document-card">
                 <template #header>
@@ -35,9 +38,11 @@
 </template>
 
 <script setup lang="ts">
-import { useCatsStore } from '@/store';
 import { storeToRefs } from 'pinia';
+
+import { useCatsStore } from '@/store';
 import Card from '@/ui/card/card.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
 const cats$ = useCatsStore();
 const { loreDocuments } = storeToRefs(cats$);

@@ -18,11 +18,11 @@
                     v-if="!isMobile && cat.creator"
                     class="creator-info">
                     <div class="creator">
-                        <img 
+                        <img
                             v-if="cat?.creator?.profileUrl"
-                            class="creator-img" 
-                            alt="creator profile image" 
-                            :src="cat?.creator?.profileUrl"/>
+                            class="creator-img"
+                            alt="creator profile image"
+                            :src="cat?.creator?.profileUrl" />
                         <span class="creator-name"> {{ cat?.creator?.name }} </span>
                     </div>
                 </div>
@@ -45,11 +45,11 @@
             v-if="isMobile && cat.creator"
             class="creator-info">
             <div class="creator">
-                <img 
+                <img
                     v-if="cat?.creator?.profileUrl"
-                    class="creator-img" 
-                    alt="creator profile image" 
-                    :src="cat?.creator?.profileUrl"/>
+                    class="creator-img"
+                    alt="creator profile image"
+                    :src="cat?.creator?.profileUrl" />
                 <span class="creator-name"> {{ cat?.creator?.name }} </span>
             </div>
         </div>
@@ -57,30 +57,28 @@
         <div
             v-if="cat.description"
             class="about">
-            <div class="header">
-                About
-            </div>
+            <div class="header">About</div>
             <p class="description">
                 {{ cat.description }}
             </p>
         </div>
-        <div 
+        <div
             v-if="cat.equipment"
             class="equipment">
-            <div class="header">
-                Equipment
-            </div>
+            <div class="header">Equipment</div>
             <DataTable :value="cat.equipment">
-                <Column field="name" header="Name"></Column>
-                <Column field="description" header="Description"></Column>
+                <Column
+                    field="name"
+                    header="Name"></Column>
+                <Column
+                    field="description"
+                    header="Description"></Column>
             </DataTable>
         </div>
         <div
             v-if="cat.stories && cat.stories.length"
             class="story-container">
-            <div class="header">
-                Stories
-            </div>
+            <div class="header">Stories</div>
             <Accordion
                 multiple
                 lazy
@@ -110,18 +108,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, useTemplateRef } from 'vue';
-import { Cat } from '@/models/cat.model';
-import Menu from 'primevue/menu';
-import { useToast } from "primevue/usetoast";
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
 import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
 import AccordionContent from 'primevue/accordioncontent';
+import AccordionHeader from 'primevue/accordionheader';
+import AccordionPanel from 'primevue/accordionpanel';
+import Column from 'primevue/column';
+import DataTable from 'primevue/datatable';
+import Menu from 'primevue/menu';
 import ProgressSpinner from 'primevue/progressspinner';
+import { useToast } from 'primevue/usetoast';
+import { ref, useTemplateRef } from 'vue';
+
 import FormattedText from '@/components/formatted-text/formatted-text.vue';
+import { Cat } from '@/models/cat.model';
 
 const { cat, isMobile } = defineProps<{
     cat: Cat;
@@ -145,12 +144,12 @@ const items = ref([
                         summary: 'Success',
                         detail: 'Link Copied!',
                         life: 3000,
-                        group: isMobile ? 'mobile' : 'desktop'
+                        group: isMobile ? 'mobile' : 'desktop',
                     });
-                }
+                },
             },
-        ]
-    }
+        ],
+    },
 ]);
 
 const activeValues = ref<number[]>([]);
@@ -177,16 +176,14 @@ const onTabChange = async (value: string | string[] | number[] | null | undefine
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
-                
+
                 const text = await response.text();
                 story.content = text;
                 story.loaded = true;
             } catch (error) {
-                story.content = "Error loading story content.";
+                story.content = 'Error loading story content.';
             }
         }
     }
 };
-
-
 </script>

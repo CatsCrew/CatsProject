@@ -139,12 +139,13 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { useCatsStore } from '@/store';
 import { computed } from 'vue';
-import SectionHeader from '@/ui/section-header/section-header.vue';
-import Panel from '@/ui/panel/panel.vue';
-import Button from '@/ui/button/button.vue';
+
+import { useCatsStore } from '@/store';
 import Banner from '@/ui/banner/banner.vue';
+import Button from '@/ui/button/button.vue';
+import Panel from '@/ui/panel/panel.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
 const cats$ = useCatsStore();
 

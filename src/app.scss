@@ -2,7 +2,7 @@
 @use '@assets/variables.scss' as *;
 
 .main-content {
-    padding: pxToRem(80);
+    padding: pxToRem(56) pxToRem(80);
 
     @media screen and (max-width: $breakpoint-md) {
         padding: pxToRem(40);

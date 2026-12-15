@@ -1,108 +1,107 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .character-card-container {
-  .cat-wrapper {
-    text-decoration: none;
-    cursor: pointer;
-    color: white;
-  }
-
-  .cat-card {
-    width: pxToRem(240);
-    overflow: hidden;
-    border: pxToRem(2) solid var(--bg);
-    transition: all 0.4s ease;
-    height: 100%;
-
-    @media screen and (max-width: $breakpoint-xs) {
-      width: 100%;
-      flex-direction: row;
+    .cat-wrapper {
+        text-decoration: none;
+        cursor: pointer;
+        color: white;
     }
 
-    :deep(.card-body) {
-      @media screen and (max-width: $breakpoint-xs) {
-        height: unset;
-        padding: pxToRem(16);
-        width: 100%;
-      }
+    .cat-card {
+        width: pxToRem(240);
+        overflow: hidden;
+        border: pxToRem(2) solid var(--bg);
+        transition: all 0.4s ease;
+        height: 100%;
+
+        @media screen and (max-width: $breakpoint-xs) {
+            width: 100%;
+            flex-direction: row;
+        }
+
+        :deep(.card-body) {
+            @media screen and (max-width: $breakpoint-xs) {
+                height: unset;
+                padding: pxToRem(16);
+                width: 100%;
+            }
+        }
+
+        &.hoverable:hover {
+            cursor: pointer;
+
+            &.aerocat {
+                border-color: var(--blue);
+            }
+
+            &.landcat {
+                border-color: var(--green);
+            }
+
+            &.proto {
+                border-color: var(--silver);
+            }
+        }
+
+        .image-container {
+            width: 100%;
+            height: pxToRem(200);
+            position: relative;
+
+            @media screen and (max-width: $breakpoint-xs) {
+                width: pxToRem(180);
+            }
+
+            .character-card-skeleton {
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 20;
+            }
+
+            .overlay {
+                position: absolute;
+                bottom: pxToRem(4);
+                right: pxToRem(4);
+            }
+        }
+
+        .cat-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+
+            &[data-loading='true'] {
+                opacity: 0;
+            }
+
+            &[data-loading='false'] {
+                opacity: 1;
+            }
+        }
+
+        .cat-model {
+            font-size: pxToRem(20);
+        }
+
+        .creator {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            gap: pxToRem(8);
+            padding-top: pxToRem(8);
+
+            @media screen and (max-width: $breakpoint-xs) {
+                justify-content: flex-start;
+                align-items: center;
+            }
+
+            .creator-img {
+                width: pxToRem(24);
+                height: pxToRem(24);
+                border-radius: pxToRem(6);
+            }
+        }
     }
-
-    &.hoverable:hover {
-      cursor: pointer;
-
-      &.aerocat {
-        border-color: var(--blue);
-      }
-
-      &.landcat {
-        border-color: var(--green);
-      }
-
-      &.proto {
-        border-color: var(--silver);
-      }
-    }
-
-    .image-container {
-      width: 100%;
-      height: pxToRem(200);
-      position: relative;
-
-      @media screen and (max-width: $breakpoint-xs) {
-        width: pxToRem(180);
-      }
-
-      .character-card-skeleton {
-        width: 100% !important;
-        height: 100% !important;
-        z-index: 20;
-      }
-
-      .overlay {
-        position: absolute;
-        bottom: pxToRem(4);
-        right: pxToRem(4);
-      }
-    }
-
-    .cat-card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-
-      &[data-loading="true"] {
-        opacity: 0;
-      }
-
-      &[data-loading="false"] {
-        opacity: 1;
-      }
-    }
-
-    .cat-model {
-      font-size: pxToRem(20);
-    }
-
-    .creator {
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-end;
-      gap: pxToRem(8);
-      padding-top: pxToRem(8);
-
-      @media screen and (max-width: $breakpoint-xs) {
-        justify-content: flex-start;
-        align-items: center;
-      }
-
-
-      .creator-img {
-        width: pxToRem(24);
-        height: pxToRem(24);
-        border-radius: pxToRem(6);
-      }
-    }
-  }
 }

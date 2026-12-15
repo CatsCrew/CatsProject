@@ -4,5 +4,5 @@ export enum MatchType {
     Name = 'name',
     Model = 'model',
     Creator = 'creator',
-    Faction = 'faction'
+    Faction = 'faction',
 }

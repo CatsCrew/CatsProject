@@ -1,71 +1,48 @@
 {
-    "species": [
-        {
-            "type": "aerocat",
-            "sheets": [
-                "1.jpg",
-                "2.jpg",
-                "3.jpg",
-                "4.jpg",
-                "5.jpg",
-                "6.jpg",
-                "7.jpg",
-                "8.jpg",
-                "9.jpg",
-                "10.jpg",
-                "11.jpg",
-                "12.jpg",
-                "13.jpg"
-            ],
-            "languages": [
-                "English",
-                "Korean",
-                "Russian",
-                "Vietnamese",
-                "Italian"
-            ]
-        },
-        {
-            "type": "landcat",
-            "sheets": [
-                "1.jpg",
-                "2.jpg",
-                "3.jpg",
-                "4.jpg",
-                "5.jpg",
-                "6.jpg",
-                "7.jpg",
-                "8.jpg",
-                "9.jpg",
-                "10.jpg",
-                "11.jpg",
-                "12.jpg",
-                "13.jpg",
-                "14.jpg"
-            ],
-            "languages": [
-                "English",
-                "Korean",
-                "Russian",
-                "Vietnamese"
-            ]
-        },
-        {
-            "type": "proto",
-            "sheets": [
-                "1.jpg",
-                "2.jpg",
-                "3.jpg",
-                "4.jpg",
-                "5.jpg"
-            ],
-            "languages": [
-                "English",
-                "Korean",
-                "Russian",
-                "Vietnamese"
-                
-            ]
-        }
-    ]
+  "species": [
+    {
+      "type": "aerocat",
+      "sheets": [
+        "1.jpg",
+        "2.jpg",
+        "3.jpg",
+        "4.jpg",
+        "5.jpg",
+        "6.jpg",
+        "7.jpg",
+        "8.jpg",
+        "9.jpg",
+        "10.jpg",
+        "11.jpg",
+        "12.jpg",
+        "13.jpg"
+      ],
+      "languages": ["English", "Korean", "Russian", "Vietnamese", "Italian"]
+    },
+    {
+      "type": "landcat",
+      "sheets": [
+        "1.jpg",
+        "2.jpg",
+        "3.jpg",
+        "4.jpg",
+        "5.jpg",
+        "6.jpg",
+        "7.jpg",
+        "8.jpg",
+        "9.jpg",
+        "10.jpg",
+        "11.jpg",
+        "12.jpg",
+        "13.jpg",
+        "14.jpg"
+      ],
+      "languages": ["English", "Korean", "Russian", "Vietnamese"]
+    },
+    {
+      "type": "proto",
+      "sheets": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"],
+      "languages": ["English", "Korean", "Russian", "Vietnamese"]
+    }
+  ]
 }

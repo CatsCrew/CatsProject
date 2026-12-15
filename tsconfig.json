@@ -19,11 +19,7 @@
     "resolveJsonModule": true,
     "sourceMap": true,
     "resolvePackageJsonImports": true,
-    "types": [
-      "vue",
-      "vite/client",
-      "primevue"
-    ],
+    "types": ["vue", "vite/client", "primevue"],
     "paths": {
       "@/*": ["./src/*"],
       "@assets/": ["./src/assets"],
@@ -32,12 +28,6 @@
       "@models/*": ["./src/models/*"]
     }
   },
-  "include": [
-    "./**/*.ts",
-    "./**/*.vue",
-    "./src/vite-env.d.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["./**/*.ts", "./**/*.vue", "./src/vite-env.d.ts"],
+  "exclude": ["node_modules"]
 }

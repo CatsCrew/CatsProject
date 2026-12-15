@@ -17,21 +17,21 @@
 </template>
 
 <script setup lang="ts">
-import { TooltipOptions } from 'primevue/tooltip';
 import Drawer from 'primevue/drawer';
+import { TooltipOptions } from 'primevue/tooltip';
 import { computed, ref } from 'vue';
 
 const { tooltipText } = defineProps<{
     tooltipText?: string;
 }>();
 
-const isHandheldDevice = computed(() => "ontouchstart" in window || navigator.maxTouchPoints > 0);
+const isHandheldDevice = computed(() => 'ontouchstart' in window || navigator.maxTouchPoints > 0);
 const showTooltipModal = ref(false);
 
 const tooltipConfig: TooltipOptions = {
     value: tooltipText,
     autoHide: false,
-    class: 'custom-tooltip'
+    class: 'custom-tooltip',
 };
 
 function onClick() {

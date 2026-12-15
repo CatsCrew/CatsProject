@@ -30,5 +30,4 @@ import { computed, useSlots } from 'vue';
 
 const slots = useSlots();
 const hasTitle = computed(() => slots.title);
-
 </script>

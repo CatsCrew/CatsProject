@@ -6,13 +6,13 @@
             class="viewer-image"
             :src="src"
             :alt="alt"
-            ref="image"/>
+            ref="image" />
     </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, useTemplateRef, watch, nextTick } from 'vue';
 import Viewer from 'viewerjs';
+import { onMounted, onUnmounted, useTemplateRef, watch, nextTick } from 'vue';
 
 const { src, alt, caption } = defineProps<{
     src: string;
@@ -51,9 +51,9 @@ function initializeViewer(transition: boolean = true) {
                 zoomIn: toolBarShow,
                 zoomOut: toolBarShow,
                 oneToOne: toolBarShow,
-                reset: toolBarShow
+                reset: toolBarShow,
             },
-            hidden: function() {
+            hidden: function () {
                 emit('close');
             },
         });
@@ -63,7 +63,7 @@ function initializeViewer(transition: boolean = true) {
 }
 
 onMounted(() => {
-  initializeViewer();
+    initializeViewer();
 });
 
 onUnmounted(() => {
@@ -71,11 +71,11 @@ onUnmounted(() => {
 });
 
 watch(
-  () => src,
-  () => {
-    nextTick(() => {
-        initializeViewer(false);
-    });
-  },
+    () => src,
+    () => {
+        nextTick(() => {
+            initializeViewer(false);
+        });
+    },
 );
 </script>

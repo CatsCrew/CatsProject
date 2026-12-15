@@ -1,6 +1,6 @@
-import { CatImage } from "@/models/cat-image.model";
-import { CatType } from "@/models/cat-type.enum";
-import { CatImage as FileCatImage } from "@/models/formats/cat-image.model";
+import { CatImage } from '@/models/cat-image.model';
+import { CatType } from '@/models/cat-type.enum';
+import { CatImage as FileCatImage } from '@/models/formats/cat-image.model';
 
 export class UrlHelper {
     static CLOUDFRONT_URL = 'https://d3f1w0zhip1fpv.cloudfront.net';
@@ -12,7 +12,7 @@ export class UrlHelper {
     static buildCharacterImagesPath(type: CatType, catImage: FileCatImage): CatImage {
         return {
             path: `${this.CLOUDFRONT_URL}/characters/${this.getCatFolderFromType(type)}/${catImage.path}`,
-            caption: catImage.caption
+            caption: catImage.caption,
         };
     }
 
@@ -44,7 +44,7 @@ export class UrlHelper {
                 return 'aerocats';
             case CatType.Landcat:
                 return 'landcats';
-            case CatType.Proto: 
+            case CatType.Proto:
                 return 'protos';
         }
     }

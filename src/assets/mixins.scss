@@ -1,39 +1,39 @@
 @use './variables.scss' as *;
-@use "sass:math";
+@use 'sass:math';
 
 @function pxToRem($size) {
     @return math.div($size, 16) * 1rem;
 }
 
 @function apply-opacity($color, $opacity) {
-  @return rgba($color, $opacity);
+    @return rgba($color, $opacity);
 }
 
 @mixin corner-brackets($size: var(--bracket), $thickness: 3px, $color: var(--green)) {
-  position: relative;
+    position: relative;
 
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: $size;
-    height: $size;
-    border: 0 solid $color;
-    pointer-events: none;
-  }
-  &::before { 
-    top: -1px; 
-    left: -1px; 
-    border-top-width: $thickness; 
-    border-left-width: $thickness; 
-}
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        width: $size;
+        height: $size;
+        border: 0 solid $color;
+        pointer-events: none;
+    }
+    &::before {
+        top: -1px;
+        left: -1px;
+        border-top-width: $thickness;
+        border-left-width: $thickness;
+    }
 
-  &::after { 
-    bottom: -1px; 
-    right: -1px; 
-    border-bottom-width: $thickness; 
-    border-right-width: $thickness; 
-}
+    &::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom-width: $thickness;
+        border-right-width: $thickness;
+    }
 }
 
 @mixin gradient-text($gradient) {
@@ -54,7 +54,15 @@
 }
 
 @keyframes pulsate {
-    0% {-webkit-transform: scale(0.1, 0.1); opacity: 0.0;}
-    50% {opacity: 1.0;}
-    100% {-webkit-transform: scale(1.1, 1.1); opacity: 0.0;}
+    0% {
+        -webkit-transform: scale(0.1, 0.1);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        -webkit-transform: scale(1.1, 1.1);
+        opacity: 0;
+    }
 }

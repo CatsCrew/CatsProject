@@ -1,4 +1,5 @@
 import { fileURLToPath, URL } from 'node:url';
+
 import { defineConfig } from 'vitest/config';
 
 // The helpers under test are plain TypeScript, so this config deliberately skips
@@ -13,6 +14,6 @@ export default defineConfig({
     },
     test: {
         environment: 'node',
-        include: ['src/**/*.spec.ts']
-    }
+        include: ['src/**/*.spec.ts'],
+    },
 });

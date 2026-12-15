@@ -167,6 +167,8 @@
             }
 
             .status-text {
+                font-family: var(--font-mono);
+                font-size: pxToRem(14);
                 color: var(--green);
                 text-transform: uppercase;
             }
@@ -206,11 +208,11 @@
                         transition: border-bottom 0.3s ease-in;
 
                         &:hover {
-                            border-bottom-color: var(--blue);
+                            color: var(--green);
                         }
 
                         &.router-link-active {
-                            color: var(--blue);
+                            color: var(--green);
                         }
                     }
                 }

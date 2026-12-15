@@ -1,103 +1,103 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .embla {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-
-  .embla__viewport {
+    position: relative;
+    width: 100%;
     overflow: hidden;
 
-    .embla__container {
-      display: flex;
-      gap: pxToRem(8);
+    .embla__viewport {
+        overflow: hidden;
 
-      .embla__slide {
-        display: flex;
-        justify-content: center;
-        flex: 0 0 100%;
+        .embla__container {
+            display: flex;
+            gap: pxToRem(8);
 
-        .deferred-slide-container {
-          display: flex;
-          justify-content: center;
-          width: 100%;
+            .embla__slide {
+                display: flex;
+                justify-content: center;
+                flex: 0 0 100%;
+
+                .deferred-slide-container {
+                    display: flex;
+                    justify-content: center;
+                    width: 100%;
+                }
+
+                .cat-ref-img {
+                    width: 100%;
+                    height: pxToRem(343);
+                    object-fit: contain;
+                    opacity: 0;
+
+                    &[data-loading='false'] {
+                        opacity: 1;
+                    }
+                }
+            }
         }
-
-        .cat-ref-img {
-          width: 100%;
-          height: pxToRem(343);
-          object-fit: contain;
-          opacity: 0;
-
-          &[data-loading="false"] {
-            opacity: 1;
-          }
-        }
-      }
-    }
-  }
-
-  .embla__controls {
-    width: 100%;
-
-    .embla__buttons {
-      position: absolute;
-      top: 43%;
-      width: 100%;
-
-      .embla__button {
-        background: white;
-        opacity: 0.7;
-        border: none;
-        border-radius: 100%;
-        cursor: pointer;
-        width: pxToRem(40);
-        height: pxToRem(40);
-        position: absolute;
-
-        i {
-          color: black;
-        }
-
-        &.embla__button--next {
-          right: pxToRem(4);
-        }
-
-        &.embla__button--prev {
-          left: pxToRem(4);
-        }
-      }
     }
 
-    .embla__dots {
-      display: flex;
-      justify-content: center;
-      column-gap: pxToRem(8);
+    .embla__controls {
+        width: 100%;
 
-      .embla__dot {
-        width: pxToRem(8);
-        height: pxToRem(8);
-        border-radius: 50%;
-        border: none;
-        margin-top: pxToRem(8);
-        padding: 0;
-        cursor: pointer;
+        .embla__buttons {
+            position: absolute;
+            top: 43%;
+            width: 100%;
 
-        &.embla__dot--selected {
-            background-color: white;
+            .embla__button {
+                background: white;
+                opacity: 0.7;
+                border: none;
+                border-radius: 100%;
+                cursor: pointer;
+                width: pxToRem(40);
+                height: pxToRem(40);
+                position: absolute;
+
+                i {
+                    color: black;
+                }
+
+                &.embla__button--next {
+                    right: pxToRem(4);
+                }
+
+                &.embla__button--prev {
+                    left: pxToRem(4);
+                }
+            }
         }
-      }
+
+        .embla__dots {
+            display: flex;
+            justify-content: center;
+            column-gap: pxToRem(8);
+
+            .embla__dot {
+                width: pxToRem(8);
+                height: pxToRem(8);
+                border-radius: 50%;
+                border: none;
+                margin-top: pxToRem(8);
+                padding: 0;
+                cursor: pointer;
+
+                &.embla__dot--selected {
+                    background-color: white;
+                }
+            }
+        }
     }
-  }
 
-  img {
-    border-radius: pxToRem(6);
-  }
+    img {
+        border-radius: pxToRem(6);
+    }
 
-  .cat-ref-thumbnail {
-    width: pxToRem(80);
-    height: pxToRem(80);
-    object-fit: contain;
-  }
+    .cat-ref-thumbnail {
+        width: pxToRem(80);
+        height: pxToRem(80);
+        object-fit: contain;
+    }
 }

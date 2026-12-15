@@ -11,5 +11,5 @@ export enum RouteNames {
     Lore = 'lore',
     FAQ = 'faq',
     Stats = 'stats',
-    Error = 'error'
+    Error = 'error',
 }

@@ -1,11 +1,19 @@
 <style lang="scss" scoped src="./section-header.scss"></style>
 
 <template>
-    <span class="section-header">{{ title }}</span>
+    <div class="section-header">
+        <span class="header">{{ title }}</span>
+        <span
+            v-if="subtitle"
+            class="subtitle">
+            {{ subtitle }}
+        </span>
+    </div>
 </template>
 
 <script setup lang="ts">
 const { title } = defineProps<{
-    title?: string;
+    title: string;
+    subtitle?: string;
 }>();
 </script>

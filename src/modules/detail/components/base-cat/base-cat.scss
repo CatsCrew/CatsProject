@@ -1,89 +1,90 @@
-@use "@assets/mixins.scss" as *;
-@use "@assets/variables.scss" as *;
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
 
 .cat-info-container {
-  display: flex;
-  flex-direction: column;
-  gap: pxToRem(16);
-
-  .cat-info-header {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: pxToRem(16);
 
-    .cat-info {
-      .name {
-        font-size: pxToRem(28);
-      }
+    .cat-info-header {
+        display: flex;
+        justify-content: space-between;
 
-      .model {
-        font-size: pxToRem(18);
-        color: var(--text-3);
-      }
-    }
+        .cat-info {
+            .name {
+                font-size: pxToRem(28);
+            }
 
-    .cat-right-rail {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: pxToRem(8);
-
-      .menu-btn {
-        border: none;
-        background: transparent;
-        margin: 0;
-        padding: 0;
-        cursor: pointer;
-
-        i {
-          color: white;
+            .model {
+                font-size: pxToRem(18);
+                color: var(--text-3);
+            }
         }
-      }
+
+        .cat-right-rail {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: pxToRem(8);
+
+            .menu-btn {
+                border: none;
+                background: transparent;
+                margin: 0;
+                padding: 0;
+                cursor: pointer;
+
+                i {
+                    color: white;
+                }
+            }
+        }
     }
-  }
 
-  .creator-info {
-    display: flex;
-    flex-direction: column;
+    .creator-info {
+        display: flex;
+        flex-direction: column;
 
-    .creator {
-      display: flex;
-      align-items: center;
-      gap: pxToRem(8);
+        .creator {
+            display: flex;
+            align-items: center;
+            gap: pxToRem(8);
 
-      .creator-img {
-        width: pxToRem(24);
-        height: pxToRem(24);
-        border-radius: pxToRem(6);
-      }
+            .creator-img {
+                width: pxToRem(24);
+                height: pxToRem(24);
+                border-radius: pxToRem(6);
+            }
+        }
     }
-  }
 
-  .about {
-    .description {
-      white-space: break-spaces;
+    .about {
+        .description {
+            white-space: break-spaces;
+        }
     }
-  }
 
-  .equipment, .story-container {
+    .equipment,
+    .story-container {
+        .header {
+            padding-bottom: pxToRem(8);
+        }
+    }
+
     .header {
-      padding-bottom: pxToRem(8);
+        display: inline-flex;
+        flex-direction: column;
+        font-size: pxToRem(22);
+
+        &::after {
+            height: pxToRem(2);
+            content: '';
+            background: $cats-gradient-accent;
+            border-radius: pxToRem(4);
+        }
     }
-  }
 
-  .header {
-    display: inline-flex;
-    flex-direction: column;
-    font-size: pxToRem(22);
-
-    &::after {
-      height: pxToRem(2);
-      content: "";
-      background: $cats-gradient-accent;
-      border-radius: pxToRem(4);
+    .story-content {
+        margin: 0;
     }
-  }
-
-  .story-content {
-    margin: 0;
-  }
 }

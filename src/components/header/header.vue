@@ -17,8 +17,13 @@
                         </router-link>
                     </div>
                 </div>
-                <div v-if="isMobile" class="header-drawer-container">
-                    <Drawer v-model:visible="visible" position="full" class="nav-drawer">
+                <div
+                    v-if="isMobile"
+                    class="header-drawer-container">
+                    <Drawer
+                        v-model:visible="visible"
+                        position="full"
+                        class="nav-drawer">
                         <template #header>
                             <div class="logo">
                                 <router-link
@@ -64,9 +69,13 @@
                         @click="onDrawerClick">
                     </Button>
                 </div>
-                <nav class="nav-links-container" v-else>
+                <nav
+                    class="nav-links-container"
+                    v-else>
                     <ul class="nav">
-                        <template v-for="menuItem in menuItems" :key="menuItem.label">
+                        <template
+                            v-for="menuItem in menuItems"
+                            :key="menuItem.label">
                             <li
                                 @click.stop="toggleDropdown(menuItem.id)"
                                 v-on-click-outside="closeDropdown"
@@ -92,7 +101,9 @@
                                         </li>
                                     </ul>
                                 </template>
-                                <router-link v-else :to="menuItem.to!">
+                                <router-link
+                                    v-else
+                                    :to="menuItem.to!">
                                     {{ menuItem.label }}
                                 </router-link>
                             </li>
@@ -105,24 +116,30 @@
                     <div class="status-ring"></div>
                     <div class="status-dot active"></div>
                 </div>
-                <span id="typewriter" class="status-text">SYSTEMS ONLINE</span>
+                <span
+                    id="typewriter"
+                    class="status-text"
+                    >SYSTEMS ONLINE</span
+                >
             </div>
         </div>
     </header>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
 import CatsLogo from '@assets/images/cats_logo.png';
-import { RouteNames } from '../../app.routes';
-import Drawer from 'primevue/drawer';
+import { vOnClickOutside } from '@vueuse/components';
+import { storeToRefs } from 'pinia';
 import Button from 'primevue/button';
+import Drawer from 'primevue/drawer';
 import Menu from 'primevue/menu';
+import Typewriter from 'typewriter-effect/dist/core';
+import { onMounted, onUnmounted, ref } from 'vue';
+
 import { MenuItem } from '@/models/menu-item.model';
 import { useCatsStore } from '@/store';
-import { storeToRefs } from 'pinia';
-import Typewriter from 'typewriter-effect/dist/core';
-import { vOnClickOutside } from '@vueuse/components';
+
+import { RouteNames } from '../../app.routes';
 
 const cat$ = useCatsStore();
 const { isMobile } = storeToRefs(cat$);
