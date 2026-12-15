@@ -74,6 +74,10 @@
                         &:hover {
                             color: var(--green);
                         }
+
+                        @media screen and (max-width: $breakpoint-xs) {
+                            width: 100%;
+                        }
                     }
                 }
             }
