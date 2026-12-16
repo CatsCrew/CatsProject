@@ -8674,6 +8674,33 @@
       "outdated": false
     },
     {
+      "creator": "Borabacji",
+      "name": "Slac the Phantom II",
+      "model": "F4-E Phantom II",
+      "description": "Personality\n\nHe has a fiery, hot-tempered personality. Because of his short fuse, he was feared by the fellow CATS around him during active duty. However, with a passion for his work second to none, he tries to take on every task himself, except for boring grunt work. In particular, he is a combative veteran who loves combat training most of all and places huge importance on firepower.\n\n\nPhysical Specs\n\nTrench coat wing\nTail wings and engines move up and down\nHeavyweight PDG",
+      "copilot": "Unknown",
+      "faction": "ROKAF (Republic of Korea Air Force)",
+      "weight": 1800,
+      "height": 3.8,
+      "galleryImagePaths": [
+        {
+          "path": "Slac the Phantom II/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Slac the Phantom II/R1.png"
+        }
+      ],
+      "stories": [
+        {
+          "title": "Short lore for Slac",
+          "path": "Slac the Phantom II/stories/short-lore.txt"
+        }
+      ],
+      "outdated": false
+    },
+    {
       "creator": "Feliciano",
       "name": "Caproni the Caproni Ca.3",
       "model": "Caproni Ca.3 trimotor bomber",
@@ -8890,6 +8917,74 @@
       "referenceSheetsPath": [
         {
           "path": "Curt the Warhawk/R1.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "Fishe",
+      "name": "Aegis the Yinglong",
+      "model": "J-11 Yinglong",
+      "description": "",
+      "copilot": "Unknown",
+      "faction": "Unknown",
+      "weight": 33000,
+      "height": 5.9,
+      "galleryImagePaths": [
+        {
+          "path": "Aegis the Yinglong/T.png"
+        },
+        {
+          "path": "Aegis the Yinglong/1.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Aegis the Yinglong/R1.jpg"
+        },
+        {
+          "path": "Aegis the Yinglong/R2.jpg"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "Chisen",
+      "name": "00888 the SOFIA Clipper Lindbergh",
+      "model": "Boeing 747SP-21/SOFIA Clipper Lindbergh",
+      "description": "An AEROCAT specializing in airborne astronomical observation, based on the Boeing 747SP and its SOFIA observatory configuration.\n\nUnlike transportation or combat, their primary mission is scientific research. Equipped with telescope, they can conduct infrared observations at altitudes of up to 13.7 km, above most of the atmospheric water vapor that interferes with ground-based infrared astronomy.",
+      "copilot": "Changes frequently*",
+      "faction": "NASA / DLR",
+      "weight": 171458,
+      "height": 56.31,
+      "equipment": [
+        {
+          "name": "Airborne Infrared Telescope",
+          "description": "A 2.7-meter (effective aperture 2.5 meters)  reflecting telescope, designed for infrared and sub-millimeter astronomical observations."
+        },
+        {
+          "name": "Telescope Cavity and Door System",
+          "description": "A specialized observation compartment with an external door that can be opened during flight, allowing the telescope to observe the sky."
+        },
+        {
+          "name": "Scientific Instrumentation",
+          "description": "Interchangeable astronomical instruments supporting imaging, spectroscopy, and scientific observations across different wavelength ranges."
+        }
+      ],
+      "galleryImagePaths": [
+        {
+          "path": "00888 the SOFIA Clipper Lindbergh/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "00888 the SOFIA Clipper Lindbergh/R1.png"
+        }
+      ],
+      "stories": [
+        {
+          "title": "00888 Additional Stories",
+          "path": "00888 the SOFIA Clipper Lindbergh/stories/additional stories.txt"
         }
       ],
       "outdated": false
