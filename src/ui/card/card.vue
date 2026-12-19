@@ -11,7 +11,9 @@
         <div class="card-body">
             <slot name="tag"></slot>
             <div class="title">
-                {{ title }}
+                <slot name="title">
+                    {{ title }}
+                </slot>
             </div>
             <div
                 v-if="subtitle"
@@ -28,7 +30,7 @@ import { computed } from 'vue';
 import { RouteLocationRaw, RouterLink } from 'vue-router';
 
 const { title, subtitle, to } = defineProps<{
-    title: string;
+    title?: string;
     subtitle?: string;
     to?: RouteLocationRaw;
 }>();

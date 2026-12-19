@@ -7,6 +7,7 @@ import { defineStore } from 'pinia';
 
 import { UrlHelper } from '@/helper/url.helper';
 import { UiMapper } from '@/mappers/ui.mapper';
+import { Asset } from '@/models/asset.model';
 import { CatType } from '@/models/cat-type.enum';
 import { Creator } from '@/models/creator.model';
 import type { Aerocat as FileAerocat } from '@/models/formats/aerocat.model';
@@ -177,9 +178,12 @@ export const useCatsStore = defineStore('cats', {
         },
         fetchAssets(): void {
             assetJson.assets.forEach((a) => {
-                this.assets[a.type as CatType] = a.assets.map((x) =>
-                    UrlHelper.buildAssetPath(a.type as CatType, x),
-                );
+                this.assets[a.type as CatType] = a.assets.map((x) => {
+                    return {
+                        url: UrlHelper.buildAssetPath(a.type as CatType, x),
+                        name: x.split('/').pop(),
+                    } as Asset;
+                });
             });
         },
     },

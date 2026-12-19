@@ -39,7 +39,9 @@
             </Panel>
         </div>
         <div class="species-availability">
-            <SectionHeader title="Semi-open species"></SectionHeader>
+            <SectionHeader
+                title="Semi-open species"
+                :level="HeaderLevel.Section" />
             <div class="species-notes">
                 <Panel class="specie-note">
                     <div class="status primary">
@@ -92,7 +94,9 @@
             </div>
         </div>
         <div class="about-the-creators">
-            <SectionHeader title="Species Creators"></SectionHeader>
+            <SectionHeader
+                title="Species Creators"
+                :level="HeaderLevel.Section" />
             <div class="creators">
                 <Panel class="creator-panel">
                     <img
@@ -141,6 +145,7 @@
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
+import { HeaderLevel } from '@/models/header-level.enum';
 import { useCatsStore } from '@/store';
 import Banner from '@/ui/banner/banner.vue';
 import Button from '@/ui/button/button.vue';

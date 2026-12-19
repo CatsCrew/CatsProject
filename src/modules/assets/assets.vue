@@ -2,52 +2,69 @@
 
 <template>
     <div class="assets-container">
-        <div class="selection-container">
-            <div class="select-item">
-                <div class="select-header">Species</div>
-                <SelectButton
-                    v-model="catType"
-                    :options="catOptions"
-                    @change="onCatTypeSelected" />
+        <SectionHeader title="Assets"></SectionHeader>
+        <div class="assets-content">
+            <nav class="menu">
+                <ul>
+                    <li
+                        :class="{ active: catType === CatType.Aerocat }"
+                        @click="onCatTypeSelected(CatType.Aerocat)">
+                        AEROCATS
+                        <span class="nav-count">{{ assets[CatType.Aerocat]?.length }}</span>
+                    </li>
+                    <li
+                        :class="{ active: catType === CatType.Landcat }"
+                        @click="onCatTypeSelected(CatType.Landcat)">
+                        LANDCATS
+                        <span class="nav-count">{{ assets[CatType.Landcat]?.length }}</span>
+                    </li>
+                    <li
+                        :class="{ active: catType === CatType.Proto }"
+                        @click="onCatTypeSelected(CatType.Proto)">
+                        PROTOS
+                        <span class="nav-count">{{ assets[CatType.Proto]?.length }}</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="assets">
+                <template
+                    v-for="asset in selectedAssets"
+                    :key="asset.name">
+                    <Card>
+                        <template #header>
+                            <img
+                                :src="asset.url"
+                                class="asset-img" />
+                        </template>
+                        <template #title>
+                            <div class="asset-title-container">
+                                <span class="asset-title">
+                                    {{ asset.name }}
+                                </span>
+                                <a
+                                    :href="asset.url"
+                                    :download="asset.name"
+                                    class="asset-download">
+                                    <i class="ti ti-download"></i>
+                                </a>
+                            </div>
+                        </template>
+                    </Card>
+                </template>
             </div>
         </div>
-        <div class="asset-content-container">
-            <a
-                v-for="asset in assetImageUrls"
-                :key="asset"
-                :href="asset"
-                class="asset-img"
-                download>
-                <img :src="asset" /></img>
-                <div class="asset-overlay">
-                    <i class="pi pi-icon pi-download"></i>
-                </div>
-            </a>
-        </div>
-        <Banner :type="BannerType.Info">
-            <div class="asset-banner">
-                Interested in seeing other assets available? Check out the
-                <a
-                    class="asset-studio"
-                    href="https://discord.com/channels/1326595987749470299/1384102985998794823"
-                    target="_blank"
-                    >#asset-studio</a
-                >discord channel for more!
-            </div>
-        </Banner>
     </div>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import SelectButton from 'primevue/selectbutton';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import Banner from '@/components/banner/banner.vue';
-import { BannerType } from '@/models/banner-type.enum';
 import { CatType } from '@/models/cat-type.enum';
 import { useCatsStore } from '@/store';
+import Card from '@/ui/card/card.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
 const cat$ = useCatsStore();
 const { assets } = storeToRefs(cat$);
@@ -55,10 +72,8 @@ const { assets } = storeToRefs(cat$);
 const router$ = useRouter();
 const route$ = useRoute();
 
-const catOptions = ref([CatType.Aerocat, CatType.Landcat, CatType.Proto]);
-
 const catType = ref(CatType.Aerocat);
-const assetImageUrls = ref<string[]>([]);
+const selectedAssets = computed(() => assets.value[catType.value]);
 
 function updateRouteQuery() {
     router$.replace({
@@ -68,8 +83,8 @@ function updateRouteQuery() {
     });
 }
 
-function onCatTypeSelected() {
-    assetImageUrls.value = assets.value[catType.value];
+function onCatTypeSelected(selectedCatType: CatType) {
+    catType.value = selectedCatType;
     updateRouteQuery();
 }
 
@@ -80,7 +95,5 @@ onMounted(() => {
     if (validCatTypes.includes(queryCat as CatType)) {
         catType.value = queryCat as CatType;
     }
-
-    assetImageUrls.value = assets.value[catType.value];
 });
 </script>

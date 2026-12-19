@@ -2,7 +2,11 @@
 
 <template>
     <div class="section-header">
-        <span class="header">{{ title }}</span>
+        <span
+            class="header"
+            :class="[level]">
+            {{ title }}
+        </span>
         <span
             v-if="subtitle"
             class="subtitle">
@@ -12,8 +16,15 @@
 </template>
 
 <script setup lang="ts">
-const { title } = defineProps<{
+import { HeaderLevel } from '@/models/header-level.enum';
+
+const {
+    title,
+    subtitle,
+    level = HeaderLevel.Main,
+} = defineProps<{
     title: string;
     subtitle?: string;
+    level?: HeaderLevel;
 }>();
 </script>

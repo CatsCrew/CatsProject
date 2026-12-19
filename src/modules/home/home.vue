@@ -49,7 +49,9 @@
             </div>
         </div>
         <div class="species-container">
-            <SectionHeader title="Species" />
+            <SectionHeader
+                title="Species"
+                :level="HeaderLevel.Section" />
             <div class="species-cards">
                 <template
                     v-for="species in speciesCards"
@@ -80,7 +82,9 @@
         </div>
         <div class="communications-container">
             <div class="status-content">
-                <SectionHeader title="Status board"></SectionHeader>
+                <SectionHeader
+                    title="Status board"
+                    :level="HeaderLevel.Section" />
                 <div class="unit-counts">
                     <div class="unit-card">
                         <span class="unit-title">ACTIVE UNITS</span>
@@ -126,6 +130,7 @@ import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted } from 'vue';
 
 import Radar from '@/components/radar/radar.vue';
+import { HeaderLevel } from '@/models/header-level.enum';
 import { SpeciesCard } from '@/models/species-card.model';
 import { TagType } from '@/models/tag-type.enum';
 import { RouteNames } from '@/route-names';

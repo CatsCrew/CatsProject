@@ -27,6 +27,7 @@
     "chartjs-chart-venn": "^4.3.5",
     "embla-carousel-class-names": "^8.6.0",
     "embla-carousel-vue": "^8.6.0",
+    "fflate": "^0.8.4",
     "gsap": "^3.13.0",
     "object-hash": "^3.0.0",
     "pinia": "^4.0.2",
