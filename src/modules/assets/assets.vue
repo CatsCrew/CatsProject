@@ -38,7 +38,9 @@
                         </template>
                         <template #title>
                             <div class="asset-title-container">
-                                <span class="asset-title">
+                                <span
+                                    class="asset-title"
+                                    :title="asset.name">
                                     {{ asset.name }}
                                 </span>
                                 <a
