@@ -1,3 +1,8 @@
 {
-  "faqs": []
+  "faqs": [
+    {
+      "question": "How do I register my CATS on the website?",
+      "answer": "Create a post in the character-registration channel on the discord!"
+    }
+  ]
 }
