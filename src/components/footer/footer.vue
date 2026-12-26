@@ -27,20 +27,29 @@
                     <div class="quick-links">
                         <router-link :to="{ name: RouteNames.Home }">Home</router-link>
                         <router-link :to="{ name: RouteNames.About }">About</router-link>
-                        <router-link :to="{ name: RouteNames.SpeciesSheet }"
-                            >Species Sheet</router-link
-                        >
+                        <router-link :to="{ name: RouteNames.SpeciesSheet }">
+                            Species Sheet
+                        </router-link>
                         <router-link :to="{ name: RouteNames.Lore }">Lore</router-link>
                         <router-link :to="{ name: RouteNames.FAQ }">FAQ</router-link>
                     </div>
                 </div>
                 <div class="link-section">
-                    <span class="footer-header">HANGAR</span>
+                    <span class="footer-header">REGISTRY</span>
                     <div class="quick-links">
-                        <router-link :to="{ name: RouteNames.Aerocats }">Home</router-link>
-                        <router-link :to="{ name: RouteNames.Landcats }">About</router-link>
-                        <router-link :to="{ name: RouteNames.Protos }">Species Sheet</router-link>
-                        <router-link :to="{ name: RouteNames.Assets }">FAQ</router-link>
+                        <router-link
+                            :to="{ name: RouteNames.Registry, query: { type: CatType.Aerocat } }">
+                            AEROCATS
+                        </router-link>
+                        <router-link
+                            :to="{ name: RouteNames.Registry, query: { type: CatType.Landcat } }">
+                            LANDCATS
+                        </router-link>
+                        <router-link
+                            :to="{ name: RouteNames.Registry, query: { type: CatType.Proto } }">
+                            PROTO
+                        </router-link>
+                        <router-link :to="{ name: RouteNames.Assets }">Assets</router-link>
                     </div>
                 </div>
             </div>
@@ -70,6 +79,7 @@
 <script setup lang="ts">
 import CatsLogo from '@assets/images/cats_logo.png';
 
+import { CatType } from '@/models/cat-type.enum';
 import Button from '@/ui/button/button.vue';
 import Panel from '@/ui/panel/panel.vue';
 

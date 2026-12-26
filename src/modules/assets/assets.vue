@@ -80,7 +80,7 @@ const selectedAssets = computed(() => assets.value[catType.value]);
 function updateRouteQuery() {
     router$.replace({
         query: {
-            c: catType.value,
+            type: catType.value,
         },
     });
 }
@@ -93,7 +93,7 @@ function onCatTypeSelected(selectedCatType: CatType) {
 onMounted(() => {
     const validCatTypes = Object.values(CatType);
 
-    const queryCat = route$.query.c;
+    const queryCat = route$.query.type;
     if (validCatTypes.includes(queryCat as CatType)) {
         catType.value = queryCat as CatType;
     }

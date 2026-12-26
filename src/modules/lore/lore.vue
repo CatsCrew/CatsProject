@@ -13,7 +13,10 @@
                 :title="loreDocument.title"
                 class="document-card">
                 <template #header>
-                    <i class="ti ti-file-type-pdf cover-art"></i>
+                    <div class="cover">
+                        <span class="cover-number">{{ `0${index + 1}` }}</span>
+                        <i class="ti ti-file-type-pdf cover-icon"></i>
+                    </div>
                 </template>
                 <template #tag>
                     <span class="file-tag">{{ `FILE ${index + 1}` }}</span>

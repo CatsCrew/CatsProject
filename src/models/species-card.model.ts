@@ -7,6 +7,6 @@ export interface SpeciesCard {
     kind: TagType;
     basis: string;
     description: string;
-    image?: string;
-    to?: RouteLocationRaw;
+    image: string;
+    to: RouteLocationRaw;
 }

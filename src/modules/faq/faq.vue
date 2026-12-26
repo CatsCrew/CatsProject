@@ -2,19 +2,22 @@
 
 <template>
     <div class="faq-container">
-        <div class="header">Frequently Asked Questions</div>
-        <div class="faq-content">
-            <div v-if="isEmpty">No FAQ yet! Come back later!</div>
-            <Accordion value="0">
-                <AccordionPanel
-                    v-for="tab in faqItems"
-                    :key="tab.question"
-                    :value="tab.answer">
-                    <AccordionHeader>{{ tab.question }}</AccordionHeader>
-                    <AccordionContent>
-                        <p class="faq-answer">{{ tab.answer }}</p>
-                    </AccordionContent>
-                </AccordionPanel>
+        <SectionHeader title="Frequently Asked"></SectionHeader>
+        <div class="faqs">
+            <Accordion
+                :items="faqItems"
+                :default-value="[faqItems[0]?.id]">
+                <template #header="{ item, index }">
+                    <div class="faq-header">
+                        <span class="question-number">
+                            {{ `Q${String(index + 1).padStart(2, '0')}` }}
+                        </span>
+                        <span class="header">
+                            {{ item.header }}
+                        </span>
+                    </div>
+                </template>
+                <template #content> </template>
             </Accordion>
         </div>
     </div>
@@ -22,14 +25,17 @@
 
 <script setup lang="ts">
 import faqJson from '@assets/faq.json';
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 
-interface FaqItem {
-    question: string;
-    answer: string;
-}
+import { AccordionItem } from '@/models/accordion-item.model';
+import Accordion from '@/ui/accordion/accordion.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
-const faqItems: FaqItem[] = faqJson.faqs;
+const faqItems: AccordionItem[] = faqJson.faqs.map((faq) => ({
+    id: useId(),
+    header: faq.question,
+    content: faq.answer,
+}));
 
 const isEmpty = computed(() => faqItems.length === 0);
 </script>

@@ -36,24 +36,6 @@
     --font-body: 'IBM Plex Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    // Font sizes
-    --fs-label: #{pxToRem(12)};
-    --fs-small: #{pxToRem(14)};
-    --fs-body: #{pxToRem(16)};
-    --fs-h3: #{pxToRem(20)};
-    --fs-h2: #{pxToRem(26)};
-    --fs-h1: clamp(#{pxToRem(40)}, 5vw, #{pxToRem(56)});
-
-    // Spacing
-    --sp-1: #{pxToRem(4)};
-    --sp-2: #{pxToRem(8)};
-    --sp-3: #{pxToRem(12)};
-    --sp-4: #{pxToRem(16)};
-    --sp-5: #{pxToRem(24)};
-    --sp-6: #{pxToRem(32)};
-    --sp-7: #{pxToRem(48)};
-    --sp-8: #{pxToRem(64)};
-
     // Shape
     --radius: 0;
     --bracket: #{pxToRem(12)};

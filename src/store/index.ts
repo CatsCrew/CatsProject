@@ -30,7 +30,7 @@ export const useCatsStore = defineStore('cats', {
         protos: [],
         cats: [],
         speciesSheets: {} as Record<CatType, Record<Language, string[]>>,
-        assets: {} as Record<CatType, string[]>,
+        assets: {} as Record<CatType, Asset[]>,
         loreDocuments: [],
         discordUrl: 'https://discord.gg/xYm6skrZ3b',
         registryPage: 1,

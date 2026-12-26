@@ -26,8 +26,8 @@
                 <div class="btn-group">
                     <Button
                         variant="primary"
-                        :to="{ name: RouteNames.Aerocats }">
-                        ENTER THE HANGAR
+                        :to="{ name: RouteNames.Registry }">
+                        ENTER THE REGISTRY
                     </Button>
                     <Button
                         variant="secondary"
@@ -72,7 +72,7 @@
                             <p class="cat-description">{{ species.description }}</p>
                             <router-link
                                 class="species-link"
-                                :to="{ name: RouteNames.Characters }">
+                                :to="species.to">
                                 OPEN DATABASE
                             </router-link>
                         </div>
@@ -130,6 +130,7 @@ import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted } from 'vue';
 
 import Radar from '@/components/radar/radar.vue';
+import { CatType } from '@/models/cat-type.enum';
 import { HeaderLevel } from '@/models/header-level.enum';
 import { SpeciesCard } from '@/models/species-card.model';
 import { TagType } from '@/models/tag-type.enum';
@@ -154,7 +155,7 @@ const speciesCards: SpeciesCard[] = [
         description:
             'Built on aircraft after the collapse of ISEA. Flight-type CATS were reconfigured into new forms and now fill roles from military operations to civilian aviation.',
         image: Aerocat,
-        to: { name: RouteNames.Aerocats },
+        to: { name: RouteNames.Registry, query: { type: CatType.Aerocat } },
     },
     {
         title: 'LANDCATS',
@@ -163,7 +164,7 @@ const speciesCards: SpeciesCard[] = [
         description:
             'Reconfigured from ground-type CATS after the collapse of ISEA. Inspired by wheeled and tracked vehicles, they serve across military and civilian roles.',
         image: Landcat,
-        to: { name: RouteNames.Landcats },
+        to: { name: RouteNames.Registry, query: { type: CatType.Landcat } },
     },
     {
         title: 'PROTOS',
@@ -172,7 +173,7 @@ const speciesCards: SpeciesCard[] = [
         description:
             'Developed before the CATS and the foundation for many of their technologies. A support-robot sub-species rather than a main line.',
         image: Proto,
-        to: { name: RouteNames.Protos },
+        to: { name: RouteNames.Registry, query: { type: CatType.Proto } },
     },
 ];
 

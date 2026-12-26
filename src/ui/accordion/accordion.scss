@@ -1,0 +1,51 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.accordion-root {
+    border-top: pxToRem(1) solid var(--line-strong);
+
+    .accordion-item {
+        border-bottom: pxToRem(1) solid var(--line-strong);
+    }
+
+    .accordion-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: pxToRem(16);
+        width: 100%;
+        padding: pxToRem(16) 0;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        cursor: pointer;
+        font-family: var(--font-display);
+        font-size: pxToRem(20);
+        font-weight: 700;
+
+        .icon-open,
+        .icon-closed {
+            font-size: pxToRem(20);
+        }
+
+        .icon-open {
+            color: var(--green);
+        }
+
+        .icon-closed {
+            color: var(--blue);
+        }
+
+        &[data-state='open'] > .icon-closed {
+            display: none;
+        }
+
+        &[data-state='closed'] > .icon-open {
+            display: none;
+        }
+    }
+
+    .accordion-content {
+        padding-bottom: pxToRem(24);
+    }
+}

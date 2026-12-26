@@ -2,24 +2,25 @@
 @use '@assets/variables.scss' as *;
 
 .faq-container {
-    .header {
-        display: inline-flex;
-        flex-direction: column;
-        font-size: pxToRem(22);
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(32);
 
-        &::after {
-            height: pxToRem(2);
-            content: '';
-            background: $cats-gradient-accent;
-            border-radius: pxToRem(4);
+    .faqs {
+        .faq-header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: pxToRem(8);
+
+            .question-number {
+                font-size: pxToRem(12);
+                color: var(--text-3);
+            }
         }
-    }
 
-    .faq-content {
-        margin-top: pxToRem(16);
-
-        .faq-answer {
-            margin: 0;
+        [data-state='open'] .question-number {
+            color: var(--green);
         }
     }
 }

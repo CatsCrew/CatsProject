@@ -11,6 +11,10 @@
 
         &.main {
             font-size: pxToRem(56);
+
+            @media screen and (max-width: $breakpoint-xs) {
+                font-size: pxToRem(36);
+            }
         }
 
         &.section {
