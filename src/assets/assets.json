@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "type": "aerocat",
+      "type": "aerocats",
       "assets": [
         "AC-Logo.png",
         "AC-Logo2.png",
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "type": "landcat",
+      "type": "landcats",
       "assets": [
         "Landcats-Logo.png",
         "Landcats-Logo2.png",
