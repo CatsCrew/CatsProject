@@ -93,7 +93,6 @@ import { Language } from '@models/language.enum';
 import ClassNames from 'embla-carousel-class-names';
 import emblaCarouselVue from 'embla-carousel-vue';
 import { storeToRefs } from 'pinia';
-import SelectButton from 'primevue/selectbutton';
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 

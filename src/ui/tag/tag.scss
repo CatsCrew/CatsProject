@@ -25,4 +25,8 @@
     &.proto {
         --tag-color: var(--species-proto);
     }
+
+    &.legacy {
+        --tag-color: var(--orange);
+    }
 }

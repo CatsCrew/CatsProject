@@ -1,7 +1,7 @@
 node_modules/
 .node_modules/
 
-# Local env files — hold secrets such as VITE_PRIMEVUE_LICENSE
+# Local env files
 .env
 .env.*
 !.env.example

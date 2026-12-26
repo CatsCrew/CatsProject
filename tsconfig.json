@@ -19,7 +19,7 @@
     "resolveJsonModule": true,
     "sourceMap": true,
     "resolvePackageJsonImports": true,
-    "types": ["vue", "vite/client", "primevue"],
+    "types": ["vue", "vite/client"],
     "paths": {
       "@/*": ["./src/*"],
       "@assets/": ["./src/assets"],

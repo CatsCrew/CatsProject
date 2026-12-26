@@ -22,10 +22,6 @@
 
 <script setup lang="ts">
 import faqJson from '@assets/faq.json';
-import Accordion from 'primevue/accordion';
-import AccordionContent from 'primevue/accordioncontent';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionPanel from 'primevue/accordionpanel';
 import { computed } from 'vue';
 
 interface FaqItem {

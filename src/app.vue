@@ -57,10 +57,6 @@
 <script setup lang="ts">
 import { useStorage } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import Dialog from 'primevue/dialog';
-import Toast from 'primevue/toast';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 

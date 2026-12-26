@@ -17,8 +17,6 @@
 </template>
 
 <script setup lang="ts">
-import Drawer from 'primevue/drawer';
-import { TooltipOptions } from 'primevue/tooltip';
 import { computed, ref } from 'vue';
 
 const { tooltipText } = defineProps<{

@@ -108,15 +108,6 @@
 </template>
 
 <script setup lang="ts">
-import Accordion from 'primevue/accordion';
-import AccordionContent from 'primevue/accordioncontent';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionPanel from 'primevue/accordionpanel';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
-import Menu from 'primevue/menu';
-import ProgressSpinner from 'primevue/progressspinner';
-import { useToast } from 'primevue/usetoast';
 import { ref, useTemplateRef } from 'vue';
 
 import FormattedText from '@/components/formatted-text/formatted-text.vue';

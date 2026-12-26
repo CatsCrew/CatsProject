@@ -9,7 +9,9 @@
             <slot name="header"></slot>
         </div>
         <div class="card-body">
-            <slot name="tag"></slot>
+            <div class="card-tags">
+                <slot name="tag"></slot>
+            </div>
             <div class="title">
                 <slot name="title">
                     {{ title }}

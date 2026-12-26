@@ -2,8 +2,12 @@
 @use '@assets/variables.scss' as *;
 
 .card {
+    display: flex;
+    flex-direction: column;
     background: var(--panel);
     border: pxToRem(1) solid var(--line);
+    text-decoration: none;
+    color: var(--text);
 
     .card-header {
         display: flex;
@@ -13,6 +17,9 @@
     }
 
     .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
         padding: pxToRem(16) pxToRem(24) pxToRem(24) pxToRem(24);
 
         .title {
@@ -24,6 +31,12 @@
             font-family: var(--font-mono);
             font-size: pxToRem(11);
             color: var(--text-3);
+        }
+
+        .card-tags {
+            display: flex;
+            flex-direction: row;
+            gap: pxToRem(4);
         }
     }
 }

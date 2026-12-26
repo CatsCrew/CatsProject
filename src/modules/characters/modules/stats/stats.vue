@@ -119,10 +119,6 @@ import { Chart as ChartJS, type ChartOptions, type TooltipItem } from 'chart.js'
 import { VennDiagramController, ArcSlice, extractSets } from 'chartjs-chart-venn';
 import { gsap } from 'gsap';
 import { storeToRefs } from 'pinia';
-import Chart from 'primevue/chart';
-import Terminal from 'primevue/terminal';
-import TerminalService from 'primevue/terminalservice';
-import Timeline from 'primevue/timeline';
 import { computed, onMounted, onBeforeUnmount, nextTick, ref } from 'vue';
 
 import Card from '@/components/card/card.vue';

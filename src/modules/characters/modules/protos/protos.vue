@@ -53,11 +53,6 @@
 import ProtoWhat from '@assets/images/proto-what.png';
 import ProtoPlaceholder from '@assets/images/proto_placeholder.png';
 import { storeToRefs } from 'pinia';
-import Badge from 'primevue/badge';
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
-import InputText from 'primevue/inputtext';
-import Tag from 'primevue/tag';
 import { defineAsyncComponent, computed, watch, onMounted, onUnmounted } from 'vue';
 
 import { CatType } from '@/models/cat-type.enum';

@@ -31,7 +31,6 @@
 <script setup lang="ts">
 import { Cat } from '@models/cat.model';
 import { storeToRefs } from 'pinia';
-import Dialog from 'primevue/dialog';
 import { computed, onMounted, ref, watch, onUnmounted } from 'vue';
 
 import { CatImage } from '@/models/cat-image.model.js';

@@ -59,10 +59,6 @@ import AerocatPlaceholder from '@assets/images/aerocat_placeholder.png';
 import OutdatedAerocatLogo from '@assets/images/outdated_logo_ac.webp';
 import ProtoWhat from '@assets/images/proto-what.png';
 import { storeToRefs } from 'pinia';
-import Badge from 'primevue/badge';
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
-import InputText from 'primevue/inputtext';
 import { computed, defineAsyncComponent, watch, onMounted, onUnmounted } from 'vue';
 
 import { CatType } from '@/models/cat-type.enum';

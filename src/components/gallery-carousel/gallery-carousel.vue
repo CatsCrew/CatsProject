@@ -65,8 +65,6 @@
 
 <script setup lang="ts">
 import emblaCarouselVue from 'embla-carousel-vue';
-import DeferredContent from 'primevue/deferredcontent';
-import Skeleton from 'primevue/skeleton';
 import { onMounted, onUnmounted, ref, useTemplateRef, defineAsyncComponent } from 'vue';
 
 import { CatImage } from '@/models/cat-image.model';

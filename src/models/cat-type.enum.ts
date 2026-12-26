@@ -1,6 +1,6 @@
 export enum CatType {
-    Aerocat = 'aerocat',
-    Landcat = 'landcat',
+    Aerocat = 'aerocats',
+    Landcat = 'landcats',
     Proto = 'proto',
     // more types here
 }

@@ -33,16 +33,7 @@ export const useCatsStore = defineStore('cats', {
         assets: {} as Record<CatType, string[]>,
         loreDocuments: [],
         discordUrl: 'https://discord.gg/xYm6skrZ3b',
-        searchTerms: {
-            [CatType.Aerocat]: '',
-            [CatType.Landcat]: '',
-            [CatType.Proto]: '',
-        },
-        pageRecord: {
-            [CatType.Aerocat]: 1,
-            [CatType.Landcat]: 1,
-            [CatType.Proto]: 1,
-        },
+        registryPage: 1,
     }),
     getters: {
         isMobile: () => {

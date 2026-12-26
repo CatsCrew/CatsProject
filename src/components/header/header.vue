@@ -130,9 +130,6 @@
 import CatsLogo from '@assets/images/cats_logo.png';
 import { vOnClickOutside } from '@vueuse/components';
 import { storeToRefs } from 'pinia';
-import Button from 'primevue/button';
-import Drawer from 'primevue/drawer';
-import Menu from 'primevue/menu';
 import Typewriter from 'typewriter-effect/dist/core';
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -153,50 +150,38 @@ const statusMessages = [
     'preparing for deployment',
 ];
 
-const characterMenuItems: MenuItem[] = [
-    {
-        label: 'Aerocats',
-        to: { name: RouteNames.Aerocats },
-    },
-    {
-        label: 'Landcats',
-        to: { name: RouteNames.Landcats },
-    },
-    {
-        label: 'Protos',
-        to: { name: RouteNames.Protos },
-    },
-];
-
 const menuItems = ref<MenuItem[]>([
     {
-        id: 5,
-        label: 'Characters',
-        children: characterMenuItems,
+        id: 1,
+        label: 'Home',
+        to: { name: RouteNames.Home },
     },
     {
-        id: 1,
+        id: 2,
+        label: 'Registry',
+        to: { name: RouteNames.Registry },
+    },
+    {
+        id: 3,
         label: 'About',
         to: { name: RouteNames.About },
     },
     {
-        id: 2,
+        id: 4,
         label: 'Species Sheet',
         to: { name: RouteNames.SpeciesSheet },
     },
     {
-        id: 3,
+        id: 5,
         label: 'Assets',
         to: { name: RouteNames.Assets },
     },
     {
-        id: 4,
+        id: 6,
         label: 'Lore',
         to: { name: RouteNames.Lore },
     },
 ]);
-
-const mobileCharacterMenuItems = ref<MenuItem[]>(characterMenuItems);
 
 const visible = ref(false);
 const mobileMenuExpanded = ref(false);

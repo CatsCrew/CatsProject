@@ -1,0 +1,35 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.search-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: pxToRem(8);
+    height: pxToRem(48);
+    padding: 0 pxToRem(12);
+    background-color: var(--panel);
+    border: pxToRem(1) solid var(--line);
+    color: var(--text-3);
+
+    &:focus-within {
+        border-color: var(--line-strong);
+    }
+
+    .ti {
+        font-size: pxToRem(16);
+    }
+
+    input {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: var(--text);
+
+        &::placeholder {
+            color: var(--text-3);
+        }
+    }
+}

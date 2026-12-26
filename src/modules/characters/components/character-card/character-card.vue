@@ -86,7 +86,6 @@
 </template>
 
 <script setup lang="ts">
-import Skeleton from 'primevue/skeleton';
 import { onMounted, ref, useTemplateRef, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 

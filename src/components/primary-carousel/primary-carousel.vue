@@ -75,7 +75,6 @@
 
 <script setup lang="ts">
 import emblaCarouselVue from 'embla-carousel-vue';
-import Skeleton from 'primevue/skeleton';
 import { onMounted, onUnmounted, ref, useTemplateRef, nextTick, defineAsyncComponent } from 'vue';
 
 import { DeferHelper } from '@/helper/defer.helper';
