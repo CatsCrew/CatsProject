@@ -8869,6 +8869,33 @@
       "outdated": false
     },
     {
+      "creator": "NovaPolaris",
+      "name": "Signy the Super Tomcat",
+      "model": "F-14D Super Tomcat",
+      "description": "Feisty and energetic, Signy is an unstoppable tomboy with a flair for science. She was originally produced by one of America's main military manufacturers as Jupiter, and shares some design heritage with one of the Air Knights due to it. \n\nShe served with distinction and honors for years, until it was decided F-14 CATS would be retired. Signy argued with her commander against this, that they still had years of good service left, but her commander wouldn't hear it and turned his back on her. With her move into independent merc work with the CATS who were willing to leave with her, she suspects her commander was actually looking out for her with his retort, as a plausibly deniable way to give her a suggestion.\n\nSince then she and her crew struggled to get on their feet and survive, until they built up a sizable force of 'Rescue CATS' picked up and salvaged from the battlefield, giving them a choice to join or not. And when her original three UAV partners who left with her started to struggle to keep up with newer opposition, they used some of their loot of newer UAV CATS bodies to transfer them, nearly losing one until she tried a different body he took to well.\n\nAfter hearing about a certain faction operating out of an abandoned oil rig, she approached them saying she and her crew want in.",
+      "copilot": "Firefly",
+      "faction": "Wing 38",
+      "weight": 27669,
+      "height": 19.13,
+      "galleryImagePaths": [
+        {
+          "path": "Signy the Super Tomcat/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Signy the Super Tomcat/R1.png"
+        },
+        {
+          "path": "Signy the Super Tomcat/R2.png"
+        },
+        {
+          "path": "Signy the Super Tomcat/R3.png"
+        }
+      ],
+      "outdated": false
+    },
+    {
       "creator": "not_random_developer",
       "name": "Razer Blade the Ghostrider",
       "model": "AC-130J Ghostrider",
@@ -8985,6 +9012,26 @@
         {
           "title": "00888 Additional Stories",
           "path": "00888 the SOFIA Clipper Lindbergh/stories/additional stories.txt"
+        }
+      ],
+      "outdated": false
+    },
+    {
+      "creator": "Unvolarium",
+      "name": "Arrow the Flexrotor",
+      "model": "Airbus U030 Flexrotor",
+      "description": "Arrow is a low-altitude Group 2 surveillance/unarmed Aerocat designed to operate at an altitude of 5-6,000 meters. He cruises at around 78km/h, and can fly for roughly 14-30 hours depending on payload. Arrow is equipped with a copilot lovingly dubbed Dot, with whom he shares long-distance and extended flight duties and uses for scanning the ground. Dot and Arrow occasionally switch roles depending on mission length, and intensity. Notably, they share the same visual capabilities, and are both quite sharp-eyed, though Dot will provide more technical description of what they are seeing. The two are rarely separated and prefer to stay connected for personal reasons, and can even be found idly talking to each other.\n\nArrow is also unique in that he can fly both vertically and horizontally with no issue.  His collar is his main rotor, when not in use, the blades fold towards his back, and protrude down around his tail in order to minimize any risk of accidents. His tail can also split into four segments and be used as a small stool for him to sit upon. He also has anti-torque and roll control rotors on his wingtips.\n\nArrow is an easygoing and somewhat cheeky Aerocat, for better and for worse, occasionally poking fun at or making lighthearted jokes towards those around him. He is also rather giddy that he does not use any weapons systems, even if the data and reports he provides are used for combat operations.",
+      "height": 2,
+      "copilot": "N/A",
+      "faction": "Unknown",
+      "galleryImagePaths": [
+        {
+          "path": "Arrow the Flexrotor/T.png"
+        }
+      ],
+      "referenceSheetsPath": [
+        {
+          "path": "Arrow the Flexrotor/R1.png"
         }
       ],
       "outdated": false
