@@ -1,0 +1,36 @@
+@use '@assets/mixins.scss' as *;
+
+.radar-dial {
+    position: relative;
+    width: pxToRem(300);
+    height: pxToRem(300);
+    border-radius: 50%;
+    overflow: hidden;
+    color: var(--green);
+
+    .sweep {
+        position: absolute;
+        inset: 0;
+        // The bright edge points right at 0deg, same as the dot detection
+        background: conic-gradient(
+            from 30deg,
+            transparent,
+            color-mix(in srgb, currentColor 35%, transparent) 60deg,
+            transparent 60deg
+        );
+    }
+
+    .lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-opacity: 0.5;
+
+        .edge {
+            stroke-opacity: 1;
+        }
+    }
+}

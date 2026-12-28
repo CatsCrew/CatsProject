@@ -2,106 +2,91 @@
 
 <template>
     <div class="species-sheet-container">
-        <div class="selection-container">
-            <div class="select-item">
-                <div class="select-header">Species</div>
-                <SelectButton
-                    v-model="catType"
-                    :options="catOptions"
-                    :allow-empty="false"
-                    @change="onLanguageSelected" />
-            </div>
+        <SectionHeader title="Species sheet"></SectionHeader>
+        <div class="species-sheet">
             <div
-                v-if="hasLanguageSupport(catType)"
-                class="select-item">
-                <div class="select-header">Language</div>
-                <SelectButton
-                    v-model="language"
-                    :options="languageOptions"
-                    option-disabled="disabled"
-                    option-label="name"
-                    option-value="value"
-                    :allow-empty="false"
-                    @change="onLanguageSelected" />
+                class="tabs"
+                role="tablist">
+                <button
+                    v-for="tab in tabOptions"
+                    class="tab"
+                    :class="{ active: catType === tab.type }"
+                    @click="updateFilters({ type: tab.type })">
+                    {{ tab.type }}
+                    <span class="nav-count"> {{ tab.pageCount }} pages</span>
+                </button>
             </div>
-        </div>
-        <div class="species-sheet-content-container">
-            <div class="embla">
-                <div
-                    class="embla__viewport"
-                    :ref="(el) => (emblaRef = el as HTMLElement)">
-                    <div class="embla__container">
+            <div class="species-sheet-content">
+                <div class="language-selection">
+                    <div class="language-header">Language</div>
+                    <div class="language-choices">
+                        <Button
+                            v-for="option in languageOptions"
+                            :key="option"
+                            :variant="option === language ? 'primary' : 'secondary'"
+                            @click="onLanguageSelected(option)">
+                            {{ option }}
+                        </Button>
+                    </div>
+                </div>
+                <div class="sheet">
+                    <div class="sheet-rail">
                         <div
-                            v-for="image in images"
-                            :key="image"
-                            class="embla__slide"
-                            :class="catType">
-                            <div class="image-container">
-                                <img
-                                    class="ref-sheet-img"
-                                    alt="species sheet image"
-                                    :src="image"
-                                    @click="onImageClicked(image)" />
-                                <button
-                                    class="image-overlay"
-                                    @click="onImageClicked(image)">
-                                    <i class="pi pi-icon pi-eye"></i>
-                                </button>
-                            </div>
+                            class="img-preview"
+                            v-for="(image, index) in images"
+                            :key="index"
+                            ref="thumbnails">
+                            <img
+                                class="preview-sheet-img"
+                                :class="[catType, { active: index === pageIndex }]"
+                                :src="image"
+                                @click="goToImage(index)" />
+                            <span class="index">{{ String(index + 1).padStart(2, '0') }}</span>
+                        </div>
+                    </div>
+                    <div class="sheet-viewer">
+                        <div class="viewer-header">
+                            <span class="header"> {{ catType }} SHEET · {{ language }} </span>
+                            <span class="count"> PAGE {{ pageIndex + 1 }} / {{ pages }} </span>
+                        </div>
+                        <div class="viewer-image-panel">
+                            <Button
+                                variant="secondary"
+                                size="icon"
+                                @click="progressSheetImage(-1)">
+                                <i class="ti ti-chevron-left"></i>
+                            </Button>
+                            <img
+                                class="viewer-img"
+                                :src="selectedImage" />
+                            <Button
+                                variant="secondary"
+                                size="icon"
+                                @click="progressSheetImage(1)">
+                                <i class="ti ti-chevron-right"></i>
+                            </Button>
+                        </div>
+                        <div class="viewer-actions">
+                            <Button variant="secondary"> OPEN FULL SCREEN </Button>
+                            <Button variant="secondary"> DOWNLOAD THIS PAGE </Button>
                         </div>
                     </div>
                 </div>
-                <div class="embla__controls">
-                    <div class="embla__buttons">
-                        <button
-                            v-if="canScrollPrev"
-                            @click="scrollPrev"
-                            class="embla__button embla__button--prev">
-                            <i class="pi pi-chevron-left"></i>
-                        </button>
-                        <button
-                            v-if="canScrollNext"
-                            @click="scrollNext"
-                            class="embla__button embla__button--next">
-                            <i class="pi pi-chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <div
-                        class="embla__dots"
-                        v-if="images?.length > 1">
-                        <button
-                            v-for="(_, index) in images"
-                            :key="index"
-                            ref="dotNodes"
-                            class="embla__dot"
-                            @click="dotClicked(index)"></button>
-                    </div>
-                </div>
             </div>
         </div>
-        <ImageViewer
-            v-if="selectedImage"
-            :src="selectedImage"
-            alt="Selected Cat Image"
-            @close="onViewerClosed" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { Language } from '@models/language.enum';
-import ClassNames from 'embla-carousel-class-names';
-import emblaCarouselVue from 'embla-carousel-vue';
 import { storeToRefs } from 'pinia';
-import { computed, onMounted, onUnmounted, ref, useTemplateRef, defineAsyncComponent } from 'vue';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { CatType } from '@/models/cat-type.enum';
 import { useCatsStore } from '@/store';
-
-const ImageViewer = defineAsyncComponent(
-    () => import('@/components/image-viewer/image-viewer.vue'),
-);
+import Button from '@/ui/button/button.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
 const cat$ = useCatsStore();
 const { speciesSheets, speciesSheetByCatAndLanguage } = storeToRefs(cat$);
@@ -109,57 +94,38 @@ const { speciesSheets, speciesSheetByCatAndLanguage } = storeToRefs(cat$);
 const router$ = useRouter();
 const route$ = useRoute();
 
-const [emblaRef, emblaApi] = emblaCarouselVue({}, [ClassNames()]);
-const dotNodes = useTemplateRef('dotNodes');
+const catType = computed(
+    () =>
+        Object.values(CatType).find((catType) => catType === route$.query.type) ?? CatType.Aerocat,
+);
+const language = computed(
+    () =>
+        Object.values(Language).find((language) => language === route$.query.language) ??
+        Language.English,
+);
 
-const catType = ref(CatType.Aerocat);
-const language = ref(Language.English);
-const canScrollPrev = ref(false);
-const canScrollNext = ref(false);
+const tabOptions = computed(() =>
+    Object.values(CatType).map((catType) => ({
+        type: catType,
+        pageCount: speciesSheets.value[catType]?.[Language.English]?.length ?? 0,
+    })),
+);
+
+const languageOptions = computed(() => Object.keys(speciesSheets.value[catType.value] ?? {}));
+
 const prevCatType = ref(CatType.Aerocat);
-const images = ref<string[]>([]);
-const selectedImage = ref('');
+const images = computed(() => speciesSheetByCatAndLanguage.value(catType.value, language.value));
+const pages = computed(() => speciesSheets.value[catType.value]?.[Language.English]?.length ?? 0);
+const pageIndex = ref(0);
+const selectedImage = computed(() => images.value[pageIndex.value]);
 
-const catOptions = ref(Object.values(CatType));
+const thumbnails = useTemplateRef('thumbnails');
+
 const wipLanguagesPerCatType = {
     [CatType.Aerocat]: [],
     [CatType.Landcat]: [],
     [CatType.Proto]: [],
 };
-
-const languageOptions = computed(() => {
-    const options: { name: string; value: string; disabled: boolean }[] = [];
-    const sheetsForType = speciesSheets.value[catType.value as CatType] ?? {};
-    Object.keys(sheetsForType).forEach((k) => {
-        options.push({ name: k, value: k, disabled: false });
-    });
-
-    (wipLanguagesPerCatType[catType.value as CatType] ?? []).forEach((l) => {
-        options.push({ name: l, value: l, disabled: true });
-    });
-
-    return options;
-});
-
-function hasLanguageSupport(catType: CatType) {
-    const sheetsForType = speciesSheets.value[catType] ?? {};
-    return Object.values(sheetsForType).length > 1;
-}
-
-function scrollNext() {
-    emblaApi.value?.scrollNext();
-}
-
-function scrollPrev() {
-    emblaApi.value?.scrollPrev();
-}
-
-function updateButtonVisibility() {
-    if (emblaApi.value) {
-        canScrollPrev.value = emblaApi.value.canScrollPrev();
-        canScrollNext.value = emblaApi.value.canScrollNext();
-    }
-}
 
 function setupKeyEvents(event: KeyboardEvent) {
     if (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight') {
@@ -167,107 +133,41 @@ function setupKeyEvents(event: KeyboardEvent) {
     }
 
     if (selectedImage.value) {
-        const currentIndex = images.value.findIndex((i) => i === selectedImage.value);
         const dir = event.code === 'ArrowLeft' ? -1 : 1;
-        const newIndex =
-            (((currentIndex + dir) % images.value.length) + images.value.length) %
-            images.value.length;
-        selectedImage.value = images.value[newIndex];
-        emblaApi.value?.scrollTo(newIndex);
-    } else {
-        if (!emblaApi.value) return;
-
-        switch (event.code) {
-            case 'ArrowLeft':
-                scrollPrev();
-                break;
-            case 'ArrowRight':
-                scrollNext();
-                break;
-        }
+        progressSheetImage(dir);
     }
 }
 
-function dotClicked(index: number) {
-    emblaApi.value?.scrollTo(index);
+function updateFilters(filters: { type?: CatType; language?: string }) {
+    const { type, language } = { ...route$.query, ...filters };
+    router$.replace({ query: { type, language } });
 }
 
-function toggleDotBtnsActive() {
-    if (!dotNodes.value) {
-        return;
-    }
-
-    const previous = emblaApi.value?.previousScrollSnap() ?? 0;
-    const selected = emblaApi.value?.selectedScrollSnap() ?? 0;
-    dotNodes.value[previous].classList?.remove('embla__dot--selected');
-    dotNodes.value[selected].classList?.add('embla__dot--selected');
-}
-
-function updateRouteQuery() {
-    router$.replace({
-        query: {
-            c: catType.value,
-            l: language.value,
-        },
-    });
-}
-
-function onLanguageSelected(): void {
+function onLanguageSelected(language: string): void {
     if (catType.value !== prevCatType.value) {
-        emblaApi.value?.scrollTo(0);
-        language.value = Language.English;
+        //     emblaApi.value?.scrollTo(0);
+        //     language.value = Language.English;
     }
     prevCatType.value = catType.value;
-    images.value = speciesSheetByCatAndLanguage.value(
-        catType.value as CatType,
-        language.value as Language,
-    );
-
-    updateRouteQuery();
+    updateFilters({ language: language });
 }
 
-function onImageClicked(image: string) {
-    selectedImage.value = image;
+function progressSheetImage(step: number) {
+    pageIndex.value =
+        (((pageIndex.value + step) % images.value.length) + images.value.length) %
+        images.value.length;
+    thumbnails.value?.[pageIndex.value]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-function onViewerClosed() {
-    selectedImage.value = '';
+function goToImage(index: number) {
+    pageIndex.value = index;
 }
 
 onMounted(() => {
     document.addEventListener('keyup', setupKeyEvents);
-    updateButtonVisibility();
-
-    const validCatTypes = Object.values(CatType);
-    const validLanguages = Object.values(Language);
-
-    const queryCat = route$.query.c;
-    const queryLang = route$.query.l;
-
-    if (validCatTypes.includes(queryCat as CatType)) {
-        catType.value = queryCat as CatType;
-        prevCatType.value = catType.value;
-    }
-    if (validLanguages.includes(queryLang as Language)) {
-        language.value = queryLang as Language;
-    }
-
-    images.value = speciesSheetByCatAndLanguage.value(
-        catType.value as CatType,
-        language.value as Language,
-    );
-
-    emblaApi.value
-        ?.on('select', updateButtonVisibility)
-        .on('init', toggleDotBtnsActive)
-        .on('init', updateButtonVisibility)
-        .on('reInit', toggleDotBtnsActive)
-        .on('reInit', updateButtonVisibility)
-        .on('select', toggleDotBtnsActive);
 });
 
 onUnmounted(() => {
-    emblaApi.value?.destroy();
     document.removeEventListener('keyup', setupKeyEvents);
 });
 </script>

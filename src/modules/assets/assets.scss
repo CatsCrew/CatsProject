@@ -3,33 +3,37 @@
 
 .assets-container {
     .assets-content {
-        .menu {
-            cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(16);
 
-            ul {
+        .tabs {
+            display: flex;
+            flex-direction: row;
+            gap: pxToRem(8);
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            .tab {
                 display: flex;
                 flex-direction: row;
-                padding: 0;
-                overflow-x: auto;
-                scrollbar-width: none;
+                gap: pxToRem(8);
+                align-items: center;
+                border: none;
+                background: transparent;
+                margin: 0;
+                color: var(--text);
+                padding: pxToRem(16) pxToRem(32);
+                border-bottom: pxToRem(3) solid transparent;
+                cursor: pointer;
 
-                li {
-                    display: flex;
-                    flex-direction: row;
-                    gap: pxToRem(8);
-                    align-items: center;
-                    list-style: none;
-                    padding: pxToRem(16) pxToRem(32);
-                    border-bottom: pxToRem(3) solid transparent;
+                &.active {
+                    border-bottom: pxToRem(3) solid var(--green);
+                }
 
-                    &.active {
-                        border-bottom: pxToRem(3) solid var(--green);
-                    }
-
-                    .nav-count {
-                        font-size: pxToRem(11);
-                        color: var(--text-3);
-                    }
+                .nav-count {
+                    font-size: pxToRem(11);
+                    color: var(--text-3);
                 }
             }
         }

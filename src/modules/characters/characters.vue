@@ -122,8 +122,8 @@ import Tooltip from '@/ui/tooltip/tooltip.vue';
 
 const EmptyState = defineAsyncComponent(() => import('@/components/empty-state/empty-state.vue'));
 
-const route = useRoute();
-const router = useRouter();
+const router$ = useRouter();
+const route$ = useRoute();
 
 const cats$ = useCatsStore();
 const { cats, registryPage } = storeToRefs(cats$);
@@ -139,7 +139,10 @@ const speciesFilters = [
     { type: CatType.Proto, label: 'PROTOS', placeholder: ProtoPlaceholder },
 ];
 
-const type = computed(() => Object.values(CatType).find((catType) => catType === route.query.type));
+const type = computed(
+    () =>
+        Object.values(CatType).find((catType) => catType === route$.query.type) ?? CatType.Aerocat,
+);
 
 const sourceCats = computed<Cat[]>(() =>
     type.value ? cats.value.filter((c) => c.type === type.value) : cats.value,
@@ -173,7 +176,7 @@ const filteredCats = computed<FilteredCat[]>(() => {
 });
 
 const registrySearchTerm = computed({
-    get: () => route.query.q?.toString() ?? '',
+    get: () => route$.query.q?.toString() ?? '',
     set: (q) => updateFilters({ q: q || undefined }),
 });
 
@@ -195,8 +198,8 @@ function onScroll() {
 }
 
 function updateFilters(filters: { type?: CatType; q?: string }) {
-    const { type, q } = { ...route.query, ...filters };
-    router.replace({ query: { type, q } });
+    const { type, q } = { ...route$.query, ...filters };
+    router$.replace({ query: { type, q } });
 }
 
 function onImageLoad(event: Event) {

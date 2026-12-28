@@ -1,14 +1,6 @@
 @use '@assets/mixins.scss' as *;
 @use '@assets/variables.scss' as *;
 
-:deep(.p-selectbutton) {
-    .p-togglebutton {
-        .p-togglebutton-label {
-            text-transform: capitalize;
-        }
-    }
-}
-
 .species-sheet-container {
     display: flex;
     flex-direction: column;
@@ -18,163 +10,162 @@
         margin-bottom: pxToRem(32);
     }
 
-    .selection-container {
-        display: flex;
-        gap: pxToRem(32);
-
-        @media screen and (max-width: $breakpoint-xs) {
-            flex-direction: column;
-            gap: pxToRem(8);
-        }
-
-        .select-item {
-            display: flex;
-            flex-direction: column;
-            gap: pxToRem(8);
-
-            .select-header {
-                font-size: pxToRem(18);
-            }
-        }
-    }
-
-    .species-sheet-content-container {
+    .species-sheet {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: pxToRem(8);
+        gap: pxToRem(16);
 
-        @media screen and (max-width: $breakpoint-xs) {
-            align-items: flex-start;
+        .tabs {
+            display: flex;
+            flex-direction: row;
+            gap: pxToRem(8);
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            .tab {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: pxToRem(8);
+                text-transform: uppercase;
+                border: none;
+                background: transparent;
+                margin: 0;
+                color: var(--text);
+                padding: pxToRem(16) pxToRem(32);
+                border-bottom: pxToRem(3) solid transparent;
+                cursor: pointer;
+
+                &.active {
+                    border-bottom: pxToRem(3) solid var(--green);
+                }
+
+                .nav-count {
+                    font-size: pxToRem(11);
+                    color: var(--text-3);
+                }
+            }
         }
 
-        .embla {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
+        .species-sheet-content {
+            display: flex;
+            flex-direction: column;
+            gap: pxToRem(24);
 
-            .embla__viewport {
-                overflow: hidden;
+            .language-selection {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: pxToRem(16);
 
-                .embla__container {
+                .language-header {
+                    font-family: var(--font-mono);
+                }
+
+                .language-choices {
                     display: flex;
+                    flex-direction: row;
+                    gap: pxToRem(8);
+                    overflow-x: auto;
+                    scrollbar-width: none;
+                }
+            }
 
-                    .embla__slide {
+            .sheet {
+                display: grid;
+                grid-template-columns: min-content 1fr;
+                gap: pxToRem(32);
+
+                .sheet-rail {
+                    display: flex;
+                    flex-direction: column;
+                    gap: pxToRem(16);
+                    max-height: pxToRem(800);
+                    // Fades out the last 48px so it's clear there's more below
+                    mask-image: linear-gradient(
+                        to bottom,
+                        black calc(100% - pxToRem(48)),
+                        transparent
+                    );
+                    overflow-y: auto;
+
+                    padding-bottom: pxToRem(48);
+
+                    scrollbar-width: none;
+                    scrollbar-color: var(--line-strong) transparent;
+
+                    .img-preview {
                         display: flex;
-                        flex: 0 0 34%;
+                        flex-direction: column;
+                        gap: pxToRem(8);
+
+                        .preview-sheet-img {
+                            height: pxToRem(128);
+                            width: min-content;
+                            object-fit: contain;
+                            border: pxToRem(2) solid transparent;
+                            cursor: pointer;
+
+                            &.active,
+                            &:hover {
+                                border: pxToRem(2) solid var(--green);
+                            }
+
+                            &.proto {
+                                width: pxToRem(64);
+                                height: min-content;
+                            }
+                        }
+
+                        .index {
+                            font-family: var(--font-mono);
+                            font-size: pxToRem(12);
+                        }
+                    }
+                }
+
+                .sheet-viewer {
+                    display: flex;
+                    flex-direction: column;
+                    border: pxToRem(1) solid var(--line);
+
+                    .viewer-header {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                        background: #0f1524;
+                        padding: pxToRem(12) pxToRem(16);
+                        text-transform: uppercase;
+
+                        .header {
+                        }
+
+                        .count {
+                            color: var(--blue);
+                        }
+                    }
+
+                    .viewer-image-panel {
+                        display: flex;
+                        flex-direction: row;
                         justify-content: center;
                         align-items: center;
-                        transition: opacity 0.2s ease-in-out;
+                        flex: 1;
+                        padding: pxToRem(32);
+                        gap: pxToRem(32);
 
-                        &.proto {
-                            flex: 0 0 100%;
-                        }
-
-                        @media screen and (max-width: $breakpoint-xs) {
-                            flex: 0 0 100%;
-                        }
-
-                        &:not(.is-snapped) {
-                            opacity: 0.16;
-
-                            .ref-sheet-img {
-                                height: 45vh;
-
-                                @media screen and (max-width: $breakpoint-xs) {
-                                    height: 60vh;
-                                }
-                            }
-                        }
-
-                        .image-container {
-                            position: relative;
-
-                            .image-overlay {
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                width: 100%;
-                                height: 100%;
-                                background-color: rgba(0, 0, 0, 0.5);
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                border: none;
-                                padding: 0;
-                                opacity: 0;
-
-                                &:hover {
-                                    opacity: 1;
-                                    cursor: pointer;
-                                }
-
-                                i {
-                                    color: white;
-                                }
-                            }
-                        }
-
-                        .ref-sheet-img {
+                        .viewer-img {
                             height: 60vh;
-
-                            :deep(img) {
-                                width: 100%;
-                                object-fit: contain;
-                            }
                         }
                     }
-                }
-            }
-        }
 
-        .embla__controls {
-            width: 100%;
-
-            .embla__buttons {
-                position: absolute;
-                top: 43%;
-                width: 100%;
-
-                .embla__button {
-                    background: white;
-                    opacity: 0.7;
-                    border: none;
-                    border-radius: 100%;
-                    cursor: pointer;
-                    width: pxToRem(40);
-                    height: pxToRem(40);
-                    position: absolute;
-
-                    i {
-                        color: black;
-                    }
-
-                    &.embla__button--next {
-                        right: pxToRem(4);
-                    }
-
-                    &.embla__button--prev {
-                        left: pxToRem(4);
-                    }
-                }
-            }
-
-            .embla__dots {
-                display: flex;
-                justify-content: center;
-                column-gap: pxToRem(8);
-
-                .embla__dot {
-                    width: pxToRem(8);
-                    height: pxToRem(8);
-                    border-radius: 50%;
-                    border: none;
-                    margin-top: pxToRem(8);
-                    padding: 0;
-                    cursor: pointer;
-
-                    &.embla__dot--selected {
-                        background-color: white;
+                    .viewer-actions {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;
+                        gap: pxToRem(16);
+                        border-top: pxToRem(1) solid var(--line);
+                        padding: pxToRem(16);
                     }
                 }
             }

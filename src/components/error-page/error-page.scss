@@ -7,25 +7,52 @@
     align-items: center;
     justify-content: center;
 
-    .surprised-proto-img {
-        height: pxToRem(124);
-        width: auto;
+    .lost-radar-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: pxToRem(32);
+
+        .lost-radar {
+            color: var(--orange);
+        }
+
+        .lost-signal {
+            position: absolute;
+            top: 31%;
+            left: 69%;
+            width: pxToRem(12);
+            height: pxToRem(12);
+            border-radius: 50%;
+            background: currentColor;
+            transform: translate(-50%, -50%);
+        }
+
+        .lost-text {
+            font-family: var(--font-mono);
+            font-size: pxToRem(12);
+            color: var(--orange);
+        }
     }
 
-    .gradient-btn {
+    .error-content {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         justify-content: center;
-        width: fit-content;
-        border: none;
-        border-radius: pxToRem(4);
-        background: $cats-gradient-accent;
-        padding: pxToRem(16) pxToRem(20);
-        cursor: pointer;
-        font-size: pxToRem(18);
-        transition: all 0.3s ease;
-        text-decoration: none;
-        color: black;
-        gap: pxToRem(8);
+        align-items: center;
+        gap: pxToRem(24);
+
+        .error-description {
+            text-align: center;
+            max-width: pxToRem(550);
+            font-size: pxToRem(18);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: row;
+            gap: pxToRem(16);
+        }
     }
 }

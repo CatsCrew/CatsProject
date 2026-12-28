@@ -45,7 +45,7 @@ export const useCatsStore = defineStore('cats', {
         speciesSheetByCatAndLanguage(state: CatsState) {
             const { speciesSheets } = state;
             return (catType: CatType, language: Language): string[] =>
-                speciesSheets[catType][language];
+                speciesSheets[catType]?.[language] ?? [];
         },
         catById(state: CatsState) {
             return (id: string) => state.cats.find((c) => c.id === id);

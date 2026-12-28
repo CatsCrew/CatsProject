@@ -4,28 +4,31 @@
     <div class="assets-container">
         <SectionHeader title="Assets"></SectionHeader>
         <div class="assets-content">
-            <nav class="menu">
-                <ul>
-                    <li
-                        :class="{ active: catType === CatType.Aerocat }"
-                        @click="onCatTypeSelected(CatType.Aerocat)">
-                        AEROCATS
-                        <span class="nav-count">{{ assets[CatType.Aerocat]?.length }}</span>
-                    </li>
-                    <li
-                        :class="{ active: catType === CatType.Landcat }"
-                        @click="onCatTypeSelected(CatType.Landcat)">
-                        LANDCATS
-                        <span class="nav-count">{{ assets[CatType.Landcat]?.length }}</span>
-                    </li>
-                    <li
-                        :class="{ active: catType === CatType.Proto }"
-                        @click="onCatTypeSelected(CatType.Proto)">
-                        PROTOS
-                        <span class="nav-count">{{ assets[CatType.Proto]?.length }}</span>
-                    </li>
-                </ul>
-            </nav>
+            <div
+                class="tabs"
+                role="tablist">
+                <button
+                    class="tab"
+                    :class="{ active: catType === CatType.Aerocat }"
+                    @click="onCatTypeSelected(CatType.Aerocat)">
+                    AEROCATS
+                    <span class="nav-count">{{ assets[CatType.Aerocat]?.length }}</span>
+                </button>
+                <button
+                    class="tab"
+                    :class="{ active: catType === CatType.Landcat }"
+                    @click="onCatTypeSelected(CatType.Landcat)">
+                    LANDCATS
+                    <span class="nav-count">{{ assets[CatType.Landcat]?.length }}</span>
+                </button>
+                <button
+                    class="tab"
+                    :class="{ active: catType === CatType.Proto }"
+                    @click="onCatTypeSelected(CatType.Proto)">
+                    PROTOS
+                    <span class="nav-count">{{ assets[CatType.Proto]?.length }}</span>
+                </button>
+            </div>
             <div class="assets">
                 <template
                     v-for="asset in selectedAssets"
@@ -60,7 +63,7 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, onMounted, ref } from 'vue';
+import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { CatType } from '@/models/cat-type.enum';
@@ -74,28 +77,22 @@ const { assets } = storeToRefs(cat$);
 const router$ = useRouter();
 const route$ = useRoute();
 
-const catType = ref(CatType.Aerocat);
+const catType = computed(
+    () =>
+        Object.values(CatType).find((catType) => catType === route$.query.type) ?? CatType.Aerocat,
+);
+
 const selectedAssets = computed(() => assets.value[catType.value]);
 
-function updateRouteQuery() {
+function updateRouteQuery(catType: CatType) {
     router$.replace({
         query: {
-            type: catType.value,
+            type: catType,
         },
     });
 }
 
 function onCatTypeSelected(selectedCatType: CatType) {
-    catType.value = selectedCatType;
-    updateRouteQuery();
+    updateRouteQuery(selectedCatType);
 }
-
-onMounted(() => {
-    const validCatTypes = Object.values(CatType);
-
-    const queryCat = route$.query.type;
-    if (validCatTypes.includes(queryCat as CatType)) {
-        catType.value = queryCat as CatType;
-    }
-});
 </script>

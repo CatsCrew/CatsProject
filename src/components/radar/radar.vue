@@ -1,12 +1,10 @@
 <style lang="scss" scoped src="./radar.scss"></style>
 
 <template>
-    <div class="radar-container">
-        <div class="radar-screen">
-            <div
-                class="radar-sweep"
-                :style="{ transform: 'translateY(-100%) rotate(' + sweepAngle + 'deg)' }"></div>
-            <div class="radar-grid"></div>
+    <div
+        class="radar-container"
+        :class="theme">
+        <RadarDial :sweep-angle="sweepAngle">
             <div
                 v-for="blip in blips"
                 :key="blip.id"
@@ -22,7 +20,7 @@
                     top: blip.y + '%',
                     left: blip.x + '%',
                 }"></div>
-        </div>
+        </RadarDial>
         <div class="radar-info">
             <div class="radar-info-content">
                 <div class="info-line">
@@ -50,6 +48,12 @@ import { ref, reactive, onMounted, onBeforeUnmount } from 'vue';
 
 import RadarProto from '@/assets/images/radar-proto.webp';
 import { useCatsStore } from '@/store';
+
+import RadarDial from '../radar-dial/radar-dial.vue';
+
+const { theme = 'primary' } = defineProps<{
+    theme?: 'primary' | 'error';
+}>();
 
 const cat$ = useCatsStore();
 const { aerocats, landcats, protos } = storeToRefs(cat$);
