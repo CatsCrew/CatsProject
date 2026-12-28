@@ -2,10 +2,10 @@
 @use '@assets/variables.scss' as *;
 
 .accordion-root {
-    border-top: pxToRem(1) solid var(--line-strong);
+    border-top: pxToRem(1) solid var(--line);
 
     .accordion-item {
-        border-bottom: pxToRem(1) solid var(--line-strong);
+        border-bottom: pxToRem(1) solid var(--line);
     }
 
     .accordion-trigger {

@@ -3,7 +3,7 @@
 
 .panel {
     background-color: var(--panel);
-    padding: var(--sp-4);
+    padding: pxToRem(16);
 
     &.brackets {
         @include corner-brackets;

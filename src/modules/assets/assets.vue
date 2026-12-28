@@ -30,7 +30,7 @@
                 <template
                     v-for="asset in selectedAssets"
                     :key="asset.name">
-                    <Card>
+                    <Card class="asset-card">
                         <template #header>
                             <img
                                 :src="asset.url"

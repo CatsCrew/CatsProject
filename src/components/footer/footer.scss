@@ -22,7 +22,7 @@
 
         &.column {
             flex-direction: column;
-            gap: var(--sp-4);
+            gap: pxToRem(16);
         }
 
         .link-container {
@@ -92,7 +92,7 @@
     .system-info-container {
         display: flex;
         flex-direction: column;
-        gap: var(--sp-3);
+        gap: pxToRem(12);
         width: pxToRem(340);
         height: min-content;
 

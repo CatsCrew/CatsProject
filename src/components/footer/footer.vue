@@ -4,15 +4,7 @@
     <footer class="footer">
         <div class="footer-section column">
             <div class="footer-logo">
-                <router-link :to="{ name: RouteNames.Home }">
-                    <img
-                        class="logo-img"
-                        alt="Cats Logo"
-                        :src="CatsLogo"
-                        width="200"
-                        height="200" />
-                    <span class="logo-text">PROJECT C.A.T.S</span>
-                </router-link>
+                <Logo />
             </div>
             <span>Created by Dr. Presto and Dr. Karbine</span>
             <Button variant="discord">
@@ -84,6 +76,7 @@ import Button from '@/ui/button/button.vue';
 import Panel from '@/ui/panel/panel.vue';
 
 import { RouteNames } from '../../app.routes';
+import Logo from '../logo/logo.vue';
 
 const updatedDate = new Date(import.meta.env.VITE_APP_LAST_UPDATED ?? new Date('2025-09-08'));
 const version = '2.0.0';

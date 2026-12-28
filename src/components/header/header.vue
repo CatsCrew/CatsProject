@@ -5,69 +5,41 @@
         <div class="header-container">
             <div class="logo-and-nav">
                 <div class="logo-container">
-                    <div class="logo">
-                        <router-link :to="{ name: RouteNames.Home }">
-                            <img
-                                class="logo-img"
-                                alt="Cats Logo"
-                                :src="CatsLogo"
-                                width="200"
-                                height="200" />
-                            <span class="logo-text">PROJECT C.A.T.S</span>
-                        </router-link>
-                    </div>
+                    <Logo />
                 </div>
                 <div
                     v-if="isMobile"
                     class="header-drawer-container">
-                    <Drawer
-                        v-model:visible="visible"
-                        position="full"
-                        class="nav-drawer">
-                        <template #header>
-                            <div class="logo">
-                                <router-link
-                                    @click="onDrawerItemClicked"
-                                    :to="{ name: RouteNames.Home }">
-                                    <img
-                                        class="logo-img"
-                                        alt="Cats Logo"
-                                        :src="CatsLogo"
-                                        width="200"
-                                        height="200" />
-                                    <span class="logo-text">PROJECT C.A.T.S</span>
-                                </router-link>
-                            </div>
+                    <Dialog
+                        v-model:open="visible"
+                        fullscreen>
+                        <template #trigger>
+                            <Button
+                                variant="secondary"
+                                size="icon"
+                                aria-label="Open navigation menu">
+                                <template #start>
+                                    <i class="ti ti-menu-2"></i>
+                                </template>
+                            </Button>
                         </template>
-                        <ul class="nav-links">
-                            <li @click="onDrawerItemClicked">
-                                <router-link :to="{ name: RouteNames.About }"> About </router-link>
-                            </li>
-                            <li @click="onDrawerItemClicked">
-                                <router-link :to="{ name: RouteNames.Characters }">
-                                    Registry
+                        <template #title>
+                            <Logo size="small" />
+                        </template>
+                        <nav class="nav-menu-mobile">
+                            <template
+                                v-for="item in menuItems"
+                                :key="item.label">
+                                <router-link
+                                    class="menu-item"
+                                    :to="item.to"
+                                    @click="onDialogItemClicked">
+                                    {{ item.label }}
+                                    <i class="ti ti-chevron-right"></i>
                                 </router-link>
-                            </li>
-                            <li @click="onDrawerItemClicked">
-                                <router-link :to="{ name: RouteNames.SpeciesSheet }">
-                                    Species Sheet
-                                </router-link>
-                            </li>
-                            <li @click="onDrawerItemClicked">
-                                <router-link :to="{ name: RouteNames.Assets }">
-                                    Assets
-                                </router-link>
-                            </li>
-                            <li @click="onDrawerItemClicked">
-                                <router-link :to="{ name: RouteNames.Lore }"> Lore </router-link>
-                            </li>
-                        </ul>
-                    </Drawer>
-                    <Button
-                        icon="pi pi-bars"
-                        aria-label="Open navigation menu"
-                        @click="onDrawerClick">
-                    </Button>
+                            </template>
+                        </nav>
+                    </Dialog>
                 </div>
                 <nav
                     class="nav-links-container"
@@ -118,9 +90,9 @@
                 </div>
                 <span
                     id="typewriter"
-                    class="status-text"
-                    >SYSTEMS ONLINE</span
-                >
+                    class="status-text">
+                    SYSTEMS ONLINE
+                </span>
             </div>
         </div>
     </header>
@@ -135,8 +107,11 @@ import { onMounted, onUnmounted, ref } from 'vue';
 
 import { MenuItem } from '@/models/menu-item.model';
 import { useCatsStore } from '@/store';
+import Button from '@/ui/button/button.vue';
+import Dialog from '@/ui/dialog/dialog.vue';
 
 import { RouteNames } from '../../app.routes';
+import Logo from '../logo/logo.vue';
 
 const cat$ = useCatsStore();
 const { isMobile } = storeToRefs(cat$);
@@ -186,17 +161,8 @@ const menuItems = ref<MenuItem[]>([
 const visible = ref(false);
 const mobileMenuExpanded = ref(false);
 
-function onDrawerClick() {
-    visible.value = true;
-}
-
-function onDrawerItemClicked() {
+function onDialogItemClicked() {
     visible.value = false;
-    mobileMenuExpanded.value = false;
-}
-
-function toggleMobileMenu() {
-    mobileMenuExpanded.value = !mobileMenuExpanded.value;
 }
 
 function toggleDropdown(id?: number) {

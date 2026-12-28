@@ -43,6 +43,12 @@
         background: transparent;
         border: pxToRem(1) solid var(--line-strong);
         color: var(--text);
+
+        &.icon {
+            width: pxToRem(48);
+            padding: 0;
+            font-size: pxToRem(20);
+        }
     }
 
     &.discord {

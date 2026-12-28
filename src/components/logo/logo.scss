@@ -1,0 +1,30 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: pxToRem(8);
+    color: var(--text);
+    text-decoration: none;
+
+    .logo-img {
+        width: pxToRem(60);
+        height: auto;
+        aspect-ratio: 1/1;
+    }
+
+    .logo-text {
+        font-size: pxToRem(24);
+    }
+
+    &.small {
+        .logo-img {
+            width: pxToRem(30);
+        }
+
+        .logo-text {
+            font-size: pxToRem(20);
+        }
+    }
+}

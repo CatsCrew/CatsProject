@@ -27,7 +27,7 @@
                     <Button
                         variant="primary"
                         :to="{ name: RouteNames.Registry }">
-                        ENTER THE REGISTRY
+                        ENTER THE REGISTRY <i class="ti ti-arrow-right"></i>
                     </Button>
                     <Button
                         variant="secondary"
@@ -59,21 +59,19 @@
                     <Card
                         :title="species.title"
                         :subtitle="species.basis"
-                        class="species-card">
+                        class="species-card"
+                        :class="species.kind">
                         <template #header>
                             <img
                                 class="cat-logo"
                                 :src="species.image" />
-                        </template>
-                        <template #tag>
-                            <Tag :type="species.kind" />
                         </template>
                         <div class="species-content">
                             <p class="cat-description">{{ species.description }}</p>
                             <router-link
                                 class="species-link"
                                 :to="species.to">
-                                OPEN DATABASE
+                                OPEN DATABASE <i class="ti ti-arrow-right"></i>
                             </router-link>
                         </div>
                     </Card>
@@ -167,7 +165,7 @@ const speciesCards: SpeciesCard[] = [
         to: { name: RouteNames.Registry, query: { type: CatType.Landcat } },
     },
     {
-        title: 'PROTOS',
+        title: 'PROTO',
         kind: TagType.Proto,
         basis: 'PRE-CATS ROBOTOICS',
         description:

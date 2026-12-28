@@ -1,74 +1,6 @@
 @use '@assets/mixins.scss' as *;
 @use '@assets/variables.scss' as *;
 
-.nav-drawer {
-    .logo {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-
-        a {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo-img {
-            width: pxToRem(60);
-            height: auto;
-            aspect-ratio: 1 / 1;
-            color: white;
-            filter: drop-shadow(0 0 10px var(--p-green-500));
-        }
-
-        .logo-text {
-            font-size: pxToRem(24);
-            @include gradient-text($cats-gradient-accent);
-        }
-    }
-
-    .p-drawer-content {
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            gap: pxToRem(16);
-
-            li {
-                a {
-                    text-decoration: none;
-                    color: white;
-
-                    &.router-link-active {
-                        color: var(--blue);
-                    }
-                }
-
-                :deep(.sub-menu) {
-                    border: none;
-
-                    .p-menu-list {
-                        padding: pxToRem(16);
-                        gap: pxToRem(12);
-                    }
-                }
-            }
-        }
-
-        .p-button {
-            border: none;
-            background: transparent;
-            margin: 0;
-            padding: 0;
-            color: white;
-        }
-    }
-}
-
 .app-header-container {
     position: sticky;
     top: 0;
@@ -126,9 +58,15 @@
                     }
 
                     .logo-text {
+                        font-family: var(--font-display);
                         font-size: pxToRem(24);
+                        font-weight: 700;
                     }
                 }
+            }
+
+            .header-drawer-container {
+                display: flex;
             }
         }
 
@@ -171,14 +109,6 @@
                 font-size: pxToRem(14);
                 color: var(--green);
                 text-transform: uppercase;
-            }
-        }
-
-        .header-drawer-container {
-            .p-button {
-                border: none;
-                background: transparent;
-                color: var(--p-button-text-secondary-color);
             }
         }
 
@@ -235,6 +165,34 @@
                     }
                 }
             }
+        }
+    }
+}
+
+.nav-menu-mobile {
+    display: flex;
+    flex-direction: column;
+    padding: pxToRem(16);
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: pxToRem(16);
+        border-bottom: pxToRem(1) solid var(--line);
+        border-left: pxToRem(3) solid transparent;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: pxToRem(20);
+        text-transform: uppercase;
+
+        color: var(--text);
+        text-decoration: none;
+
+        &.router-link-active {
+            border-left-color: var(--green);
+            background: rgba(0, 255, 176, 7%);
+            color: var(--green);
         }
     }
 }

@@ -11,6 +11,11 @@
         flex-direction: row;
         gap: pxToRem(64);
 
+        @media screen and (max-width: $breakpoint-xs) {
+            flex-direction: column;
+            gap: pxToRem(32);
+        }
+
         .about {
             .about-title {
                 font-family: var(--font-display);
@@ -59,6 +64,10 @@
             grid-template-columns: repeat(3, 1fr);
             gap: pxToRem(16);
 
+            @media screen and (max-width: $breakpoint-xs) {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
             .specie-note {
                 display: flex;
                 flex-direction: column;
@@ -94,6 +103,11 @@
         .warning-banners {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
+
+            @media screen and (max-width: $breakpoint-xs) {
+                grid-template-columns: repeat(1, 1fr);
+                gap: pxToRem(16);
+            }
         }
     }
 
@@ -107,6 +121,10 @@
             flex-direction: row;
             gap: pxToRem(16);
             width: 100%;
+
+            @media screen and (max-width: $breakpoint-xs) {
+                flex-direction: column;
+            }
 
             .creator-panel {
                 display: flex;
@@ -153,6 +171,10 @@
         justify-content: space-between;
         gap: pxToRem(24);
         padding: pxToRem(24);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            flex-direction: column;
+        }
 
         .discord-content {
             display: flex;
