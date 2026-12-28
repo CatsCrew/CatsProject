@@ -9022,7 +9022,7 @@
       "model": "Airbus U030 Flexrotor",
       "description": "Arrow is a low-altitude Group 2 surveillance/unarmed Aerocat designed to operate at an altitude of 5-6,000 meters. He cruises at around 78km/h, and can fly for roughly 14-30 hours depending on payload. Arrow is equipped with a copilot lovingly dubbed Dot, with whom he shares long-distance and extended flight duties and uses for scanning the ground. Dot and Arrow occasionally switch roles depending on mission length, and intensity. Notably, they share the same visual capabilities, and are both quite sharp-eyed, though Dot will provide more technical description of what they are seeing. The two are rarely separated and prefer to stay connected for personal reasons, and can even be found idly talking to each other.\n\nArrow is also unique in that he can fly both vertically and horizontally with no issue.  His collar is his main rotor, when not in use, the blades fold towards his back, and protrude down around his tail in order to minimize any risk of accidents. His tail can also split into four segments and be used as a small stool for him to sit upon. He also has anti-torque and roll control rotors on his wingtips.\n\nArrow is an easygoing and somewhat cheeky Aerocat, for better and for worse, occasionally poking fun at or making lighthearted jokes towards those around him. He is also rather giddy that he does not use any weapons systems, even if the data and reports he provides are used for combat operations.",
       "height": 2,
-      "copilot": "N/A",
+      "copilot": "Dot",
       "faction": "Unknown",
       "galleryImagePaths": [
         {
