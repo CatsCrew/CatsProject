@@ -966,14 +966,27 @@
           "description": "The HOLODRAGON has two air intakes and two air vents located towards the rear of the set. While usually running silent enough to be unheard, running the HOLODRAGON or HOLOTOUCH at high power can make the fans unbearably loud for Atmi's audiences. To combat this, Atmi has a pair of speakers integrated behind and above her main projection screen. These play Atmi's voice at the exact same time as her regular talking, turning her into a mini speaker system able to even, if just, talk over an AEROCAT's engine. "
         }
       ],
+            "stories": [
+        {
+          "title": "Atmi's Backstory",
+          "path": "Atmi the Proto 2.0/stories/atmibackstory.txt"
+        }
+      ],
       "galleryImagePaths": [
         {
           "path": "Atmi the Proto 2.0/T.png"
         },
         {
           "path": "Atmi the Proto 2.0/1.png"
+        },
+        {
+          "path": "Atmi the Proto 2.0/2.png"
+        },
+        {
+          "path": "Atmi the Proto 2.0/3.png"
         }
       ],
+      
       "referenceSheetsPath": [
         {
           "path": "Atmi the Proto 2.0/R1.png"
