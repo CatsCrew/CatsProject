@@ -168,17 +168,25 @@ function setupKeyEvents(event: KeyboardEvent) {
 }
 
 function updateFilters(filters: { type?: CatType; language?: string }) {
-    const { type, language } = { ...route$.query, ...filters };
+    if (catType !== prevCatType) {
+        pageIndex.value = 0;
+    }
+
+    let { type, language } = { ...route$.query, ...filters };
+
+    if (type && language) {
+        const languagesOfNextType = Object.keys(speciesSheets.value[type!] ?? {});
+        if (!languagesOfNextType.includes(language)) {
+            language = Language.English;
+        }
+    }
+
     router$.replace({ query: { type, language } });
 }
 
 function onLanguageSelected(language: string): void {
-    if (catType.value !== prevCatType.value) {
-        pageIndex.value = 0;
-        updateFilters({ language: Language.English });
-    }
-    prevCatType.value = catType.value;
     updateFilters({ language: language });
+    prevCatType.value = catType.value;
 }
 
 function centerThumbnail() {
