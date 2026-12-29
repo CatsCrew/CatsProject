@@ -18,7 +18,6 @@
             </div>
             <div class="species-sheet-content">
                 <div class="language-selection">
-                    <div class="language-header">Language</div>
                     <div class="language-choices">
                         <Button
                             v-for="option in languageOptions"
@@ -30,12 +29,13 @@
                     </div>
                 </div>
                 <div class="sheet">
-                    <div class="sheet-rail">
+                    <div
+                        class="sheet-rail"
+                        ref="rail">
                         <div
                             class="img-preview"
                             v-for="(image, index) in images"
-                            :key="index"
-                            ref="thumbnails">
+                            :key="index">
                             <img
                                 class="preview-sheet-img"
                                 :class="[catType, { active: index === pageIndex }]"
@@ -49,7 +49,9 @@
                             <span class="header"> {{ catType }} SHEET · {{ language }} </span>
                             <span class="count"> PAGE {{ pageIndex + 1 }} / {{ pages }} </span>
                         </div>
-                        <div class="viewer-image-panel">
+                        <div
+                            class="viewer-image-panel"
+                            ref="image-panel">
                             <Button
                                 variant="secondary"
                                 size="icon"
@@ -58,12 +60,25 @@
                             </Button>
                             <img
                                 class="viewer-img"
+                                :class="catType"
                                 :src="selectedImage" />
                             <Button
                                 variant="secondary"
                                 size="icon"
                                 @click="progressSheetImage(1)">
                                 <i class="ti ti-chevron-right"></i>
+                            </Button>
+                        </div>
+                        <div class="viewer-panel">
+                            <Button
+                                variant="secondary"
+                                @click="progressSheetImage(-1)">
+                                <i class="ti ti-chevron-left"></i>PREV
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                @click="progressSheetImage(1)">
+                                NEXT <i class="ti ti-chevron-right"></i>
                             </Button>
                         </div>
                         <div class="viewer-actions">
@@ -79,6 +94,7 @@
 
 <script setup lang="ts">
 import { Language } from '@models/language.enum';
+import { useSwipe } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -119,13 +135,26 @@ const pages = computed(() => speciesSheets.value[catType.value]?.[Language.Engli
 const pageIndex = ref(0);
 const selectedImage = computed(() => images.value[pageIndex.value]);
 
-const thumbnails = useTemplateRef('thumbnails');
+const rail$ = useTemplateRef('rail');
+const imagePanel$ = useTemplateRef('image-panel');
 
 const wipLanguagesPerCatType = {
     [CatType.Aerocat]: [],
     [CatType.Landcat]: [],
     [CatType.Proto]: [],
 };
+
+useSwipe(imagePanel$, {
+    onSwipeEnd(_event, direction) {
+        if (direction === 'left') {
+            progressSheetImage(1);
+        }
+
+        if (direction === 'right') {
+            progressSheetImage(-1);
+        }
+    },
+});
 
 function setupKeyEvents(event: KeyboardEvent) {
     if (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight') {
@@ -145,22 +174,35 @@ function updateFilters(filters: { type?: CatType; language?: string }) {
 
 function onLanguageSelected(language: string): void {
     if (catType.value !== prevCatType.value) {
-        //     emblaApi.value?.scrollTo(0);
-        //     language.value = Language.English;
+        pageIndex.value = 0;
+        updateFilters({ language: Language.English });
     }
     prevCatType.value = catType.value;
     updateFilters({ language: language });
+}
+
+function centerThumbnail() {
+    const thumbnail = rail$.value?.children[pageIndex.value] as HTMLElement;
+    if (!rail$.value || !thumbnail) {
+        return;
+    }
+    rail$.value.scrollTo({
+        top: thumbnail.offsetTop - (rail$.value.clientHeight - thumbnail.offsetHeight) / 2,
+        left: thumbnail.offsetLeft - (rail$.value.clientWidth - thumbnail.offsetWidth) / 2,
+        behavior: 'smooth',
+    });
 }
 
 function progressSheetImage(step: number) {
     pageIndex.value =
         (((pageIndex.value + step) % images.value.length) + images.value.length) %
         images.value.length;
-    thumbnails.value?.[pageIndex.value]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    centerThumbnail();
 }
 
 function goToImage(index: number) {
     pageIndex.value = index;
+    centerThumbnail();
 }
 
 onMounted(() => {

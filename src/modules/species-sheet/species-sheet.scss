@@ -36,6 +36,11 @@
                 border-bottom: pxToRem(3) solid transparent;
                 cursor: pointer;
 
+                @media screen and (max-width: $breakpoint-xs) {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
                 &.active {
                     border-bottom: pxToRem(3) solid var(--green);
                 }
@@ -76,6 +81,11 @@
                 grid-template-columns: min-content 1fr;
                 gap: pxToRem(32);
 
+                @media screen and (max-width: $breakpoint-xs) {
+                    display: flex;
+                    flex-direction: column-reverse;
+                }
+
                 .sheet-rail {
                     display: flex;
                     flex-direction: column;
@@ -93,6 +103,12 @@
 
                     scrollbar-width: none;
                     scrollbar-color: var(--line-strong) transparent;
+
+                    @media screen and (max-width: $breakpoint-xs) {
+                        flex-direction: row;
+                        overflow-x: auto;
+                        scrollbar-width: none;
+                    }
 
                     .img-preview {
                         display: flex;
@@ -153,9 +169,23 @@
                         flex: 1;
                         padding: pxToRem(32);
                         gap: pxToRem(32);
+                        touch-action: pan-y pinch-zoom;
 
                         .viewer-img {
                             height: 60vh;
+                            object-fit: contain;
+
+                            &.proto {
+                                width: 100%;
+                                height: auto;
+                                aspect-ratio: 3 / 4;
+                            }
+                        }
+
+                        @media screen and (max-width: $breakpoint-xs) {
+                            .btn-component {
+                                display: none;
+                            }
                         }
                     }
 
@@ -166,6 +196,23 @@
                         gap: pxToRem(16);
                         border-top: pxToRem(1) solid var(--line);
                         padding: pxToRem(16);
+
+                        @media screen and (max-width: $breakpoint-xs) {
+                            display: grid;
+                            grid-template-columns: 1fr;
+                        }
+                    }
+
+                    .viewer-panel {
+                        display: none;
+
+                        @media screen and (max-width: $breakpoint-xs) {
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            gap: pxToRem(16);
+                            border-top: pxToRem(1) solid var(--line);
+                            padding: pxToRem(16);
+                        }
                     }
                 }
             }
