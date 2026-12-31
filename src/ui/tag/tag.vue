@@ -9,9 +9,9 @@
 </template>
 
 <script setup lang="ts">
-import { TagType } from '@/models/tag-type.enum';
+import { CatType } from '@/models/cat-type.enum';
 
 const { type } = defineProps<{
-    type: TagType;
+    type: CatType | 'legacy';
 }>();
 </script>

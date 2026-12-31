@@ -5,26 +5,33 @@
         class="accordion-root"
         type="multiple"
         :default-value="defaultValue">
-        <template v-for="(item, index) in items">
+        <template
+            v-for="(item, index) in items"
+            :key="item.id">
             <AccordionItem
                 class="accordion-item"
                 :value="item.id">
                 <AccordionHeader>
                     <AccordionTrigger class="accordion-trigger">
-                        <slot
-                            name="header"
-                            :item="item"
-                            :index="index">
-                            <span class="header">
-                                {{ item.header }}
-                            </span>
-                        </slot>
+                        <div class="accordion-header">
+                            <slot
+                                name="header"
+                                :item="item"
+                                :index="index">
+                                <span class="header">
+                                    {{ item.header }}
+                                </span>
+                            </slot>
+                        </div>
                         <i class="ti ti-plus icon-closed"></i>
                         <i class="ti ti-minus icon-open"></i>
                     </AccordionTrigger>
                 </AccordionHeader>
                 <AccordionContent class="accordion-content">
-                    <slot name="content">
+                    <slot
+                        name="content"
+                        :item="item"
+                        :index="index">
                         <div class="content">
                             {{ item.content }}
                         </div>

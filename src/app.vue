@@ -14,10 +14,12 @@
         </div>
     </main>
     <Footer></Footer>
-    <Toast group="desktop" />
-    <Toast
-        position="bottom-center"
-        group="mobile" />
+    <ToastProvider
+        :toast-manager="toast"
+        :duration="3000"
+        :swipe-direction="isMobile ? 'down' : 'right'">
+        <Toaster />
+    </ToastProvider>
     <Dialog
         v-model:visible="showWarningModal"
         :closable="false"
@@ -57,12 +59,15 @@
 <script setup lang="ts">
 import { useStorage } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
+import { ToastProvider } from 'reka-ui';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import Footer from './components/footer/footer.vue';
 import Header from './components/header/header.vue';
+import { toast } from './helper/toast.helper';
 import { useCatsStore } from './store';
+import Toaster from './ui/toaster/toaster.vue';
 
 const router$ = useRouter();
 

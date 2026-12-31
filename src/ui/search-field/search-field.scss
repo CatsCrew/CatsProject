@@ -27,6 +27,7 @@
         border: 0;
         outline: 0;
         color: var(--text);
+        font-size: pxToRem(16);
 
         &::placeholder {
             color: var(--text-3);

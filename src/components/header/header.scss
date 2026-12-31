@@ -157,7 +157,7 @@
                     right: 0;
                     width: pxToRem(150);
                     background: var(--bg);
-                    border: pxToRem(1) solid $background-secondary;
+                    border: pxToRem(1) solid var(--line);
                     border-radius: pxToRem(8);
 
                     &.active {

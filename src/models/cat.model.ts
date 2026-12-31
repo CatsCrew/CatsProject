@@ -17,7 +17,7 @@ export interface Cat {
     weight?: string;
     height?: string;
     equipment?: Equipment[];
-    thumbnail?: string;
+    thumbnail?: CatImage;
     referenceUrls?: CatImage[];
     galleryUrls?: CatImage[];
     linkedCats?: Cat[];

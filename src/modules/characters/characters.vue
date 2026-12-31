@@ -40,12 +40,12 @@
                             </Tooltip>
                         </div>
                         <div class="image-container">
-                            <img
+                            <Thumbnail
+                                v-if="filteredCat.cat.thumbnail"
                                 class="cat-card-img"
                                 alt="cat profile image"
-                                data-loading="true"
-                                :data-src="filteredCat.cat.thumbnail"
-                                @load="onImageLoad" />
+                                :image="filteredCat.cat.thumbnail">
+                            </Thumbnail>
                         </div>
                     </div>
                 </template>
@@ -118,6 +118,7 @@ import Button from '@/ui/button/button.vue';
 import Card from '@/ui/card/card.vue';
 import SearchField from '@/ui/search-field/search-field.vue';
 import SectionHeader from '@/ui/section-header/section-header.vue';
+import Thumbnail from '@/ui/thumbnail/thumbnail.vue';
 import Tooltip from '@/ui/tooltip/tooltip.vue';
 
 const EmptyState = defineAsyncComponent(() => import('@/components/empty-state/empty-state.vue'));

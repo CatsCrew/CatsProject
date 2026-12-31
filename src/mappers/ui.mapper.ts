@@ -53,10 +53,9 @@ export class UiMapper {
             type: CatType.Aerocat,
             ...this.toCat(aerocat, creator),
             copilot: aerocat?.copilot,
-            thumbnail: UrlHelper.buildCharacterPath(
-                CatType.Aerocat,
-                aerocat?.galleryImagePaths?.[0]?.path ?? '',
-            ),
+            thumbnail: aerocat?.galleryImagePaths
+                ?.slice(0, 1)
+                .map((g) => UrlHelper.buildCharacterImagesPath(CatType.Aerocat, g))[0],
             referenceUrls: aerocat?.referenceSheetsPath?.map((r) =>
                 UrlHelper.buildCharacterImagesPath(CatType.Aerocat, r),
             ),
@@ -73,10 +72,9 @@ export class UiMapper {
             type: CatType.Landcat,
             ...this.toCat(landcat, creator),
             crewmate: landcat?.crewmate,
-            thumbnail: UrlHelper.buildCharacterPath(
-                CatType.Landcat,
-                landcat?.galleryImagePaths?.[0]?.path ?? '',
-            ),
+            thumbnail: landcat?.galleryImagePaths
+                ?.slice(0, 1)
+                .map((g) => UrlHelper.buildCharacterImagesPath(CatType.Landcat, g))[0],
             referenceUrls: landcat?.referenceSheetsPath?.map((r) =>
                 UrlHelper.buildCharacterImagesPath(CatType.Landcat, r),
             ),
@@ -92,10 +90,9 @@ export class UiMapper {
             id: this.hashCat(proto),
             type: CatType.Proto,
             ...this.toCat(proto, creator),
-            thumbnail: UrlHelper.buildCharacterPath(
-                CatType.Proto,
-                proto?.galleryImagePaths?.[0]?.path ?? '',
-            ),
+            thumbnail: proto?.galleryImagePaths
+                ?.slice(0, 1)
+                .map((g) => UrlHelper.buildCharacterImagesPath(CatType.Proto, g))[0],
             referenceUrls: proto?.referenceSheetsPath?.map((r) =>
                 UrlHelper.buildCharacterImagesPath(CatType.Proto, r),
             ),

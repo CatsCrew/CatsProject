@@ -10,7 +10,7 @@
                 <template #header="{ item, index }">
                     <div class="faq-header">
                         <span class="question-number">
-                            {{ `Q${String(index + 1).padStart(2, '0')}` }}
+                            {{ `Q${NumberHelper.formatTo2Number(index)}` }}
                         </span>
                         <span class="header">
                             {{ item.header }}
@@ -27,6 +27,7 @@
 import faqJson from '@assets/faq.json';
 import { computed, useId } from 'vue';
 
+import { NumberHelper } from '@/helper/number.helper';
 import { AccordionItem } from '@/models/accordion-item.model';
 import Accordion from '@/ui/accordion/accordion.vue';
 import SectionHeader from '@/ui/section-header/section-header.vue';

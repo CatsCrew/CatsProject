@@ -1,12 +1,8 @@
 @use '@assets/mixins.scss' as *;
 @use '@assets/variables.scss' as *;
 
-// ZTGatha ships a single weight, so the browser has no heavier face to pick and
-// does not synthesise one. The stroke thickens the glyphs instead; drop it if a
-// bold ZTGatha file is ever added.
 .bold {
     font-weight: 700;
-    -webkit-text-stroke: 0.5px currentColor;
 }
 
 .italic {
@@ -30,10 +26,10 @@
 }
 
 .code {
-    font-family: $font-mono;
+    font-family: var(--font-mono);
     font-size: 0.9em;
     padding: 0 pxToRem(4);
     border-radius: pxToRem(4);
-    background: $background-accent;
+    background: var(--panel-2);
     color: var(--green);
 }

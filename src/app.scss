@@ -2,14 +2,19 @@
 @use '@assets/variables.scss' as *;
 
 .main-content {
-    padding: pxToRem(56) pxToRem(80);
+    --page-x: #{pxToRem(80)};
+    --page-y: #{pxToRem(56)};
+
+    padding: var(--page-y) var(--page-x);
 
     @media screen and (max-width: $breakpoint-md) {
-        padding: pxToRem(40);
+        --page-x: #{pxToRem(40)};
+        --page-y: #{pxToRem(40)};
     }
 
     @media screen and (max-width: $breakpoint-xs) {
-        padding: pxToRem(16);
+        --page-x: #{pxToRem(16)};
+        --page-y: #{pxToRem(16)};
     }
 
     .new-version-overlay {

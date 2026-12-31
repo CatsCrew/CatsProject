@@ -4,18 +4,18 @@
     <template
         v-for="(token, index) in resolvedTokens"
         :key="index">
-        <router-link
+        <RouterLink
             v-if="token.linkId"
             class="cat-link"
             :class="token.marks"
-            :to="{ name: RouteNames.Character, params: { id: token.linkId } }"
-            >{{ token.text }}</router-link
-        >
+            :to="{ name: RouteNames.Character, params: { id: token.linkId } }">
+            {{ token.text }}
+        </RouterLink>
         <span
             v-else
-            :class="token.marks"
-            >{{ token.text }}</span
-        >
+            :class="token.marks">
+            {{ token.text }}
+        </span>
     </template>
 </template>
 

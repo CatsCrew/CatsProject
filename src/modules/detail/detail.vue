@@ -1,66 +1,194 @@
 <style lang="scss" scoped src="./detail.scss"></style>
 
 <template>
-    <div class="detail-container">
-        <div class="back-container">
-            <button
-                class="back-btn"
-                @click="onBack">
-                <i class="pi pi-icon pi-arrow-left"></i>
-            </button>
-        </div>
-        <section class="carousel-container">
-            <GalleryCarousel
-                v-if="isMobile"
-                :key="`gallery-carousel-${id}`"
-                :images="images">
-            </GalleryCarousel>
-            <PrimaryCarousel
-                v-else
-                :key="`primary-carousel-${id}`"
-                :images="images">
-            </PrimaryCarousel>
+    <div
+        v-if="cat"
+        class="detail-container"
+        :class="cat.type">
+        <section class="cover-and-kpi">
+            <section class="cover">
+                <div class="cover-art">
+                    <img
+                        v-if="coverImage"
+                        class="cover-img"
+                        :src="coverImage.path" />
+                </div>
+                <div class="cover-info">
+                    <button
+                        class="back-btn"
+                        @click="onBack">
+                        <i class="ti ti-arrow-left"></i>
+                        Back
+                    </button>
+                    <div class="cover-unit-status">
+                        <Tag :type="CatType.Aerocat"></Tag>
+                        <span class="cover-status"> UNIT FILE // CURRENT </span>
+                    </div>
+                    <div class="cover-unit">
+                        <span class="unit-model">
+                            {{ cat.model }}
+                        </span>
+                        <span class="unit-name">
+                            {{ cat.name }}
+                        </span>
+                    </div>
+                    <div class="cover-creator">CREATOR // {{ cat.creator?.name }}</div>
+                    <div class="cover-actions">
+                        <Button class="gallery-btn"
+                            >VIEW GALLERY · {{ galleryImages.length }}</Button
+                        >
+                        <Button
+                            variant="secondary"
+                            class="copy-link"
+                            @click="onCopyLink">
+                            <i class="ti ti-share"></i>
+                            COPY LINK
+                        </Button>
+                    </div>
+                </div>
+            </section>
+            <section class="kpi">
+                <div
+                    v-for="kpi in kpis"
+                    :key="kpi.label"
+                    class="kpi-item">
+                    <span class="kpi-header">
+                        {{ kpi.label }}
+                    </span>
+                    <span class="kpi-value">
+                        {{ kpi.value }}
+                    </span>
+                </div>
+            </section>
         </section>
-        <section class="cat-info-container">
-            <component
-                v-if="componentToRender && cat"
-                :is="componentToRender"
-                :cat="cat"
-                :is-mobile="isMobile">
-            </component>
+        <section class="about section-container">
+            <div class="personnel-notes">
+                <div class="bio">
+                    <span class="title">PERSONNEL NOTES</span>
+                    <p>
+                        {{ cat.description }}
+                    </p>
+                </div>
+                <div
+                    v-if="cat.linkedCats?.length"
+                    class="linked-cats">
+                    <span class="title">Linked C.A.T.S.</span>
+                    <RouterLink
+                        v-for="linkedCat in cat.linkedCats"
+                        :key="linkedCat.id"
+                        :to="{
+                            name: RouteNames.Character,
+                            params: { id: linkedCat.id },
+                        }"
+                        class="linked-cat">
+                        <Thumbnail
+                            v-if="linkedCat.thumbnail"
+                            class="linked-cat-img"
+                            :image="linkedCat.thumbnail">
+                        </Thumbnail>
+                        <div class="linked-cat-details">
+                            <div class="details">
+                                <Tag :type="linkedCat.type!"></Tag>
+                                <span>{{ linkedCat.name }}</span>
+                            </div>
+                            <i class="ti ti-chevron-right"></i>
+                        </div>
+                    </RouterLink>
+                </div>
+            </div>
+        </section>
+        <section
+            v-if="galleryImages.length"
+            class="gallery section-container">
+            <div class="gallery-header">
+                <SectionHeader
+                    title="Gallery"
+                    :level="HeaderLevel.Section">
+                </SectionHeader>
+                <div class="gallery-count">
+                    <span> {{ galleryImages.length }} IMAGES · CLICK TO EXPAND </span>
+                </div>
+            </div>
+            <div class="gallery-images">
+                <Thumbnail
+                    v-for="galleryImage in galleryImages"
+                    :image="galleryImage"
+                    sizes="(max-width: 600px) 100vw, 50vw"
+                    class="gallery-image">
+                </Thumbnail>
+            </div>
+        </section>
+        <section
+            v-if="referenceImages.length"
+            class="reference-sheets section-container">
+            <SectionHeader
+                title="Reference Sheets"
+                :level="HeaderLevel.Section"></SectionHeader>
+        </section>
+        <section
+            v-if="cat.equipment?.length"
+            class="equipments section-container">
+            <SectionHeader
+                title="Equipment"
+                :level="HeaderLevel.Section">
+            </SectionHeader>
+            <div class="equipment">
+                <div
+                    v-for="(equipment, index) in cat.equipment"
+                    class="equipment-item">
+                    <span class="index">{{ NumberHelper.formatTo2Number(index) }}</span>
+                    <div class="equipment-contents">
+                        <span class="name">{{ equipment.name }}</span>
+                        <span class="description">{{ equipment.description }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+            v-if="cat.stories?.length"
+            class="logs section-container">
+            <SectionHeader
+                title="Field Logs"
+                :level="HeaderLevel.Section">
+            </SectionHeader>
+            <Accordion :items="storyItems">
+                <template #header="{ index, item }">
+                    <span class="index">LOG {{ NumberHelper.formatTo2Number(index) }}</span>
+                    <span class="title">{{ item.header }}</span>
+                </template>
+                <template #content="{ index }">
+                    <FieldLog :story="cat.stories[index]!"></FieldLog>
+                </template>
+            </Accordion>
         </section>
     </div>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, defineAsyncComponent } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-import { RouteNames } from '@/app.routes';
-import { CatImage } from '@/models/cat-image.model';
+import FieldLog from '@/components/field-log/field-log.vue';
+import { NumberHelper } from '@/helper/number.helper';
+import { toast } from '@/helper/toast.helper';
+import { AccordionItem } from '@/models/accordion-item.model';
+import { Aerocat } from '@/models/aerocat.model';
 import { CatType } from '@/models/cat-type.enum';
+import { HeaderLevel } from '@/models/header-level.enum';
+import { Landcat } from '@/models/landcat.model';
+import { Option } from '@/models/option.model';
+import { RouteNames } from '@/route-names';
 import { useCatsStore } from '@/store';
-
-const PrimaryCarousel = defineAsyncComponent(
-    () => import('@/components/primary-carousel/primary-carousel.vue'),
-);
-const GalleryCarousel = defineAsyncComponent(
-    () => import('@/components/gallery-carousel/gallery-carousel.vue'),
-);
-const Aerocat = defineAsyncComponent(() => import('./components/aerocat/aerocat.vue'));
-const Landcat = defineAsyncComponent(() => import('./components/landcat/landcat.vue'));
-const Proto = defineAsyncComponent(() => import('./components/proto/proto.vue'));
+import Accordion from '@/ui/accordion/accordion.vue';
+import Button from '@/ui/button/button.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
+import Tag from '@/ui/tag/tag.vue';
+import Thumbnail from '@/ui/thumbnail/thumbnail.vue';
 
 const { id } = defineProps<{
     id?: string;
 }>();
-
-const components = {
-    [CatType.Aerocat]: Aerocat,
-    [CatType.Landcat]: Landcat,
-    [CatType.Proto]: Proto,
-};
 
 const cat$ = useCatsStore();
 const { catById, isMobile } = storeToRefs(cat$);
@@ -68,49 +196,94 @@ const { catById, isMobile } = storeToRefs(cat$);
 const router$ = useRouter();
 
 const cat = computed(() => (id ? catById.value(id) : undefined));
-const componentToRender = computed(() => {
-    const c = cat.value;
-    if (!c || c.type == null) return null;
-    return components[c.type];
-});
-const images = computed(() => {
-    const c = cat.value;
-    let allImages: CatImage[] = [];
-    const refUrls: CatImage[] = c?.referenceUrls ?? [];
-    const galUrls: CatImage[] = c?.galleryUrls ?? [];
 
-    if (refUrls.length) {
-        allImages.push(...refUrls);
+const referenceImages = computed(() => cat.value?.referenceUrls ?? []);
+const galleryImages = computed(() => cat.value?.galleryUrls ?? []);
+const allImages = computed(() => [...referenceImages.value, ...galleryImages.value]);
+
+const coverIndex = ref(0);
+const coverImage = computed(() => cat.value?.thumbnail);
+const SEE_MORE_LIMIT = 8;
+
+const kpis = computed(() => {
+    const kpis: Option[] = [];
+
+    const c = cat.value;
+    if (!c) {
+        return kpis;
     }
 
-    if (galUrls.length) {
-        allImages.push(...galUrls);
+    const type = cat.value?.type;
+    if (type === CatType.Aerocat) {
+        const aerocat = cat.value as Aerocat;
+
+        if (aerocat.copilot) {
+            kpis.push({ label: 'COPILOT', value: aerocat.copilot });
+        }
+    } else if (type === CatType.Landcat) {
+        const landcat = cat.value as Landcat;
+
+        if (landcat.crewmate) {
+            kpis.push({ label: 'CREWMATE', value: landcat.crewmate });
+        }
     }
 
-    return allImages;
+    if (c.weight || c.redaction?.weight) {
+        kpis.push({
+            label: 'WEIGHT',
+            value: c.weight,
+            redact: c.redaction?.weight !== undefined,
+        });
+    }
+
+    if (c.height || c.redaction?.height) {
+        kpis.push({
+            label: 'HEIGHT',
+            value: c.height,
+            redact: c.redaction?.height !== undefined,
+        });
+    }
+
+    if (c.faction) {
+        kpis.push({
+            label: 'FACTION',
+            value: c.faction,
+        });
+    }
+
+    if (c.linkedCats) {
+        // const label = c.type === CatType.Proto ? 'Assigned CAT' : 'Assigned PROTO';
+        // kpis.push({
+        //     label: label,
+        //     value: cat.linkedCats.filter(c => c.type === CatType.Proto).map(c => c.name).join(', '),
+        //     route: { name: RouteNames.Character, params: { id: cat.linkedCats[0].id }}
+        // })
+    }
+
+    return kpis;
 });
+
+const storyItems = computed<AccordionItem[]>(() =>
+    (cat.value?.stories ?? []).map((story) => ({
+        id: story.path,
+        header: story.title,
+    })),
+);
+
+async function onCopyLink() {
+    try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.add({ id: 'copy-link', title: 'Link copied!', status: 'success' });
+    } catch {
+        toast.add({ id: 'copy-link', title: "Couldn't copy the link", status: 'error' });
+    }
+}
 
 function onBack() {
-    if (window.history.length > 1) {
-        window.history.back();
+    if (window.history.state?.back) {
+        history.back();
     } else {
-        const c = cat.value;
-        if (!c) {
-            router$.push({ name: RouteNames.Home });
-            return;
-        }
-
-        switch (c.type) {
-            case CatType.Aerocat:
-                router$.push({ name: RouteNames.Aerocats });
-                break;
-            case CatType.Landcat:
-                router$.push({ name: RouteNames.Landcats });
-                break;
-            case CatType.Proto:
-                router$.push({ name: RouteNames.Protos });
-                break;
-        }
+        router$.push({ name: RouteNames.Registry, query: { type: cat.value?.type } });
     }
 }
 </script>

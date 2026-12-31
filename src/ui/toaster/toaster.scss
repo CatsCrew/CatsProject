@@ -1,0 +1,86 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.toast-viewport {
+    position: fixed;
+    right: pxToRem(24);
+    bottom: pxToRem(24);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(12);
+    width: pxToRem(360);
+    max-width: calc(100vw - pxToRem(32));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    outline: none;
+
+    @media screen and (max-width: $breakpoint-xs) {
+        right: pxToRem(16);
+        bottom: pxToRem(16);
+        width: calc(100vw - pxToRem(32));
+    }
+}
+
+.toast {
+    --toast-color: var(--blue);
+
+    display: flex;
+    justify-content: space-between;
+    gap: pxToRem(12);
+    padding: pxToRem(16);
+    background: var(--panel-2);
+    border: pxToRem(1) solid var(--line-strong);
+    border-left: pxToRem(3) solid var(--toast-color);
+
+    &[data-status='success'] {
+        --toast-color: var(--green);
+    }
+
+    &[data-status='error'] {
+        --toast-color: var(--red);
+    }
+
+    &[data-state='open'] {
+        animation: toastIn var(--t-base) var(--ease);
+    }
+
+    &[data-state='closed'] {
+        animation: toastOut var(--t-base) var(--ease);
+    }
+
+    // Follow the finger or mouse while swiping
+    &[data-swipe='move'] {
+        transform: translate(var(--reka-toast-swipe-move-x, 0), var(--reka-toast-swipe-move-y, 0));
+    }
+
+    .toast-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+    }
+
+    .toast-description {
+        color: var(--text-2);
+    }
+
+    .toast-close {
+        background: none;
+        border: none;
+        color: var(--text-3);
+        cursor: pointer;
+    }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(#{pxToRem(16)});
+    }
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+    }
+}

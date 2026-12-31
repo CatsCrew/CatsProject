@@ -14,7 +14,6 @@
         justify-content: space-between;
         gap: pxToRem(16);
         width: 100%;
-        padding: pxToRem(16) 0;
         background: transparent;
         border: 0;
         color: var(--text);
@@ -43,6 +42,17 @@
         &[data-state='closed'] > .icon-open {
             display: none;
         }
+
+        .accordion-header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: pxToRem(16);
+        }
+    }
+
+    .header {
+        text-align: start;
     }
 
     .accordion-content {

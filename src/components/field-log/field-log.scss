@@ -1,0 +1,8 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.status {
+    font-family: var(--font-mono);
+    font-size: pxToRem(12);
+    color: var(--text-3);
+}

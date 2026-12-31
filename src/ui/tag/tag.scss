@@ -14,11 +14,11 @@
     letter-spacing: pxToRem(1.1);
     border: pxToRem(1) solid var(--tag-color);
 
-    &.aerocat {
+    &.aerocats {
         --tag-color: var(--species-aerocat);
     }
 
-    &.landcat {
+    &.landcats {
         --tag-color: var(--species-landcat);
     }
 

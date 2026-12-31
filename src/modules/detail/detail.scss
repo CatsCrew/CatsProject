@@ -4,16 +4,310 @@
 .detail-container {
     display: flex;
     flex-direction: column;
-    gap: pxToRem(8);
+    gap: pxToRem(32);
 
-    .back-container {
-        .back-btn {
-            background: transparent;
-            margin: 0;
-            padding: 0;
-            border: none;
-            cursor: pointer;
-            color: white;
+    --species-color: var(--species-aerocat);
+
+    &.landcats {
+        --species-color: var(--species-landcat);
+    }
+
+    &.proto {
+        --species-color: var(--species-proto);
+    }
+
+    .section-container {
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(16);
+    }
+
+    .cover {
+        position: relative;
+        height: 50vh;
+        overflow: hidden;
+        margin: calc(var(--page-y) * -1) calc(var(--page-x) * -1) 0;
+
+        .cover-art {
+            position: absolute;
+            inset: 0;
+
+            .cover-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 70%;
+            }
+        }
+
+        .cover-info {
+            display: flex;
+            flex-direction: column;
+            gap: pxToRem(8);
+
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: pxToRem(32) var(--page-x) pxToRem(32);
+
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                color-mix(in srgb, var(--bg) 55%, transparent) pxToRem(48),
+                color-mix(in srgb, var(--bg) 85%, transparent)
+            );
+
+            // Darkens just around the letters, so the art can stay brighter
+            text-shadow:
+                0 0 pxToRem(12) var(--bg),
+                0 pxToRem(1) pxToRem(3) var(--bg);
+
+            .back-btn {
+                display: flex;
+                align-items: center;
+                margin: 0;
+                border: none;
+                background: transparent;
+                width: min-content;
+                color: var(--text);
+                cursor: pointer;
+                font-family: var(--font-mono);
+
+                .ti-arrow-left {
+                    font-size: pxToRem(20);
+                }
+            }
+
+            .cover-unit-status {
+                display: flex;
+                flex-direction: row;
+                gap: pxToRem(8);
+
+                .cover-status {
+                    color: var(--text-3);
+                }
+            }
+
+            .cover-unit {
+                display: flex;
+                flex-direction: column;
+                gap: pxToRem(8);
+                max-width: pxToRem(580);
+
+                .unit-model {
+                    font-family: var(--font-mono);
+                    font-size: pxToRem(17);
+                }
+
+                .unit-name {
+                    font-family: var(--font-display);
+                    font-weight: 700;
+                    font-size: pxToRem(40);
+                }
+            }
+
+            .cover-actions {
+                display: flex;
+                flex-direction: row;
+                gap: pxToRem(8);
+
+                .gallery-btn {
+                    background: var(--species-color);
+                }
+            }
+        }
+    }
+
+    .kpi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        margin: 0 calc(var(--page-x) * -1);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .kpi-item {
+            display: flex;
+            flex-direction: column;
+            gap: pxToRem(4);
+            padding: pxToRem(20) pxToRem(32);
+            border: pxToRem(1) solid var(--line);
+            background: var(--panel);
+
+            .kpi-header {
+                font-size: pxToRem(12);
+                font-family: var(--font-mono);
+            }
+
+            .kpi-value {
+                font-size: pxToRem(20);
+                font-family: var(--font-display);
+            }
+        }
+    }
+
+    .about {
+        .title {
+            font-family: var(--font-mono);
+            font-size: pxToRem(12);
+            color: var(--text-3);
+        }
+
+        .personnel-notes {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: pxToRem(32);
+
+            @media screen and (max-width: $breakpoint-xs) {
+                flex-direction: column;
+            }
+
+            .linked-cats {
+                display: flex;
+                flex-direction: column;
+                gap: pxToRem(8);
+
+                .linked-cat {
+                    display: flex;
+                    flex-direction: row;
+                    border: pxToRem(1) solid var(--line);
+                    color: var(--text);
+
+                    .linked-cat-img {
+                        width: pxToRem(80);
+                        height: pxToRem(80);
+                        object-fit: cover;
+                    }
+
+                    .linked-cat-details {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: pxToRem(16);
+                        width: pxToRem(224);
+
+                        @media screen and (max-width: $breakpoint-xs) {
+                            width: 100%;
+                        }
+
+                        .details {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: pxToRem(4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .gallery {
+        .gallery-header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            .gallery-count {
+                font-family: var(--font-mono);
+                font-size: pxToRem(12);
+                color: var(--text-3);
+            }
+        }
+
+        .gallery-images {
+            --row-height: #{pxToRem(280)};
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: pxToRem(16);
+
+            @media screen and (max-width: $breakpoint-xs) {
+                --row-height: #{pxToRem(140)};
+                gap: pxToRem(8);
+            }
+
+            &::after {
+                content: '';
+                flex-grow: 999;
+            }
+
+            .gallery-image {
+                flex: var(--ratio, 1) 1 calc(var(--ratio, 1) * var(--row-height));
+                aspect-ratio: var(--ratio, 1);
+                min-width: 0;
+                max-width: 100%;
+            }
+        }
+    }
+
+    .equipments {
+        .equipment {
+            display: flex;
+            flex-direction: column;
+
+            .equipment-item {
+                display: grid;
+                align-items: center;
+                grid-template-columns: 5% 1fr;
+                padding: pxToRem(16) 0;
+                border-bottom: pxToRem(1) solid var(--line);
+
+                @media screen and (max-width: $breakpoint-xs) {
+                    gap: pxToRem(16);
+                }
+
+                &:first-child {
+                    border-top: pxToRem(1) solid var(--line);
+                }
+
+                .index {
+                    font-size: pxToRem(12);
+                    color: var(--text-3);
+                }
+
+                .equipment-contents {
+                    display: grid;
+                    grid-template-columns: 30% 1fr;
+                    align-items: center;
+
+                    @media screen and (max-width: $breakpoint-xs) {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .name {
+                        font-family: var(--font-display);
+                        font-weight: 700;
+                        font-size: pxToRem(18);
+                    }
+
+                    .description {
+                        color: var(--text-2);
+                    }
+                }
+            }
+        }
+    }
+
+    .logs {
+        .index {
+            font-size: pxToRem(12);
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+
+        .title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: pxToRem(18);
+            text-align: start;
         }
     }
 }

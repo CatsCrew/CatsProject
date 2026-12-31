@@ -41,7 +41,7 @@
                                 :class="[catType, { active: index === pageIndex }]"
                                 :src="image"
                                 @click="goToImage(index)" />
-                            <span class="index">{{ String(index + 1).padStart(2, '0') }}</span>
+                            <span class="index">{{ NumberHelper.formatTo2Number(index) }}</span>
                         </div>
                     </div>
                     <div class="sheet-viewer">
@@ -99,6 +99,7 @@ import { storeToRefs } from 'pinia';
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { NumberHelper } from '@/helper/number.helper';
 import { CatType } from '@/models/cat-type.enum';
 import { useCatsStore } from '@/store';
 import Button from '@/ui/button/button.vue';

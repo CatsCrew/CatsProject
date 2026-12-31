@@ -3,20 +3,6 @@
 // What stays here: values with no token yet, breakpoints (media queries can't read
 // CSS custom properties), and gradients built from tokens.
 
-$aerocat-blue: rgb(71, 139, 195);
-$background-secondary: #1a1f2e;
-$background-accent: #2a3441;
-
 $breakpoint-xs: 600px;
 $breakpoint-sm: 768px;
 $breakpoint-md: 1024px;
-
-$divider: #3f3f46;
-
-$font-quote: 'Courier New', ui-monospace, monospace;
-$font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
-
-$cats-gradient-primary: linear-gradient(135deg, var(--bg) 0%, #1a1f2e 100%);
-$cats-gradient-accent: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
-$cats-gradient-card: linear-gradient(145deg, #1e2532 0%, #2a3441 100%);
-$discord-gradient: linear-gradient(135deg, var(--discord) 0%, #7289da 100%);
