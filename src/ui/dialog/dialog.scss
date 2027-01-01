@@ -7,6 +7,14 @@
     z-index: var(--z-overlay);
     background: rgba(0, 0, 0, 70%);
     animation: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.blurred {
+        backdrop-filter: blur(pxToRem(8));
+    }
+
+    &.drawer[data-state='closed'] {
+        animation: overlayHide 450ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
 }
 
 .dialog-content {
@@ -26,6 +34,42 @@
 
     @media screen and (max-width: $breakpoint-xs) {
         padding: 0;
+    }
+
+    &.drawer {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: 85dvh;
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        border-width: pxToRem(1) 0 0;
+        // Reka updates this variable while dragging
+        transform: translateY(var(--drawer-swipe-movement-y, 0));
+        transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
+
+        &[data-state='open'] {
+            animation: drawerIn 450ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        &[data-state='closed'] {
+            animation: drawerOut 450ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        &[data-swiping] {
+            transition-duration: 0ms;
+            user-select: none;
+        }
+
+        .dialog-header {
+            flex-direction: column;
+            gap: pxToRem(12);
+        }
+
+        .drawer-handle {
+            width: pxToRem(48);
+            height: pxToRem(4);
+            background: var(--line);
+        }
     }
 
     &.fullscreen {
@@ -71,6 +115,12 @@
     }
 }
 
+@keyframes overlayHide {
+    to {
+        opacity: 0;
+    }
+}
+
 @keyframes contentShow {
     from {
         opacity: 0;
@@ -79,5 +129,18 @@
     to {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+// These move `translate`, not `transform`, so they don't overwrite the drag offset.
+@keyframes drawerIn {
+    from {
+        translate: 0 100%;
+    }
+}
+
+@keyframes drawerOut {
+    to {
+        translate: 0 100%;
     }
 }

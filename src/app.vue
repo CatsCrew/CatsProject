@@ -21,14 +21,11 @@
         <Toaster />
     </ToastProvider>
     <Dialog
-        v-model:visible="showWarningModal"
-        :closable="false"
-        :close-on-escape="false"
+        v-model:open="showWarningModal"
+        :dismissible="false"
         class="warning-dialog"
-        aria-label="NSFW Warning"
-        pt:mask:style="backdrop-filter: blur(8px)"
-        :position="position">
-        <template #header>
+        aria-label="NSFW Warning">
+        <template #title>
             <div class="warning-title">NSFW Warning</div>
         </template>
         <div class="warning-modal-content">
@@ -38,19 +35,23 @@
                 R-18+.
             </span>
             <div class="consent-form">
-                <Checkbox
-                    v-model="consented"
-                    input-id="age-consent"
-                    binary>
-                </Checkbox>
-                <label for="age-consent"> I am 18 years or older </label>
+                <label class="consent-form">
+                    <CheckboxRoot
+                        v-model="consented"
+                        class="checkbox">
+                        <CheckboxIndicator class="checkbox-indicator">
+                            <i class="ti ti-check"></i>
+                        </CheckboxIndicator>
+                    </CheckboxRoot>
+                    <span>I am 18 years or older</span>
+                </label>
             </div>
             <div class="actions">
                 <Button
                     :disabled="!consented"
-                    @click="finishWarning"
-                    >Finish</Button
-                >
+                    @click="finishWarning">
+                    Finish
+                </Button>
             </div>
         </div>
     </Dialog>
@@ -60,13 +61,16 @@
 import { useStorage } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { ToastProvider } from 'reka-ui';
-import { computed, ref } from 'vue';
+import { CheckboxIndicator, CheckboxRoot } from 'reka-ui';
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import Footer from './components/footer/footer.vue';
 import Header from './components/header/header.vue';
 import { toast } from './helper/toast.helper';
 import { useCatsStore } from './store';
+import Button from './ui/button/button.vue';
+import Dialog from './ui/dialog/dialog.vue';
 import Toaster from './ui/toaster/toaster.vue';
 
 const router$ = useRouter();
@@ -79,7 +83,6 @@ const showNewVersionOverlay = ref(false);
 const acceptedWarning = useStorage('accepted-warning', false);
 const showWarningModal = ref(!acceptedWarning.value);
 const consented = ref(false);
-const position = computed(() => (isMobile.value ? 'bottom' : undefined));
 
 router$.onError((error) => {
     const isChunkLoadError =

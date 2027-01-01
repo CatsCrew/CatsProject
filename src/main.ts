@@ -3,7 +3,6 @@ import { createApp } from 'vue';
 import { createWebHistory, createRouter } from 'vue-router';
 
 import './main.scss';
-import 'viewerjs/dist/viewer.css';
 import { routes } from './app.routes';
 import App from './app.vue';
 import './extensions';

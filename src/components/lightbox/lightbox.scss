@@ -1,0 +1,483 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--bg-deep);
+}
+
+.lightbox {
+    --species-color: var(--species-aerocat);
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: grid;
+    grid-template: pxToRem(64) minmax(0, 1fr) auto / minmax(0, 1fr);
+    background: var(--bg-deep);
+    color: var(--text);
+    outline: none;
+    touch-action: none;
+
+    &.landcats {
+        --species-color: var(--species-landcat);
+    }
+
+    &.proto {
+        --species-color: var(--species-proto);
+    }
+
+    &.with-info {
+        grid-template-columns: minmax(0, 1fr) pxToRem(340);
+    }
+
+    @media screen and (max-width: $breakpoint-sm) {
+        grid-template-rows: pxToRem(64) minmax(0, 1fr) auto auto;
+
+        &.with-info {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .btn-component[aria-pressed='true'] {
+        border-color: var(--species-color);
+    }
+
+    button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus);
+    }
+
+    .counter {
+        color: var(--species-color);
+        font-family: var(--font-mono);
+        font-size: pxToRem(12);
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+    }
+
+    .toolbar {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: pxToRem(16);
+        padding: 0 pxToRem(20) 0 pxToRem(24);
+        border-bottom: pxToRem(1) solid var(--line);
+
+        .heading {
+            display: flex;
+            align-items: baseline;
+            gap: pxToRem(16);
+            min-width: 0;
+        }
+
+        .name,
+        .model {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .name {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: pxToRem(18);
+        }
+
+        .model {
+            color: var(--text-3);
+            font-family: var(--font-mono);
+            font-size: pxToRem(12);
+        }
+
+        .controls,
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: pxToRem(8);
+        }
+
+        .zoom-label {
+            width: pxToRem(56);
+            color: var(--text-2);
+            font-family: var(--font-mono);
+            font-size: pxToRem(12);
+            text-align: center;
+        }
+
+        @media screen and (max-width: $breakpoint-sm) {
+            padding: 0 pxToRem(8) 0 pxToRem(16);
+
+            .heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: pxToRem(2);
+            }
+
+            .name {
+                max-width: 100%;
+                font-size: pxToRem(16);
+            }
+
+            .model,
+            .zoom-controls {
+                display: none;
+            }
+        }
+    }
+
+    .stage {
+        grid-area: 2 / 1;
+        display: flex;
+        align-items: center;
+        gap: pxToRem(24);
+        min-height: 0;
+        padding: pxToRem(24);
+
+        @media screen and (max-width: $breakpoint-sm) {
+            padding: pxToRem(8) 0;
+
+            .nav {
+                display: none;
+            }
+        }
+    }
+
+    // A size container, so the frame can fit both its width and its height.
+    .frame-area {
+        flex: 1;
+        align-self: stretch;
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        container-type: size;
+    }
+
+    .frame {
+        width: min(100cqw, 100cqh * var(--ratio));
+        aspect-ratio: var(--ratio);
+        background: var(--panel);
+        cursor: zoom-in;
+        touch-action: none;
+        user-select: none;
+        // Smoothly reshapes the frame between tall and wide images.
+        transition:
+            width var(--t-slow) var(--ease),
+            aspect-ratio var(--t-slow) var(--ease);
+
+        @include corner-brackets(pxToRem(22), 2px, var(--species-color));
+
+        &::before,
+        &::after {
+            z-index: 1;
+        }
+
+        .art {
+            display: grid;
+            grid-template: 100% / 100%;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+
+            // Stacks the old and new image while they swap.
+            img {
+                grid-area: 1 / 1;
+            }
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform var(--t-slow) var(--ease);
+        }
+
+        // Uses translate because zoom and pan already set transform inline.
+        .slide-next-enter-active,
+        .slide-next-leave-active,
+        .slide-prev-enter-active,
+        .slide-prev-leave-active {
+            transition:
+                opacity var(--t-slow) var(--ease),
+                translate var(--t-slow) var(--ease);
+        }
+
+        .slide-next-enter-from,
+        .slide-prev-leave-to {
+            opacity: 0;
+            translate: pxToRem(40) 0;
+        }
+
+        .slide-next-leave-to,
+        .slide-prev-enter-from {
+            opacity: 0;
+            translate: pxToRem(-40) 0;
+        }
+
+        &.zoomed {
+            cursor: grab;
+        }
+
+        &.dragging,
+        &.pinching {
+            img {
+                transition: none;
+            }
+        }
+
+        &.dragging.zoomed {
+            cursor: grabbing;
+        }
+    }
+
+    .minimap {
+        position: absolute;
+        right: pxToRem(14);
+        bottom: pxToRem(14);
+        width: pxToRem(96);
+        aspect-ratio: var(--ratio);
+        background: color-mix(in srgb, var(--bg-deep) 85%, transparent);
+        border: pxToRem(1) solid var(--line-strong);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity var(--t-slow) var(--ease);
+
+        &.visible {
+            opacity: 1;
+        }
+
+        .minimap-view {
+            position: absolute;
+            border: pxToRem(1.5) solid var(--green);
+        }
+
+        @media screen and (max-width: $breakpoint-sm) {
+            top: pxToRem(10);
+            right: pxToRem(10);
+            bottom: auto;
+            width: pxToRem(56);
+        }
+    }
+
+    .mobile-actions {
+        display: none;
+
+        @media screen and (max-width: $breakpoint-sm) {
+            grid-area: 3 / 1;
+            display: flex;
+            gap: pxToRem(8);
+            padding: pxToRem(12) pxToRem(16);
+
+            .info-btn {
+                flex: 1;
+            }
+        }
+    }
+
+    .thumbs {
+        grid-area: 3 / 1;
+        display: flex;
+        gap: pxToRem(8);
+        padding: pxToRem(16) pxToRem(24);
+        border-top: pxToRem(1) solid var(--line);
+        overflow-x: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-x;
+        scrollbar-width: none;
+
+        // Centres the strip, but still lets it scroll from the start when it overflows.
+        &::before,
+        &::after {
+            content: '';
+            margin: auto;
+        }
+
+        @media screen and (max-width: $breakpoint-sm) {
+            grid-area: 4 / 1;
+            padding: pxToRem(4) pxToRem(16) pxToRem(20);
+            border-top: none;
+        }
+
+        .thumb {
+            flex-shrink: 0;
+            height: pxToRem(60);
+            padding: 0;
+            background: var(--panel);
+            border: pxToRem(1) solid var(--line);
+            opacity: 0.75;
+            cursor: pointer;
+
+            &:hover {
+                opacity: 1;
+            }
+
+            &[aria-current='true'] {
+                border-color: var(--species-color);
+                outline: pxToRem(1) solid var(--species-color);
+                opacity: 1;
+            }
+
+            @media screen and (max-width: $breakpoint-sm) {
+                height: pxToRem(48);
+            }
+        }
+
+        .thumb-img {
+            display: block;
+            width: auto;
+            height: 100%;
+            aspect-ratio: var(--ratio, 1);
+        }
+    }
+
+    // Catches taps outside the mobile sheet, so they don't also zoom the image.
+    .sheet-backdrop {
+        display: none;
+
+        @media screen and (max-width: $breakpoint-sm) {
+            display: block;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+    }
+
+    .info {
+        grid-area: 2 / 2 / 4 / 3;
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(22);
+        padding: pxToRem(24);
+        background: var(--bg);
+        border-left: pxToRem(1) solid var(--line);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+
+        // On desktop the panel closes at once. Only the mobile sheet slides out.
+        &.sheet-leave-active {
+            display: none;
+        }
+
+        .kind {
+            margin: pxToRem(6) 0 0;
+            font-family: var(--font-display);
+            font-size: pxToRem(24);
+            line-height: 1.1;
+        }
+
+        .caption {
+            margin: 0;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: pxToRem(96) minmax(0, 1fr);
+            row-gap: pxToRem(10);
+            margin: 0;
+
+            dt {
+                color: var(--text-3);
+            }
+
+            dd {
+                margin: 0;
+            }
+        }
+
+        .shortcuts {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            justify-items: start;
+            gap: pxToRem(8) pxToRem(12);
+            margin-top: auto;
+            padding-top: pxToRem(16);
+            border-top: pxToRem(1) solid var(--line);
+            color: var(--text-3);
+
+            kbd {
+                display: inline-block;
+                min-width: pxToRem(24);
+                padding: pxToRem(2) pxToRem(6);
+                border: pxToRem(1) solid var(--line-strong);
+                color: var(--text);
+                font-family: var(--font-mono);
+                font-size: pxToRem(11);
+                text-align: center;
+            }
+        }
+
+        .sheet-handle {
+            display: none;
+        }
+
+        @media screen and (max-width: $breakpoint-sm) {
+            grid-area: auto;
+            position: absolute;
+            inset: auto 0 0;
+            z-index: 2;
+            gap: pxToRem(16);
+            max-height: 70%;
+            padding: pxToRem(10) pxToRem(20) pxToRem(28);
+            border-top: pxToRem(1) solid var(--line-strong);
+            border-left: none;
+            translate: 0 var(--sheet-y, 0);
+            transition: translate var(--t-slow) var(--ease);
+
+            // A sheet let go of mid-drag still has this class while it slides out.
+            &.sheet-dragging:not(.sheet-leave-active) {
+                transition: none;
+            }
+
+            &.sheet-enter-from,
+            &.sheet-leave-to {
+                translate: 0 100%;
+            }
+
+            &.sheet-leave-active {
+                display: flex;
+            }
+
+            .sheet-grip {
+                display: flex;
+                flex-direction: column;
+                cursor: grab;
+                touch-action: none;
+                user-select: none;
+            }
+
+            .shortcuts {
+                display: none;
+            }
+
+            .sheet-handle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                align-self: center;
+                flex-shrink: 0;
+                width: pxToRem(64);
+                height: pxToRem(24);
+                margin-bottom: pxToRem(16);
+                padding: 0;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+
+                &::before {
+                    content: '';
+                    width: pxToRem(40);
+                    height: pxToRem(4);
+                    background: var(--line-strong);
+                }
+            }
+        }
+    }
+}

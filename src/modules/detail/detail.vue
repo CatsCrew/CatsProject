@@ -34,7 +34,10 @@
                     </div>
                     <div class="cover-creator">CREATOR // {{ cat.creator?.name }}</div>
                     <div class="cover-actions">
-                        <Button class="gallery-btn"
+                        <Button
+                            class="gallery-btn"
+                            :disabled="!galleryImages.length"
+                            @click="openGalleryImage(0)"
                             >VIEW GALLERY · {{ galleryImages.length }}</Button
                         >
                         <Button
@@ -100,30 +103,54 @@
         <section
             v-if="galleryImages.length"
             class="gallery section-container">
-            <div class="gallery-header">
+            <div class="image-gallery-header">
                 <SectionHeader
                     title="Gallery"
                     :level="HeaderLevel.Section">
                 </SectionHeader>
-                <div class="gallery-count">
+                <div class="image-gallery-count">
                     <span> {{ galleryImages.length }} IMAGES · CLICK TO EXPAND </span>
                 </div>
             </div>
             <div class="gallery-images">
                 <Thumbnail
-                    v-for="galleryImage in galleryImages"
+                    v-for="(galleryImage, index) in galleryImages"
+                    :key="galleryImage.path"
                     :image="galleryImage"
+                    role="button"
+                    tabindex="0"
                     sizes="(max-width: 600px) 100vw, 50vw"
-                    class="gallery-image">
+                    class="gallery-image"
+                    @click="openGalleryImage(index)"
+                    @keydown.enter.space.prevent="openGalleryImage(index)">
                 </Thumbnail>
             </div>
         </section>
         <section
             v-if="referenceImages.length"
             class="reference-sheets section-container">
-            <SectionHeader
-                title="Reference Sheets"
-                :level="HeaderLevel.Section"></SectionHeader>
+            <div class="image-gallery-header">
+                <SectionHeader
+                    title="Reference Sheets"
+                    :level="HeaderLevel.Section">
+                </SectionHeader>
+                <div class="image-gallery-count">
+                    <span> {{ referenceImages.length }} IMAGES · CLICK TO EXPAND </span>
+                </div>
+            </div>
+            <div class="reference-images">
+                <Thumbnail
+                    v-for="(referenceImage, index) in referenceImages"
+                    :key="referenceImage.path"
+                    :image="referenceImage"
+                    role="button"
+                    tabindex="0"
+                    sizes="(max-width: 600px) 100vw, 50vw"
+                    class="reference-image"
+                    @click="openReferenceImage(index)"
+                    @keydown.enter.space.prevent="openReferenceImage(index)">
+                </Thumbnail>
+            </div>
         </section>
         <section
             v-if="cat.equipment?.length"
@@ -161,6 +188,11 @@
                 </template>
             </Accordion>
         </section>
+        <Lightbox
+            v-model:index="lightboxIndex"
+            :images="allImages"
+            :cat="cat">
+        </Lightbox>
     </div>
 </template>
 
@@ -170,6 +202,7 @@ import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import FieldLog from '@/components/field-log/field-log.vue';
+import Lightbox from '@/components/lightbox/lightbox.vue';
 import { NumberHelper } from '@/helper/number.helper';
 import { toast } from '@/helper/toast.helper';
 import { AccordionItem } from '@/models/accordion-item.model';
@@ -200,6 +233,8 @@ const cat = computed(() => (id ? catById.value(id) : undefined));
 const referenceImages = computed(() => cat.value?.referenceUrls ?? []);
 const galleryImages = computed(() => cat.value?.galleryUrls ?? []);
 const allImages = computed(() => [...referenceImages.value, ...galleryImages.value]);
+
+const lightboxIndex = ref<number | null>(null);
 
 const coverIndex = ref(0);
 const coverImage = computed(() => cat.value?.thumbnail);
@@ -269,6 +304,15 @@ const storyItems = computed<AccordionItem[]>(() =>
         header: story.title,
     })),
 );
+
+// The lightbox lists reference sheets first, so gallery images start after them.
+function openGalleryImage(index: number) {
+    lightboxIndex.value = referenceImages.value.length + index;
+}
+
+function openReferenceImage(index: number) {
+    lightboxIndex.value = index;
+}
 
 async function onCopyLink() {
     try {
