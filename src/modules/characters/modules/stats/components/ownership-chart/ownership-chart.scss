@@ -1,0 +1,6 @@
+@use '@assets/mixins.scss' as *;
+
+.ownership-chart {
+    position: relative;
+    height: pxToRem(260);
+}

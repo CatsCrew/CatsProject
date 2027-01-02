@@ -1,0 +1,35 @@
+@use '@assets/mixins.scss' as *;
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(8);
+    min-width: 0;
+    font-size: pxToRem(14);
+    color: var(--text-2);
+
+    input,
+    textarea {
+        width: 100%;
+        min-height: pxToRem(48);
+        padding: pxToRem(12) pxToRem(16);
+        background: var(--bg-deep);
+        border: pxToRem(1) solid var(--line-strong);
+        border-radius: 0;
+        box-sizing: border-box;
+        color: var(--text);
+        // Gives the date picker and suggestion list dark styling
+        color-scheme: dark;
+        font-family: var(--font-body);
+        font-size: pxToRem(16);
+
+        &:focus-visible {
+            outline: none;
+            border-color: var(--green);
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
+}

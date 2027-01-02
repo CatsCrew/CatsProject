@@ -35,11 +35,11 @@
                         <div
                             class="img-preview"
                             v-for="(image, index) in images"
-                            :key="index">
-                            <img
+                            :key="image.path">
+                            <Thumbnail
                                 class="preview-sheet-img"
                                 :class="[catType, { active: index === pageIndex }]"
-                                :src="image"
+                                :image="image"
                                 @click="goToImage(index)" />
                             <span class="index">{{ NumberHelper.formatTo2Number(index) }}</span>
                         </div>
@@ -61,7 +61,8 @@
                             <img
                                 class="viewer-img"
                                 :class="catType"
-                                :src="selectedImage" />
+                                :src="selectedImage?.path"
+                                @click="openLightbox()" />
                             <Button
                                 variant="secondary"
                                 size="icon"
@@ -82,13 +83,28 @@
                             </Button>
                         </div>
                         <div class="viewer-actions">
-                            <Button variant="secondary"> OPEN FULL SCREEN </Button>
-                            <Button variant="secondary"> DOWNLOAD THIS PAGE </Button>
+                            <Button
+                                variant="secondary"
+                                @click="openLightbox">
+                                OPEN FULL SCREEN
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                @click="download">
+                                DOWNLOAD THIS PAGE
+                            </Button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <Lightbox
+            v-model:index="lightboxIndex"
+            :images="images"
+            title="Species sheet"
+            :subtitle="`${catType} · ${language}`"
+            :type="catType">
+        </Lightbox>
     </div>
 </template>
 
@@ -99,11 +115,13 @@ import { storeToRefs } from 'pinia';
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import Lightbox from '@/components/lightbox/lightbox.vue';
 import { NumberHelper } from '@/helper/number.helper';
 import { CatType } from '@/models/cat-type.enum';
 import { useCatsStore } from '@/store';
 import Button from '@/ui/button/button.vue';
 import SectionHeader from '@/ui/section-header/section-header.vue';
+import Thumbnail from '@/ui/thumbnail/thumbnail.vue';
 
 const cat$ = useCatsStore();
 const { speciesSheets, speciesSheetByCatAndLanguage } = storeToRefs(cat$);
@@ -139,11 +157,24 @@ const selectedImage = computed(() => images.value[pageIndex.value]);
 const rail$ = useTemplateRef('rail');
 const imagePanel$ = useTemplateRef('image-panel');
 
-const wipLanguagesPerCatType = {
-    [CatType.Aerocat]: [],
-    [CatType.Landcat]: [],
-    [CatType.Proto]: [],
-};
+const lightboxOpen = ref(false);
+
+// Shares the page number, so closing the lightbox leaves you on the page you were viewing.
+const lightboxIndex = computed<number | null>({
+    get: () => (lightboxOpen.value ? pageIndex.value : null),
+    set: (index) => {
+        lightboxOpen.value = index !== null;
+        if (index !== null) {
+            goToImage(index);
+        }
+    },
+});
+
+// const wipLanguagesPerCatType = {
+//     [CatType.Aerocat]: [],
+//     [CatType.Landcat]: [],
+//     [CatType.Proto]: [],
+// };
 
 useSwipe(imagePanel$, {
     onSwipeEnd(_event, direction) {
@@ -158,6 +189,11 @@ useSwipe(imagePanel$, {
 });
 
 function setupKeyEvents(event: KeyboardEvent) {
+    // dont let it do stuff while the image viewer is open
+    if (lightboxOpen.value) {
+        return;
+    }
+
     if (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight') {
         return;
     }
@@ -212,6 +248,10 @@ function progressSheetImage(step: number) {
 function goToImage(index: number) {
     pageIndex.value = index;
     centerThumbnail();
+}
+
+function openLightbox() {
+    lightboxOpen.value = true;
 }
 
 onMounted(() => {

@@ -43,6 +43,7 @@ export class UiMapper {
             height: UnitHelper.formatHeightForLocale(cat.height, navigator.language, false),
             equipment: cat.equipment,
             outdated: cat.outdated,
+            dateAdded: cat.dateAdded,
             redaction: this.toRedactionMap(cat.redacted),
         };
     }

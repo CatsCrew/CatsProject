@@ -21,7 +21,7 @@
                         Back
                     </button>
                     <div class="cover-unit-status">
-                        <Tag :type="CatType.Aerocat"></Tag>
+                        <Tag :type="cat.type!"></Tag>
                         <span class="cover-status"> UNIT FILE // CURRENT </span>
                     </div>
                     <div class="cover-unit">
@@ -191,7 +191,9 @@
         <Lightbox
             v-model:index="lightboxIndex"
             :images="allImages"
-            :cat="cat">
+            :title="cat.name"
+            :subtitle="cat.model"
+            :type="cat.type">
         </Lightbox>
     </div>
 </template>
@@ -224,7 +226,7 @@ const { id } = defineProps<{
 }>();
 
 const cat$ = useCatsStore();
-const { catById, isMobile } = storeToRefs(cat$);
+const { catById } = storeToRefs(cat$);
 
 const router$ = useRouter();
 
@@ -236,9 +238,8 @@ const allImages = computed(() => [...referenceImages.value, ...galleryImages.val
 
 const lightboxIndex = ref<number | null>(null);
 
-const coverIndex = ref(0);
 const coverImage = computed(() => cat.value?.thumbnail);
-const SEE_MORE_LIMIT = 8;
+const GALLERY_LIMIT = 8;
 
 const kpis = computed(() => {
     const kpis: Option[] = [];

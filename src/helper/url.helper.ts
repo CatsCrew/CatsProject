@@ -1,6 +1,6 @@
-import { CatImage } from '@/models/cat-image.model';
+import { Attachment } from '@/models/attachment';
 import { CatType } from '@/models/cat-type.enum';
-import { CatImage as FileCatImage } from '@/models/formats/cat-image.model';
+import { Attachment as FileAttachment } from '@/models/formats/cat-image.model';
 
 export class UrlHelper {
     static CLOUDFRONT_URL = 'https://d3f1w0zhip1fpv.cloudfront.net';
@@ -9,21 +9,26 @@ export class UrlHelper {
         return `${this.CLOUDFRONT_URL}/characters/${this.getCatFolderFromType(type)}/${name}`;
     }
 
-    static buildThumbnailPath(type: CatType, name: string, width: 400 | 800): string {
-        const original = this.buildCharacterPath(type, name);
-        return encodeURI(original.replace(/([^/]+)\.[^./]+$/, `thumbs/$1.w${width}.avif`));
+    static toThumbnailUrl(url: string, width: 400 | 800): string {
+        return encodeURI(url.replace(/([^/]+)\.[^./]+$/, `thumbs/$1.w${width}.avif`));
     }
 
-    static buildCharacterImagesPath(type: CatType, catImage: FileCatImage): CatImage {
-        const w400 = this.buildThumbnailPath(type, catImage.path, 400);
-        const w800 = this.buildThumbnailPath(type, catImage.path, 800);
-
+    static toAttachment(url: string, caption?: string): Attachment {
+        const w400 = this.toThumbnailUrl(url, 400);
+        const w800 = this.toThumbnailUrl(url, 800);
         return {
-            path: this.buildCharacterPath(type, catImage.path),
+            path: url,
             thumbnail: w400,
             thumbnailSrcSet: `${w400} 400w, ${w800} 800w`,
-            caption: catImage.caption,
+            caption,
         };
+    }
+
+    static buildCharacterImagesPath(type: CatType, attachment: FileAttachment): Attachment {
+        return this.toAttachment(
+            this.buildCharacterPath(type, attachment.path),
+            attachment.caption,
+        );
     }
 
     static buildCreatorPath(name: string): string {
@@ -34,8 +39,10 @@ export class UrlHelper {
         return `${this.CLOUDFRONT_URL}/assets/${this.getCatFolderFromType(type)}/${name}`;
     }
 
-    static buildSpeciesSheetPath(type: CatType, language: string, name: string): string {
-        return `${this.CLOUDFRONT_URL}/species_reference_sheets/${this.getCatFolderFromType(type)}/${language}/${name}`;
+    static buildSpeciesSheet(type: CatType, language: string, name: string): Attachment {
+        return this.toAttachment(
+            `${this.CLOUDFRONT_URL}/species_reference_sheets/${this.getCatFolderFromType(type)}/${language}/${name}`,
+        );
     }
 
     static buildStoryPath(type: CatType, fileName: string): string {

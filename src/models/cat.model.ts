@@ -1,4 +1,4 @@
-import { CatImage } from './cat-image.model';
+import { Attachment } from './attachment';
 import { CatType } from './cat-type.enum';
 import { Creator } from './creator.model';
 import { Equipment } from './equipment.model';
@@ -17,11 +17,12 @@ export interface Cat {
     weight?: string;
     height?: string;
     equipment?: Equipment[];
-    thumbnail?: CatImage;
-    referenceUrls?: CatImage[];
-    galleryUrls?: CatImage[];
+    thumbnail?: Attachment;
+    referenceUrls?: Attachment[];
+    galleryUrls?: Attachment[];
     linkedCats?: Cat[];
     outdated?: boolean;
+    dateAdded?: string;
     stories?: Story[];
     redaction?: Partial<Record<RedactionField, RedactionStyle>>;
 }

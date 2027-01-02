@@ -7,14 +7,14 @@
     gap: pxToRem(64);
 
     .hero-container {
-        display: flex;
-        flex-direction: row;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) pxToRem(478);
         align-items: center;
-        gap: pxToRem(64);
+        gap: pxToRem(40);
 
-        @media screen and (max-width: $breakpoint-md) {
-            display: grid;
+        @media screen and (max-width: $breakpoint-xs) {
             grid-template-columns: repeat(1, 1fr);
+            gap: pxToRem(24);
         }
 
         .welcome-container {
@@ -23,35 +23,30 @@
             gap: pxToRem(24);
 
             .hero-title {
+                max-width: pxToRem(620);
                 font-family: var(--font-display);
                 font-size: pxToRem(56);
+                font-weight: 700;
+                line-height: 1.02;
 
                 @media screen and (max-width: $breakpoint-xs) {
-                    font-size: pxToRem(40);
+                    font-size: pxToRem(38);
                 }
             }
 
             .hero-description {
-                margin-bottom: pxToRem(32);
-
-                @media screen and (max-width: $breakpoint-xs) {
-                    font-size: pxToRem(20);
-                }
-
-                .hero-subtext {
-                    color: var(--text-3);
-                }
-
-                .warning {
-                    color: var(--red);
-                }
+                max-width: pxToRem(620);
+                margin: 0;
+                color: var(--text-2);
+                font-size: pxToRem(17);
+                line-height: 1.6;
             }
 
             .hero-info {
                 display: flex;
                 width: min-content;
-                margin: 0;
-                border: 1px solid var(--line);
+                border: pxToRem(1) solid var(--line);
+                background: color-mix(in srgb, var(--panel) 50%, transparent);
 
                 @media screen and (max-width: $breakpoint-xs) {
                     width: 100%;
@@ -62,22 +57,24 @@
                     display: flex;
                     flex-direction: column;
                     gap: pxToRem(4);
-                    padding: pxToRem(20);
+                    padding: pxToRem(14) pxToRem(32) pxToRem(14) pxToRem(24);
                     white-space: nowrap;
+
+                    @media screen and (max-width: $breakpoint-xs) {
+                        padding: pxToRem(14) pxToRem(12);
+                    }
 
                     .hero-item-title {
                         font-family: var(--font-mono);
+                        font-size: pxToRem(11);
+                        letter-spacing: 0.14em;
                         color: var(--text-3);
-
-                        @media screen and (max-width: $breakpoint-xs) {
-                            font-size: pxToRem(18);
-                        }
                     }
 
                     .hero-item-value {
-                        @media screen and (max-width: $breakpoint-xs) {
-                            font-size: pxToRem(20);
-                        }
+                        font-family: var(--font-display);
+                        font-size: pxToRem(20);
+                        font-weight: 600;
 
                         &.primary {
                             color: var(--green);

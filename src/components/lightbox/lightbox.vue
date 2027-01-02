@@ -7,7 +7,7 @@
             <DialogOverlay class="lightbox-overlay" />
             <DialogContent
                 class="lightbox"
-                :class="[cat.type, { 'with-info': showInfo }]"
+                :class="type"
                 @open-auto-focus="scrollToThumb"
                 @keydown="onKeydown"
                 @wheel.ctrl.prevent="onPinchWheel"
@@ -15,8 +15,12 @@
                 @gesturechange.prevent="onGestureChange">
                 <header class="toolbar">
                     <div class="heading">
-                        <DialogTitle class="name">{{ cat.name }}</DialogTitle>
-                        <span class="model">{{ cat.model }}</span>
+                        <DialogTitle class="name">{{ title }}</DialogTitle>
+                        <span
+                            v-if="subtitle"
+                            class="model">
+                            {{ subtitle }}
+                        </span>
                         <span class="counter">{{ counter }}</span>
                     </div>
                     <div class="controls">
@@ -40,12 +44,6 @@
                                 variant="secondary"
                                 @click="setZoom(1)">
                                 FIT
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                :aria-pressed="showInfo"
-                                @click="toggleInfo">
-                                INFO
                             </Button>
                         </div>
                         <DialogClose as-child>
@@ -84,7 +82,7 @@
                                         v-if="image"
                                         :key="image.path"
                                         :src="image.path"
-                                        :alt="image.caption ?? `${cat.name} image`"
+                                        :alt="image.caption ?? `${title} image`"
                                         :style="{ transform }"
                                         draggable="false"
                                         @load="onLoad" />
@@ -116,9 +114,15 @@
                         <i class="ti ti-chevron-right"></i>
                     </Button>
                 </div>
-                <div class="mobile-actions">
+                <p
+                    class="caption"
+                    aria-live="polite">
+                    {{ image?.caption }}
+                </p>
+                <div
+                    v-if="hasMultiple"
+                    class="mobile-actions">
                     <Button
-                        v-if="hasMultiple"
                         variant="secondary"
                         size="icon"
                         aria-label="Previous image"
@@ -126,14 +130,6 @@
                         <i class="ti ti-chevron-left"></i>
                     </Button>
                     <Button
-                        variant="secondary"
-                        class="info-btn"
-                        :aria-pressed="showInfo"
-                        @click="toggleInfo">
-                        INFO
-                    </Button>
-                    <Button
-                        v-if="hasMultiple"
                         variant="secondary"
                         size="icon"
                         aria-label="Next image"
@@ -162,59 +158,6 @@
                         </Thumbnail>
                     </button>
                 </footer>
-                <div
-                    v-if="showInfo"
-                    class="sheet-backdrop"
-                    @click="showInfo = false"></div>
-                <Transition name="sheet">
-                    <aside
-                        v-if="showInfo"
-                        class="info"
-                        :class="{ 'sheet-dragging': sheetDragging }"
-                        :style="{ '--sheet-y': `${sheetY}px` }">
-                        <div
-                            class="sheet-grip"
-                            @pointerdown="onSheetDown"
-                            @pointermove="onSheetMove"
-                            @pointerup="onSheetUp"
-                            @pointercancel="resetSheet">
-                            <button
-                                ref="sheetHandle"
-                                class="sheet-handle"
-                                aria-label="Hide info"
-                                @click="showInfo = false"></button>
-                            <span class="counter">{{ counter }}</span>
-                            <h2 class="kind">{{ kind }}</h2>
-                        </div>
-                        <p
-                            v-if="image?.caption"
-                            class="caption">
-                            {{ image.caption }}
-                        </p>
-                        <dl class="facts">
-                            <template
-                                v-for="fact in facts"
-                                :key="fact.label">
-                                <dt>{{ fact.label }}</dt>
-                                <dd>{{ fact.value }}</dd>
-                            </template>
-                            <template v-if="cat.type">
-                                <dt>Species</dt>
-                                <dd><Tag :type="cat.type"></Tag></dd>
-                            </template>
-                        </dl>
-                        <div class="shortcuts">
-                            <span><kbd>←</kbd> <kbd>→</kbd></span>
-                            <span>Previous, next</span>
-                            <kbd>Z</kbd>
-                            <span>Zoom in or fit</span>
-                            <kbd>I</kbd>
-                            <span>Show or hide info</span>
-                            <kbd>Esc</kbd>
-                            <span>Close</span>
-                        </div>
-                    </aside>
-                </Transition>
             </DialogContent>
         </DialogPortal>
     </DialogRoot>
@@ -233,18 +176,15 @@ import {
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 import { NumberHelper } from '@/helper/number.helper';
-import { CatImage } from '@/models/cat-image.model';
-import { Cat } from '@/models/cat.model';
+import { Attachment } from '@/models/attachment';
+import { CatType } from '@/models/cat-type.enum';
 import Button from '@/ui/button/button.vue';
-import Tag from '@/ui/tag/tag.vue';
 import Thumbnail from '@/ui/thumbnail/thumbnail.vue';
 
 const ZOOM_STEP = 0.5;
 const MAX_ZOOM = 4;
 const CLICK_DISTANCE = 5;
 const SWIPE_DISTANCE = 50;
-const SHEET_CLOSE_DISTANCE = 80;
-const SHEET_FLICK_SPEED = 0.5; // px per ms
 const MINIMAP_IDLE_MS = 1500;
 const PINCH_IDLE_MS = 150;
 const PINCH_SPEED = 0.01;
@@ -257,9 +197,11 @@ interface GestureEvent extends UIEvent {
     clientY: number;
 }
 
-const { images, cat } = defineProps<{
-    images: CatImage[];
-    cat: Cat;
+const { images, title, subtitle, type } = defineProps<{
+    images: Attachment[];
+    title?: string;
+    subtitle?: string;
+    type?: CatType;
 }>();
 
 const index = defineModel<number | null>('index', { required: true });
@@ -267,11 +209,6 @@ const index = defineModel<number | null>('index', { required: true });
 const frame = useTemplateRef('frame');
 const thumbs = useTemplateRef<HTMLElement[]>('thumbs');
 
-const sheetHandle = useTemplateRef('sheetHandle');
-
-const showInfo = ref(false);
-const sheetY = ref(0);
-const sheetDragging = ref(false);
 const ratio = ref(1);
 const zoom = ref(1);
 const pan = ref({ x: 0, y: 0 });
@@ -282,7 +219,6 @@ const pinching = refAutoReset(false, PINCH_IDLE_MS);
 const minimapVisible = refAutoReset(false, MINIMAP_IDLE_MS);
 
 let gestureStartZoom = 1;
-let sheetStart: { y: number; time: number; onHandle: boolean } | null = null;
 let dragStart = { x: 0, y: 0, panX: 0, panY: 0 };
 
 const open = computed({
@@ -290,7 +226,6 @@ const open = computed({
     set: (value) => {
         if (!value) {
             setZoom(1);
-            showInfo.value = false;
             index.value = null;
         }
     },
@@ -303,18 +238,6 @@ const zoomLabel = computed(() => (zoomed.value ? `${Math.round(zoom.value * 100)
 const counter = computed(
     () =>
         `IMG ${NumberHelper.formatTo2Number(index.value ?? 0)} / ${String(images.length).padStart(2, '0')}`,
-);
-const kind = computed(() =>
-    cat.referenceUrls?.some((r) => r.path === image.value?.path)
-        ? 'Reference sheet'
-        : 'Gallery art',
-);
-const facts = computed(() =>
-    [
-        { label: 'Unit', value: cat.name },
-        { label: 'Model', value: cat.model },
-        { label: 'Creator', value: cat.creator?.name },
-    ].filter((fact) => fact.value),
 );
 
 const transform = computed(
@@ -351,55 +274,6 @@ function step(by: number) {
 async function scrollToThumb() {
     await nextTick();
     thumbs.value?.[index.value ?? 0]?.scrollIntoView({ block: 'nearest', inline: 'center' });
-}
-
-function toggleInfo() {
-    showInfo.value = !showInfo.value;
-}
-
-function resetSheet() {
-    sheetStart = null;
-    sheetDragging.value = false;
-    sheetY.value = 0;
-}
-
-function onSheetDown(event: PointerEvent) {
-    // The handle is hidden on desktop, where the panel isn't a sheet.
-    if (event.button !== 0 || !event.isPrimary || !sheetHandle.value?.offsetHeight) return;
-
-    // Capturing keeps the drag going when the pointer leaves the grip, but it also
-    // takes the click away from the handle, so onSheetUp deals with taps.
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    sheetStart = {
-        y: event.clientY,
-        time: event.timeStamp,
-        onHandle: event.target === sheetHandle.value,
-    };
-}
-
-function onSheetMove(event: PointerEvent) {
-    if (!sheetStart || !event.isPrimary) return;
-
-    const moved = event.clientY - sheetStart.y;
-    if (!sheetDragging.value && Math.abs(moved) < CLICK_DISTANCE) return;
-
-    sheetDragging.value = true;
-    sheetY.value = Math.max(0, moved);
-}
-
-function onSheetUp(event: PointerEvent) {
-    if (!sheetStart || !event.isPrimary) return;
-
-    const moved = event.clientY - sheetStart.y;
-    const speed = moved / Math.max(1, event.timeStamp - sheetStart.time);
-    const shouldClose = sheetDragging.value
-        ? moved > SHEET_CLOSE_DISTANCE || speed > SHEET_FLICK_SPEED
-        : sheetStart.onHandle;
-
-    resetSheet();
-    if (shouldClose) {
-        showInfo.value = false;
-    }
 }
 
 function toggleZoom() {
@@ -516,9 +390,6 @@ function onKeydown(event: KeyboardEvent) {
             break;
         case 'z':
             toggleZoom();
-            break;
-        case 'i':
-            toggleInfo();
             break;
     }
 }

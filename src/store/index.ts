@@ -8,6 +8,7 @@ import { defineStore } from 'pinia';
 import { UrlHelper } from '@/helper/url.helper';
 import { UiMapper } from '@/mappers/ui.mapper';
 import { Asset } from '@/models/asset.model';
+import { Attachment } from '@/models/attachment';
 import { CatType } from '@/models/cat-type.enum';
 import { Creator } from '@/models/creator.model';
 import type { Aerocat as FileAerocat } from '@/models/formats/aerocat.model';
@@ -29,7 +30,7 @@ export const useCatsStore = defineStore('cats', {
         landcats: [],
         protos: [],
         cats: [],
-        speciesSheets: {} as Record<CatType, Record<Language, string[]>>,
+        speciesSheets: {} as Record<CatType, Record<Language, Attachment[]>>,
         assets: {} as Record<CatType, Asset[]>,
         loreDocuments: [],
         discordUrl: 'https://discord.gg/xYm6skrZ3b',
@@ -44,7 +45,7 @@ export const useCatsStore = defineStore('cats', {
         },
         speciesSheetByCatAndLanguage(state: CatsState) {
             const { speciesSheets } = state;
-            return (catType: CatType, language: Language): string[] =>
+            return (catType: CatType, language: Language): Attachment[] =>
                 speciesSheets[catType]?.[language] ?? [];
         },
         catById(state: CatsState) {
@@ -153,14 +154,14 @@ export const useCatsStore = defineStore('cats', {
                 const catType = species.type as CatType;
                 const languageMap = (this.speciesSheets[catType] ??= {} as Record<
                     Language,
-                    string[]
+                    Attachment[]
                 >);
                 species.languages.forEach((language) => {
-                    const imagePaths: string[] = [];
+                    const imagePaths: Attachment[] = [];
                     const formattedLanguage = language.toLocaleLowerCase() as Language;
                     species.sheets.forEach((sheet) => {
                         imagePaths.push(
-                            UrlHelper.buildSpeciesSheetPath(catType, formattedLanguage, sheet),
+                            UrlHelper.buildSpeciesSheet(catType, formattedLanguage, sheet),
                         );
                     });
                     languageMap[formattedLanguage] = imagePaths;

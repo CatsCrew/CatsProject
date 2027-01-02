@@ -16,14 +16,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 
-import { CatImage } from '@/models/cat-image.model';
+import { Attachment } from '@/models/attachment';
 
 const {
     image,
     alt = 'cat image',
     sizes = '(max-width: 600px) 240px, 400px',
 } = defineProps<{
-    image: CatImage;
+    image: Attachment;
     alt?: string;
     sizes?: string;
 }>();

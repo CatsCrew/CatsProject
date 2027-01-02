@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import faqJson from '@assets/faq.json';
-import { computed, useId } from 'vue';
+import { useId } from 'vue';
 
 import { NumberHelper } from '@/helper/number.helper';
 import { AccordionItem } from '@/models/accordion-item.model';
@@ -37,6 +37,4 @@ const faqItems: AccordionItem[] = faqJson.faqs.map((faq) => ({
     header: faq.question,
     content: faq.answer,
 }));
-
-const isEmpty = computed(() => faqItems.length === 0);
 </script>

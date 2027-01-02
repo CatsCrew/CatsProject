@@ -48,36 +48,10 @@
                         <template
                             v-for="menuItem in menuItems"
                             :key="menuItem.label">
-                            <li
-                                @click.stop="toggleDropdown(menuItem.id)"
-                                v-on-click-outside="closeDropdown"
-                                :data-dropdown="menuItem.id">
-                                <template v-if="menuItem.children">
+                            <li>
+                                <RouterLink :to="menuItem.to!">
                                     {{ menuItem.label }}
-                                    <i
-                                        class="pi pi-icon"
-                                        :class="[
-                                            openDropdownId === menuItem.id
-                                                ? 'pi-angle-up'
-                                                : 'pi-angle-down',
-                                        ]"></i>
-                                    <ul
-                                        class="submenu"
-                                        :class="{ active: openDropdownId === menuItem.id }">
-                                        <li
-                                            v-for="(submenuItem, index) in menuItem.children"
-                                            :key="index">
-                                            <router-link :to="submenuItem.to!">
-                                                {{ submenuItem.label }}
-                                            </router-link>
-                                        </li>
-                                    </ul>
-                                </template>
-                                <router-link
-                                    v-else
-                                    :to="menuItem.to!">
-                                    {{ menuItem.label }}
-                                </router-link>
+                                </RouterLink>
                             </li>
                         </template>
                     </ul>
@@ -99,8 +73,6 @@
 </template>
 
 <script setup lang="ts">
-import CatsLogo from '@assets/images/cats_logo.png';
-import { vOnClickOutside } from '@vueuse/components';
 import { storeToRefs } from 'pinia';
 import Typewriter from 'typewriter-effect/dist/core';
 import { onMounted, onUnmounted, ref } from 'vue';
@@ -115,8 +87,6 @@ import Logo from '../logo/logo.vue';
 
 const cat$ = useCatsStore();
 const { isMobile } = storeToRefs(cat$);
-
-const openDropdownId = ref<number | null>(null);
 
 const statusMessages = [
     'systems online',
@@ -159,22 +129,9 @@ const menuItems = ref<MenuItem[]>([
 ]);
 
 const visible = ref(false);
-const mobileMenuExpanded = ref(false);
 
 function onDialogItemClicked() {
     visible.value = false;
-}
-
-function toggleDropdown(id?: number) {
-    openDropdownId.value = id == null || openDropdownId.value === id ? null : id;
-}
-
-function closeDropdown(e: Event) {
-    const element = e.target as HTMLElement;
-    if (element.dataset.dropdown === openDropdownId.value?.toString()) {
-        return;
-    }
-    openDropdownId.value = null;
 }
 
 let typewriter: InstanceType<typeof Typewriter> | null = null;

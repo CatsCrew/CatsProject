@@ -46,43 +46,6 @@
     padding: pxToRem(20);
     gap: pxToRem(16);
 
-    .consent-form {
-        display: flex;
-        align-items: center;
-        gap: pxToRem(8);
-        width: fit-content;
-        cursor: pointer;
-
-        .checkbox {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-shrink: 0;
-            width: pxToRem(20);
-            height: pxToRem(20);
-            padding: 0;
-            background: var(--bg);
-            border: pxToRem(1) solid var(--line-strong);
-            color: var(--text);
-            cursor: pointer;
-
-            &[data-state='checked'] {
-                background: var(--green);
-                border-color: var(--green);
-                color: var(--on-accent);
-            }
-
-            &:focus-visible {
-                outline: none;
-                box-shadow: var(--focus);
-            }
-        }
-
-        .checkbox-indicator {
-            display: flex;
-        }
-    }
-
     .actions {
         display: flex;
         justify-content: flex-end;

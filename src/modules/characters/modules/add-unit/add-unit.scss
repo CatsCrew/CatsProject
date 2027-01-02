@@ -1,0 +1,230 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.add-unit-container {
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(36);
+
+    .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: pxToRem(16) pxToRem(24);
+    }
+
+    .columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, pxToRem(480));
+        align-items: start;
+        gap: pxToRem(24);
+
+        @media screen and (max-width: $breakpoint-md) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(24);
+    }
+
+    .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(16);
+        padding: pxToRem(24);
+        border: pxToRem(1) solid var(--line);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            padding: pxToRem(16);
+        }
+    }
+
+    .title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: pxToRem(20);
+        font-weight: 700;
+    }
+
+    .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: pxToRem(16);
+    }
+
+    .hint {
+        font-family: var(--font-mono);
+        font-size: pxToRem(12);
+        color: var(--text-3);
+    }
+
+    .note {
+        margin: 0;
+        font-size: pxToRem(14);
+        line-height: 1.6;
+        color: var(--text-2);
+    }
+
+    .species {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        .btn-component {
+            --species-color: var(--species-aerocat);
+
+            padding: pxToRem(12) pxToRem(4);
+
+            &.landcats {
+                --species-color: var(--species-landcat);
+            }
+
+            &.proto {
+                --species-color: var(--species-proto);
+            }
+
+            &.primary {
+                background: var(--species-color);
+            }
+        }
+    }
+
+    .fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: pxToRem(16);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .full-row {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .equipment {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+        align-items: end;
+        gap: pxToRem(8);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            grid-template-columns: minmax(0, 1fr) auto;
+
+            // The description gets its own row under the name
+            .form-field:nth-child(2) {
+                grid-row: 2;
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    .add-equipment {
+        align-self: flex-start;
+    }
+
+    .folder {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: pxToRem(16);
+
+        @media screen and (max-width: $breakpoint-xs) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .pictures,
+    .checks {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pictures {
+        border-top: pxToRem(1) solid var(--line);
+    }
+
+    .picture {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: pxToRem(16);
+        min-height: pxToRem(48);
+        border-bottom: pxToRem(1) solid var(--line);
+        font-family: var(--font-mono);
+        font-size: pxToRem(12);
+
+        .file-name {
+            overflow-wrap: anywhere;
+        }
+
+        .role {
+            flex-shrink: 0;
+            min-height: pxToRem(32);
+            padding: 0 pxToRem(12);
+            background: transparent;
+            border: pxToRem(1) solid var(--line-strong);
+            color: var(--text-2);
+            font: inherit;
+            cursor: pointer;
+
+            &:hover,
+            &:focus-visible {
+                border-color: var(--green);
+                color: var(--green);
+            }
+        }
+    }
+
+    .output {
+        // Stays in view under the site header while you fill in the form
+        position: sticky;
+        top: pxToRem(112);
+
+        @media screen and (max-width: $breakpoint-md) {
+            position: static;
+        }
+    }
+
+    .checks {
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(8);
+        font-size: pxToRem(14);
+        color: var(--text-2);
+
+        .check {
+            display: flex;
+            align-items: baseline;
+            gap: pxToRem(8);
+
+            .ti {
+                color: var(--orange);
+            }
+
+            &.passed .ti {
+                color: var(--green);
+            }
+        }
+    }
+
+    .json {
+        max-height: 40vh;
+        margin: 0;
+        padding: pxToRem(16);
+        overflow: auto;
+        background: var(--bg-deep);
+        border: pxToRem(1) solid var(--line);
+        font-family: var(--font-mono);
+        font-size: pxToRem(12);
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}

@@ -1,6 +1,6 @@
-import { CatImage } from './cat-image.model';
+import { Attachment } from './attachment';
 
 export interface CarouselSlide {
-    images?: CatImage[];
+    images?: Attachment[];
     className?: string;
 }

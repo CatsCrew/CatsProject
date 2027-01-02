@@ -14,6 +14,8 @@ const RoutePathNames = {
     [RouteNames.SpeciesSheet]: '/species-sheet',
     [RouteNames.Assets]: '/assets',
     [RouteNames.Registry]: '/registry',
+    [RouteNames.Stats]: '/registry/stats',
+    [RouteNames.AddUnit]: '/registry/add-unit',
     [RouteNames.Character]: '/character/:id',
     [RouteNames.Lore]: '/lore',
     [RouteNames.FAQ]: '/faq',
@@ -55,13 +57,16 @@ export const routes: RouteRecordRaw[] = [
         path: RoutePathNames[RouteNames.Registry],
         name: RouteNames.Registry,
         component: () => import('./modules/characters/characters.vue'),
-        children: [
-            {
-                path: RouteNames.Stats,
-                name: RouteNames.Stats,
-                component: () => import('./modules/characters/modules/stats/stats.vue'),
-            },
-        ],
+    },
+    {
+        path: RoutePathNames[RouteNames.Stats],
+        name: RouteNames.Stats,
+        component: () => import('./modules/characters/modules/stats/stats.vue'),
+    },
+    {
+        path: RoutePathNames[RouteNames.AddUnit],
+        name: RouteNames.AddUnit,
+        component: () => import('./modules/characters/modules/add-unit/add-unit.vue'),
     },
     {
         path: RoutePathNames[RouteNames.Character],

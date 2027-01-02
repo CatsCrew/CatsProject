@@ -104,7 +104,7 @@ import LandcatPlaceholder from '@assets/images/landcat_placeholder.png';
 import ProtoWhat from '@assets/images/proto-what.png';
 import ProtoPlaceholder from '@assets/images/proto_placeholder.png';
 import { storeToRefs } from 'pinia';
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { vDefer } from '@/directives/defer.directive';

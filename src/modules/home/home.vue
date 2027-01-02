@@ -138,7 +138,6 @@ import Button from '@/ui/button/button.vue';
 import Card from '@/ui/card/card.vue';
 import Panel from '@/ui/panel/panel.vue';
 import SectionHeader from '@/ui/section-header/section-header.vue';
-import Tag from '@/ui/tag/tag.vue';
 
 const cat$ = useCatsStore();
 const { cats, aerocats, landcats, protos, discordUrl } = storeToRefs(cat$);

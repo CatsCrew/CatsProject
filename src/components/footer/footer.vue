@@ -69,8 +69,6 @@
 </template>
 
 <script setup lang="ts">
-import CatsLogo from '@assets/images/cats_logo.png';
-
 import { CatType } from '@/models/cat-type.enum';
 import Button from '@/ui/button/button.vue';
 import Panel from '@/ui/panel/panel.vue';

@@ -1,0 +1,43 @@
+@use '@assets/mixins.scss' as *;
+@use '@assets/variables.scss' as *;
+
+.column-chart {
+    display: flex;
+    gap: pxToRem(12);
+    height: pxToRem(220);
+    font-family: var(--font-mono);
+    font-size: pxToRem(12);
+    text-align: center;
+
+    @media screen and (max-width: $breakpoint-xs) {
+        gap: pxToRem(2);
+        font-size: pxToRem(10);
+    }
+
+    .column {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: pxToRem(8);
+        min-width: 0;
+    }
+
+    .track {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: pxToRem(4);
+        border-bottom: pxToRem(1) solid var(--line);
+    }
+
+    .fill {
+        // Leaves room above the tallest column for its number
+        height: calc((100% - #{pxToRem(24)}) * var(--size));
+        background: var(--blue);
+    }
+
+    .label {
+        color: var(--text-3);
+    }
+}

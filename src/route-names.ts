@@ -8,5 +8,6 @@ export enum RouteNames {
     Lore = 'lore',
     FAQ = 'faq',
     Stats = 'stats',
+    AddUnit = 'add-unit',
     Error = 'error',
 }

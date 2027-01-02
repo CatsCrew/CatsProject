@@ -1,4 +1,4 @@
-export interface CatImage {
+export interface Attachment {
     path: string;
     thumbnail?: string;
     thumbnailSrcSet?: string;

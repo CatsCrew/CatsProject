@@ -15,7 +15,8 @@
     inset: 0;
     z-index: var(--z-overlay);
     display: grid;
-    grid-template: pxToRem(64) minmax(0, 1fr) auto / minmax(0, 1fr);
+    // Whatever follows the image gets its own row, as tall as it needs.
+    grid-template: pxToRem(64) minmax(0, 1fr) / minmax(0, 1fr);
     background: var(--bg-deep);
     color: var(--text);
     outline: none;
@@ -27,22 +28,6 @@
 
     &.proto {
         --species-color: var(--species-proto);
-    }
-
-    &.with-info {
-        grid-template-columns: minmax(0, 1fr) pxToRem(340);
-    }
-
-    @media screen and (max-width: $breakpoint-sm) {
-        grid-template-rows: pxToRem(64) minmax(0, 1fr) auto auto;
-
-        &.with-info {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
-    .btn-component[aria-pressed='true'] {
-        border-color: var(--species-color);
     }
 
     button:focus-visible {
@@ -59,7 +44,6 @@
     }
 
     .toolbar {
-        grid-column: 1 / -1;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -91,6 +75,7 @@
             color: var(--text-3);
             font-family: var(--font-mono);
             font-size: pxToRem(12);
+            text-transform: uppercase;
         }
 
         .controls,
@@ -130,7 +115,6 @@
     }
 
     .stage {
-        grid-area: 2 / 1;
         display: flex;
         align-items: center;
         gap: pxToRem(24);
@@ -263,23 +247,29 @@
         }
     }
 
+    .caption {
+        --caption-gap: #{pxToRem(12)};
+
+        // Keeps a line free when there is no caption, so the image doesn't jump.
+        min-height: calc(1.5em + var(--caption-gap));
+        margin: 0;
+        padding: 0 pxToRem(24) var(--caption-gap);
+        color: var(--text-2);
+        line-height: 1.5;
+        text-align: center;
+    }
+
     .mobile-actions {
         display: none;
 
         @media screen and (max-width: $breakpoint-sm) {
-            grid-area: 3 / 1;
             display: flex;
-            gap: pxToRem(8);
-            padding: pxToRem(12) pxToRem(16);
-
-            .info-btn {
-                flex: 1;
-            }
+            justify-content: space-between;
+            padding: 0 pxToRem(16) pxToRem(12);
         }
     }
 
     .thumbs {
-        grid-area: 3 / 1;
         display: flex;
         gap: pxToRem(8);
         padding: pxToRem(16) pxToRem(24);
@@ -297,7 +287,6 @@
         }
 
         @media screen and (max-width: $breakpoint-sm) {
-            grid-area: 4 / 1;
             padding: pxToRem(4) pxToRem(16) pxToRem(20);
             border-top: none;
         }
@@ -331,153 +320,6 @@
             width: auto;
             height: 100%;
             aspect-ratio: var(--ratio, 1);
-        }
-    }
-
-    // Catches taps outside the mobile sheet, so they don't also zoom the image.
-    .sheet-backdrop {
-        display: none;
-
-        @media screen and (max-width: $breakpoint-sm) {
-            display: block;
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-        }
-    }
-
-    .info {
-        grid-area: 2 / 2 / 4 / 3;
-        display: flex;
-        flex-direction: column;
-        gap: pxToRem(22);
-        padding: pxToRem(24);
-        background: var(--bg);
-        border-left: pxToRem(1) solid var(--line);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        touch-action: pan-y;
-
-        // On desktop the panel closes at once. Only the mobile sheet slides out.
-        &.sheet-leave-active {
-            display: none;
-        }
-
-        .kind {
-            margin: pxToRem(6) 0 0;
-            font-family: var(--font-display);
-            font-size: pxToRem(24);
-            line-height: 1.1;
-        }
-
-        .caption {
-            margin: 0;
-            color: var(--text-2);
-            line-height: 1.5;
-        }
-
-        .facts {
-            display: grid;
-            grid-template-columns: pxToRem(96) minmax(0, 1fr);
-            row-gap: pxToRem(10);
-            margin: 0;
-
-            dt {
-                color: var(--text-3);
-            }
-
-            dd {
-                margin: 0;
-            }
-        }
-
-        .shortcuts {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-            align-items: center;
-            justify-items: start;
-            gap: pxToRem(8) pxToRem(12);
-            margin-top: auto;
-            padding-top: pxToRem(16);
-            border-top: pxToRem(1) solid var(--line);
-            color: var(--text-3);
-
-            kbd {
-                display: inline-block;
-                min-width: pxToRem(24);
-                padding: pxToRem(2) pxToRem(6);
-                border: pxToRem(1) solid var(--line-strong);
-                color: var(--text);
-                font-family: var(--font-mono);
-                font-size: pxToRem(11);
-                text-align: center;
-            }
-        }
-
-        .sheet-handle {
-            display: none;
-        }
-
-        @media screen and (max-width: $breakpoint-sm) {
-            grid-area: auto;
-            position: absolute;
-            inset: auto 0 0;
-            z-index: 2;
-            gap: pxToRem(16);
-            max-height: 70%;
-            padding: pxToRem(10) pxToRem(20) pxToRem(28);
-            border-top: pxToRem(1) solid var(--line-strong);
-            border-left: none;
-            translate: 0 var(--sheet-y, 0);
-            transition: translate var(--t-slow) var(--ease);
-
-            // A sheet let go of mid-drag still has this class while it slides out.
-            &.sheet-dragging:not(.sheet-leave-active) {
-                transition: none;
-            }
-
-            &.sheet-enter-from,
-            &.sheet-leave-to {
-                translate: 0 100%;
-            }
-
-            &.sheet-leave-active {
-                display: flex;
-            }
-
-            .sheet-grip {
-                display: flex;
-                flex-direction: column;
-                cursor: grab;
-                touch-action: none;
-                user-select: none;
-            }
-
-            .shortcuts {
-                display: none;
-            }
-
-            .sheet-handle {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                align-self: center;
-                flex-shrink: 0;
-                width: pxToRem(64);
-                height: pxToRem(24);
-                margin-bottom: pxToRem(16);
-                padding: 0;
-                background: transparent;
-                border: none;
-                cursor: pointer;
-
-                &::before {
-                    content: '';
-                    width: pxToRem(40);
-                    height: pxToRem(4);
-                    background: var(--line-strong);
-                }
-            }
         }
     }
 }

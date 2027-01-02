@@ -1,6 +1,7 @@
 import type { Aerocat } from '@models/aerocat.model';
 
 import { Asset } from '@/models/asset.model';
+import { Attachment } from '@/models/attachment';
 import type { CatType } from '@/models/cat-type.enum';
 import type { Cat } from '@/models/cat.model';
 import type { Creator } from '@/models/creator.model';
@@ -15,7 +16,7 @@ export interface CatsState {
     aerocats: Aerocat[];
     landcats: Landcat[];
     protos: Proto[];
-    speciesSheets: Record<CatType, Record<Language, string[]>>;
+    speciesSheets: Record<CatType, Record<Language, Attachment[]>>;
     assets: Record<CatType, Asset[]>;
     loreDocuments: LoreDocument[];
     discordUrl?: string;

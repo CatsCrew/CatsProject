@@ -24,34 +24,21 @@
         v-model:open="showWarningModal"
         :dismissible="false"
         class="warning-dialog"
-        aria-label="NSFW Warning">
+        aria-label="Content advisory">
         <template #title>
-            <div class="warning-title">NSFW Warning</div>
+            <div class="warning-title">Content advisory</div>
         </template>
         <div class="warning-modal-content">
             <span>
-                This species can include a wide range of NSFW and NSFL content such as war machines,
-                disaster relief, rubber textures, and robotics, so it is fundamentally classified as
-                R-18+.
+                The C.A.T.S species can involve NSFW and NSFL themes such as war machines, disaster
+                relief, rubber textures, and robotics, and is classified R-18+.
             </span>
-            <div class="consent-form">
-                <label class="consent-form">
-                    <CheckboxRoot
-                        v-model="consented"
-                        class="checkbox">
-                        <CheckboxIndicator class="checkbox-indicator">
-                            <i class="ti ti-check"></i>
-                        </CheckboxIndicator>
-                    </CheckboxRoot>
-                    <span>I am 18 years or older</span>
-                </label>
-            </div>
+            <span>
+                This site doesn't host explicit content. R-18+ content is only available on the
+                C.A.T.S Discord, where age verification is required.
+            </span>
             <div class="actions">
-                <Button
-                    :disabled="!consented"
-                    @click="finishWarning">
-                    Finish
-                </Button>
+                <Button @click="acknowledgeWarning">I understand</Button>
             </div>
         </div>
     </Dialog>
@@ -61,7 +48,6 @@
 import { useStorage } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { ToastProvider } from 'reka-ui';
-import { CheckboxIndicator, CheckboxRoot } from 'reka-ui';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -82,7 +68,6 @@ cats$.initialize();
 const showNewVersionOverlay = ref(false);
 const acceptedWarning = useStorage('accepted-warning', false);
 const showWarningModal = ref(!acceptedWarning.value);
-const consented = ref(false);
 
 router$.onError((error) => {
     const isChunkLoadError =
@@ -102,7 +87,7 @@ function reloadApp() {
     window.location.reload();
 }
 
-function finishWarning() {
+function acknowledgeWarning() {
     acceptedWarning.value = true;
     showWarningModal.value = false;
 }

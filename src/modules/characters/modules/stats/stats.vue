@@ -1,430 +1,221 @@
 <style lang="scss" scoped src="./stats.scss"></style>
 
 <template>
-    <section class="stats-container">
-        <div class="header">C.A.T.S Data Archive</div>
-        <div class="stats-content">
-            <Terminal
-                v-if="!showStats"
-                welcomeMessage="Welcome to the C.A.T.S Data Archive. Please login..."
-                prompt="~">
-            </Terminal>
-            <template v-else>
-                <div class="timeline-container">
-                    <div>Historical Timeline</div>
-                    <Timeline
-                        :value="events"
-                        layout="horizontal"
-                        align="top">
-                        <template #opposite="slotProps">
-                            <span class="date"> {{ slotProps.item.date }} </span>
-                        </template>
-                        <template #content="slotProps">
-                            {{ slotProps.item.label }}
-                        </template>
-                    </Timeline>
-                </div>
-                <div class="composition-container">
-                    <Card>
-                        <template #content>
-                            <div class="composition-header cats-count">0</div>
-                            <div class="composition-item">Active Units</div>
-                        </template>
-                    </Card>
-                    <Card>
-                        <template #content>
-                            <div class="composition-header aerocats-count">0</div>
-                            <div class="composition-item">Aerocats</div>
-                        </template>
-                    </Card>
-                    <Card>
-                        <template #content>
-                            <div class="composition-header landcats-count">0</div>
-                            <div class="composition-item">Landcats</div>
-                        </template>
-                    </Card>
-                    <Card>
-                        <template #content>
-                            <div class="composition-header protos-count">0</div>
-                            <div class="composition-item">Protos</div>
-                        </template>
-                    </Card>
-                </div>
-                <div class="ownership-charts">
-                    <div class="section-header">C.A.T.S Composition</div>
-                    <div class="cats-ownership-charts">
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="venn"
-                                    :data="compositionVenndiagramData">
-                                </Chart>
-                            </template>
-                        </Card>
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="bar"
-                                    :data="catsPerPersonData">
-                                </Chart>
-                            </template>
-                        </Card>
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="bar"
-                                    :data="outdatedPercentageChartData"
-                                    :options="outdatedChartOptions">
-                                </Chart>
-                            </template>
-                        </Card>
-                    </div>
-                </div>
-                <div class="fill-rate-charts">
-                    <div class="section-header">C.A.T.S Optional Data Fill Rate</div>
-                    <div class="fill-rate-charts-content">
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="bar"
-                                    :data="aerocatOptionalFieldFillRate">
-                                </Chart>
-                            </template>
-                        </Card>
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="bar"
-                                    :data="landcatOptionalFieldFillRate">
-                                </Chart>
-                            </template>
-                        </Card>
-                        <Card>
-                            <template #content>
-                                <Chart
-                                    type="bar"
-                                    :data="protoOptionalFieldFillRate">
-                                </Chart>
-                            </template>
-                        </Card>
-                    </div>
-                </div>
-            </template>
+    <div class="stats-container">
+        <div class="stats-header">
+            <SectionHeader title="Data archive" />
+            <div class="actions">
+                <Button
+                    variant="secondary"
+                    :to="{ name: RouteNames.Registry }">
+                    <i class="ti ti-arrow-left"></i>
+                    Back to registry
+                </Button>
+                <Button :to="{ name: RouteNames.AddUnit }">
+                    <i class="ti ti-plus"></i>
+                    Add a unit
+                </Button>
+            </div>
         </div>
-    </section>
+
+        <div class="unit-counts">
+            <div
+                v-for="count in unitCounts"
+                :key="count.label"
+                class="unit-card"
+                :class="count.type">
+                <span class="label">{{ count.label }}</span>
+                <span class="unit-count">{{ count.value }}</span>
+            </div>
+        </div>
+
+        <SectionHeader
+            title="Charts"
+            :level="HeaderLevel.Section" />
+        <div class="charts">
+            <Panel class="chart">
+                <span class="label">C.A.T.S per person</span>
+                <ColumnChart :columns="catsPerPerson" />
+            </Panel>
+
+            <Panel class="chart">
+                <span class="label">Ownership overlap of cat types</span>
+                <OwnershipChart />
+            </Panel>
+
+            <Panel class="chart models">
+                <span class="label">Models by species</span>
+                <div class="model-lists">
+                    <div
+                        v-for="species in modelsBySpecies"
+                        :key="species.label"
+                        class="model-list"
+                        :class="species.type">
+                        <h3 class="species-name">{{ species.label }}</h3>
+                        <BarList :bars="species.models.slice(0, MODELS_SHOWN)" />
+                        <p class="note">
+                            {{ species.models.length }} different models across
+                            {{ species.units }} units
+                        </p>
+                    </div>
+                </div>
+            </Panel>
+
+            <Panel class="chart">
+                <span class="label">Biggest factions</span>
+                <BarList :bars="biggestFactions" />
+            </Panel>
+
+            <Panel class="chart">
+                <span class="label">New units, last 12 months</span>
+                <ColumnChart :columns="newUnits" />
+            </Panel>
+
+            <Panel class="chart">
+                <span class="label">Optional field fill rate (%)</span>
+                <BarList
+                    :bars="fillRates"
+                    percent />
+            </Panel>
+
+            <Panel class="chart">
+                <span class="label">Legacy units (%)</span>
+                <div class="legacy">
+                    <div
+                        class="donut"
+                        :style="{ '--percent': `${legacyPercent}%` }">
+                        <span class="donut-value">{{ legacyPercent }}%</span>
+                    </div>
+                    <div class="legend">
+                        <span class="legend-item legacy-item">Legacy</span>
+                        <span class="legend-item">Current</span>
+                    </div>
+                </div>
+            </Panel>
+        </div>
+
+        <div class="project-log">
+            <SectionHeader
+                title="Project log"
+                :level="HeaderLevel.Section" />
+            <ol class="log">
+                <li
+                    v-for="entry in projectLog"
+                    :key="entry.date"
+                    class="log-entry">
+                    <time class="log-date">{{ entry.date }}</time>
+                    <span>{{ entry.label }}</span>
+                </li>
+            </ol>
+        </div>
+    </div>
 </template>
 
 <script setup lang="ts">
-import { Chart as ChartJS, type ChartOptions, type TooltipItem } from 'chart.js';
-import { VennDiagramController, ArcSlice, extractSets } from 'chartjs-chart-venn';
-import { gsap } from 'gsap';
 import { storeToRefs } from 'pinia';
-import { computed, onMounted, onBeforeUnmount, nextTick, ref } from 'vue';
+import { computed } from 'vue';
 
-import Card from '@/components/card/card.vue';
-import { token } from '@/helper/token.helper';
-import type { Aerocat } from '@/models/aerocat.model';
-import type { Landcat } from '@/models/landcat.model';
-import type { Proto } from '@/models/proto.model';
+import { groupModels } from '@/helper/group-models.helper';
+import type { Cat } from '@/models/cat.model';
+import type { ChartItem } from '@/models/chart-item.model';
+import { HeaderLevel } from '@/models/header-level.enum';
+import { RouteNames } from '@/route-names';
 import { useCatsStore } from '@/store';
+import Button from '@/ui/button/button.vue';
+import Panel from '@/ui/panel/panel.vue';
+import SectionHeader from '@/ui/section-header/section-header.vue';
 
-ChartJS.register(VennDiagramController, ArcSlice);
-ChartJS.defaults.color = token('--text-3', '#a0a8b0');
-ChartJS.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
-ChartJS.defaults.font.family = "'SFMono-Regular', Menlo, ui-monospace, monospace";
+import BarList from './components/bar-list/bar-list.vue';
+import ColumnChart from './components/column-chart/column-chart.vue';
+import OwnershipChart from './components/ownership-chart/ownership-chart.vue';
+import { projectLog } from './project-log';
 
-const cats$ = useCatsStore();
-const { cats, aerocats, landcats, protos } = storeToRefs(cats$);
+const MAX_PER_PERSON = 6;
+const MODELS_SHOWN = 7;
+const MONTHS_SHOWN = 12;
+const EMPTY_FACTIONS = ['unknown', 'n/a'];
 
-const loggedIn = ref(false);
-const showStats = ref(false);
+const { cats, aerocats, landcats, protos } = storeToRefs(useCatsStore());
 
-function commandHandler(text: string) {
-    let response = '';
-    let argsIndex = text.indexOf(' ');
-    let command = argsIndex !== -1 ? text.substring(0, argsIndex) : text;
+const unitCounts = computed(() => [
+    { label: 'Total units', type: '', value: cats.value.length },
+    { label: 'Aerocats', type: 'aerocat', value: aerocats.value.length },
+    { label: 'Landcats', type: 'landcat', value: landcats.value.length },
+    { label: 'Protos', type: 'proto', value: protos.value.length },
+]);
 
-    switch (command) {
-        case 'login':
-            if (
-                text
-                    .substring(argsIndex + 1)
-                    .trim()
-                    .toLowerCase() === 'dr.presto'
-            ) {
-                response = 'Welcome Dr. Presto...';
-                loggedIn.value = true;
-            } else {
-                response = 'Login denied...';
-            }
+// How many people own 1 cat, 2 cats, and so on. The last column is "6 or more".
+const catsPerPerson = computed(() => {
+    const catsByCreator = countBy(cats.value.map((cat) => cat.creator?.name));
+    const people = Array<number>(MAX_PER_PERSON).fill(0);
+    catsByCreator.forEach(({ value }) => people[Math.min(value, MAX_PER_PERSON) - 1]++);
 
-            break;
-        case 'stats':
-            if (!loggedIn.value) {
-                response = 'You must login to see stats!';
-                break;
-            }
-            response = 'Showing all data for C.A.T.S...';
-            showStats.value = true;
-            nextTick(() => {
-                loadStats();
-            });
-            break;
-        default:
-            response = 'Unknown command: ' + command;
-    }
+    return people.map((value, index) => ({
+        label: index + 1 === MAX_PER_PERSON ? `${MAX_PER_PERSON}+` : `${index + 1}`,
+        value,
+    }));
+});
 
-    TerminalService.emit('response', response);
+const modelsBySpecies = computed(() =>
+    [
+        { label: 'Aerocats', type: 'aerocat', list: aerocats.value },
+        { label: 'Landcats', type: 'landcat', list: landcats.value },
+        { label: 'Protos', type: 'proto', list: protos.value },
+    ].map(({ label, type, list }) => ({
+        label,
+        type,
+        units: list.length,
+        models: groupModels(list.map((cat) => cat.model)),
+    })),
+);
+
+const biggestFactions = computed(() =>
+    countBy(cats.value.filter(hasFaction).map((cat) => cat.faction)).slice(0, 6),
+);
+
+const newUnits = computed(() => {
+    const today = new Date();
+    return Array.from({ length: MONTHS_SHOWN }, (_, index) => {
+        const monthsAgo = MONTHS_SHOWN - 1 - index;
+        const date = new Date(today.getFullYear(), today.getMonth() - monthsAgo, 1);
+        const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        return {
+            label: date.toLocaleString('en', { month: 'short' }),
+            value: cats.value.filter((cat) => cat.dateAdded?.startsWith(month)).length,
+        };
+    });
+});
+
+const fillRates = computed(() => [
+    // Only Aerocats have a copilot, so it isn't measured against every cat
+    { label: 'COPILOT', value: percentOf(aerocats.value, (cat) => !!cat.copilot) },
+    { label: 'WEIGHT', value: percentOf(cats.value, (cat) => !!cat.weight) },
+    { label: 'HEIGHT', value: percentOf(cats.value, (cat) => !!cat.height) },
+    { label: 'FACTION', value: percentOf(cats.value, hasFaction) },
+    { label: 'STORIES', value: percentOf(cats.value, (cat) => !!cat.stories?.length) },
+]);
+
+const legacyPercent = computed(() => percentOf(cats.value, (cat) => !!cat.outdated));
+
+// Counts matching names, biggest first. "Black Void" and "Black void" count as the same.
+function countBy(names: (string | undefined)[]) {
+    const counts = new Map<string, ChartItem>();
+    names.forEach((name) => {
+        const label = name?.trim() || 'Unknown';
+        const key = label.toLowerCase();
+        const item = counts.get(key) ?? { label, value: 0 };
+        item.value++;
+        counts.set(key, item);
+    });
+    return [...counts.values()].sort((a, b) => b.value - a.value);
 }
 
-// { label: '', date: '' },
-const events = [
-    // January 2025
-    {
-        label: 'Discord server officially opened, species semi-open launch, WIX site activated',
-        date: '01/10/2025',
-    },
-    { label: 'AEROCATS & LANDCATS registration system', date: '01/14/2025' },
-    { label: 'Proto 1.0 Type P revealed', date: '01/23/2025' },
-
-    // March 2025
-    {
-        label: 'LANDCATS management transferred to Presto; 2nd revision sheets for AEROCATS & LANDCATS released',
-        date: '03/15/2025',
-    },
-    { label: 'Official CATS Bluesky news channel opened', date: '03/19/2025' },
-
-    // June 2025
-
-    { label: 'Lore released along with Welcome and Advanced Guides', date: '06/15/2025' },
-    { label: 'PROTO 2.0 and industrial models revealed', date: '06/16/2025' },
-    { label: 'Lore short story collection released', date: '06/26/2025' },
-
-    // August 2025
-    { label: 'PROTO registration system', date: '08/13/2025' },
-    { label: 'New website officially launched', date: '08/18/2025' },
-
-    // October 2025
-    { label: 'AEROCATS & LANDCATS Species Rework', date: '10/24/2025' },
-];
-
-function loadStats() {
-    gsap.to('.cats-count', {
-        innerText: cats.value?.length,
-        duration: 2,
-        ease: 'power1.out',
-        snap: {
-            innerText: 1,
-        },
-    });
-
-    gsap.to('.aerocats-count', {
-        innerText: aerocats.value?.length,
-        duration: 2,
-        ease: 'power1.out',
-        snap: {
-            innerText: 1,
-        },
-    });
-
-    gsap.to('.landcats-count', {
-        innerText: landcats.value?.length,
-        duration: 2,
-        ease: 'power1.out',
-        snap: {
-            innerText: 1,
-        },
-    });
-
-    gsap.to('.protos-count', {
-        innerText: protos.value?.length,
-        duration: 2,
-        ease: 'power1.out',
-        snap: {
-            innerText: 1,
-        },
-    });
+function hasFaction(cat: Cat) {
+    const faction = cat.faction?.trim().toLowerCase();
+    return !!faction && !EMPTY_FACTIONS.includes(faction);
 }
 
-const compositionVenndiagramData = computed(() => {
-    const aerocatCreators = new Set(aerocats.value.map((a) => a.creator?.name ?? 'Unknown'));
-    const landcatCreators = new Set(landcats.value.map((a) => a.creator?.name ?? 'Unknown'));
-    const protosCreators = new Set(protos.value.map((a) => a.creator?.name ?? 'Unknown'));
-
-    return extractSets(
-        [
-            { label: 'Aerocat', values: [...aerocatCreators] },
-            { label: 'Landcat', values: [...landcatCreators] },
-            { label: 'Proto', values: [...protosCreators] },
-        ],
-        {
-            label: 'Ownership Overlap of CAT Types',
-        },
-    );
-});
-
-const catsPerPersonData = computed(() => {
-    // Count cats per person
-    const ownerCounts: Record<string, number> = {};
-    cats.value.forEach((cat) => {
-        const ownerName = cat.creator?.name ?? 'Unknown';
-        ownerCounts[ownerName] = (ownerCounts[ownerName] || 0) + 1;
-    });
-
-    // Count occurrences of each cat count
-    const countOccurrences: Record<number, number> = {};
-    Object.values(ownerCounts).forEach((count) => {
-        countOccurrences[count] = (countOccurrences[count] || 0) + 1;
-    });
-
-    // Prepare chart data: x = number of cats, y = number of people with that count
-    const sortedCounts = Object.keys(countOccurrences)
-        .map(Number)
-        .sort((a, b) => a - b);
-
-    return {
-        labels: sortedCounts,
-        datasets: [
-            {
-                label: 'C.A.T.S per Person',
-                data: sortedCounts.map((count) => countOccurrences[count]),
-                backgroundColor: 'rgba(139, 92, 246, 0.5)',
-            },
-        ],
-    };
-});
-
-const aerocatOptionalFieldFillRate = computed(() => {
-    const fields = ['copilot', 'faction', 'description', 'weight', 'height', 'equipment'];
-    const typedFields = fields as (keyof Aerocat)[];
-
-    const fillRates = typedFields.map((field) => {
-        if (!aerocats.value.length) return 0;
-        const filled = aerocats.value.filter((a) => {
-            const val = a[field];
-            if (Array.isArray(val)) return val.length > 0;
-            return val !== undefined && val !== null && val !== '';
-        }).length;
-        return (filled / aerocats.value.length) * 100;
-    });
-
-    return {
-        labels: fields,
-        datasets: [
-            {
-                label: 'Aerocat Field Fill Rate (%)',
-                data: fillRates,
-                backgroundColor: token('--blue', '#00aaff'),
-            },
-        ],
-    };
-});
-
-const landcatOptionalFieldFillRate = computed(() => {
-    const fields = ['crewmate', 'faction', 'description', 'weight', 'height', 'equipment'];
-    const typedFields = fields as (keyof Landcat)[];
-
-    const fillRates = typedFields.map((field) => {
-        if (!landcats.value.length) return 0;
-        const filled = landcats.value.filter((a) => {
-            const val = a[field];
-            if (Array.isArray(val)) return val.length > 0;
-            return val !== undefined && val !== null && val !== '';
-        }).length;
-        return (filled / landcats.value.length) * 100;
-    });
-
-    return {
-        labels: fields,
-        datasets: [
-            {
-                label: 'Landcat Field Fill Rate (%)',
-                data: fillRates,
-                backgroundColor: token('--green', '#00ff88'),
-            },
-        ],
-    };
-});
-
-const protoOptionalFieldFillRate = computed(() => {
-    const fields = ['faction', 'description', 'weight', 'height', 'equipment'];
-    const typedFields = fields as (keyof Proto)[];
-
-    const fillRates = typedFields.map((field) => {
-        if (!protos.value.length) return 0;
-        const filled = protos.value.filter((a) => {
-            const val = a[field];
-            if (Array.isArray(val)) return val.length > 0;
-            return val !== undefined && val !== null && val !== '';
-        }).length;
-        return (filled / protos.value.length) * 100;
-    });
-
-    return {
-        labels: fields,
-        datasets: [
-            {
-                label: 'Proto Field Fill Rate (%)',
-                data: fillRates,
-                backgroundColor: token('--silver', '#c0c0c0'),
-            },
-        ],
-    };
-});
-
-const outdatedPercentageChartData = computed(() => {
-    const aerocatTotal = aerocats.value?.length || 0;
-    const landcatTotal = landcats.value?.length || 0;
-
-    const aerocatOutdated =
-        aerocatTotal > 0
-            ? (aerocats.value.filter((a) => a.outdated === true).length / aerocatTotal) * 100
-            : 0;
-    const landcatOutdated =
-        landcatTotal > 0
-            ? (landcats.value.filter((a) => a.outdated === true).length / landcatTotal) * 100
-            : 0;
-
-    return {
-        labels: ['Aerocats', 'Landcats'],
-        datasets: [
-            {
-                label: 'Outdated Percentage (%)',
-                data: [aerocatOutdated, landcatOutdated],
-                backgroundColor: [token('--blue', '#00aaff'), token('--green', '#00ff88')],
-            },
-        ],
-    };
-});
-
-const outdatedChartOptions: ChartOptions<'bar'> = {
-    scales: {
-        y: {
-            beginAtZero: true,
-            max: 100,
-            ticks: {
-                callback: (value: string | number) => `${value}%`,
-            },
-        },
-    },
-    plugins: {
-        tooltip: {
-            callbacks: {
-                label: (context: TooltipItem<'bar'>) => {
-                    const parsed = context.parsed;
-                    const v = typeof parsed === 'object' && parsed !== null ? parsed.y : parsed;
-                    return `${Number(v).toFixed(2)}%`;
-                },
-            },
-        },
-    },
-};
-
-onMounted(() => {
-    TerminalService.on('command', commandHandler);
-});
-
-onBeforeUnmount(() => {
-    TerminalService.off('command', commandHandler);
-});
+function percentOf<T>(list: T[], matches: (item: T) => boolean) {
+    return list.length ? Math.round((list.filter(matches).length / list.length) * 100) : 0;
+}
 </script>
